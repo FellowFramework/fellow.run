@@ -1,0 +1,21 @@
+---
+import home from '../../content/home.html?raw'
+import jsonld from '../../content/home.jsonld.html?raw'
+import Base from '../layouts/Base.astro'
+import { fill } from '../lib/site'
+
+// The home page is authored as HTML (content/home.html). Its behaviour (WebMCP tools, Ask, agent view, the
+// characters' eyes) is public/assets/home.js.
+---
+<Base
+  title="Fellow Framework — Never build alone."
+  description="Fellow is the AI-first engineering platform on Bun, Nitro 3, Vue 3 and PostgreSQL. Every command speaks JSON, every change carries evidence, and the risky ones wait for a person."
+  path="/"
+  markdown="/index.md"
+  type="website"
+  lens
+>
+  <Fragment slot="head" set:html={fill(jsonld)} />
+  <script slot="head" is:inline src="/assets/home.js" defer></script>
+  <Fragment set:html={fill(home)} />
+</Base>

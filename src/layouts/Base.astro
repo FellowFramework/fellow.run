@@ -1,0 +1,51 @@
+---
+interface Props {
+  title: string
+  description: string
+  /** Path of the page, e.g. `/docs/vue`. */
+  path: string
+  /** Markdown version of the page, when there is one. */
+  markdown?: string
+  type?: 'website' | 'article'
+  lens?: boolean
+}
+const { title, description, path, markdown, type = 'article', lens = false } = Astro.props
+const url = new URL(path, Astro.site).href
+---
+<!doctype html>
+<html lang="en" data-lens={lens ? 'page' : undefined}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#101827">
+<link rel="canonical" href={url}>
+
+<!-- For agents: the same content as Markdown, plus an index -->
+{markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown">}
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full context for agents">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:type" content={type}>
+<meta property="og:url" content={url}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content="https://fellow.run/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<slot name="head" />
+</head>
+<body>
+<slot />
+</body>
+</html>

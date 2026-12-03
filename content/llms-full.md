@@ -14,11 +14,11 @@ Fellow treats an agent as an operator of the engineering cycle: understand, plan
 
 - Current version: {{version}}, a pre-release of Fellow 1.0.
 - Alpha: APIs, diagnostics and CLI output may still change before 1.0.0.
-- Published on npm as `@fellowframework/core`, `@fellowframework/vue`, `@fellowframework/build` and `@fellowframework/cli` (dist-tag `alpha`). Packages ship as TypeScript and run on Bun only.
+- Published on npm as `@fellowframework/core`, `@fellowframework/vue`, `@fellowframework/build`, `@fellowframework/cli` and `@fellowframework/astro` (dist-tag `alpha`). Packages ship as TypeScript and run on Bun only.
 - The public launch will be 1.0.0, after validation and once stable Nitro 3 and Bun releases are out.
 - Requirements: Bun >= 1.4.4, PostgreSQL 16, `nitro@3.0.261103-rc` (pinned), and a PostgreSQL role that is not a superuser.
 
-Not built yet: server-side rendering of Vue components with hydration (pages can declare a server-rendered `document` and be exported as static files), React and Astro adapters, semantic search with embeddings, measurement with real agents, a web operations dashboard, a hosted public module registry, and key revocation.
+Not built yet: server-side rendering of Vue components with hydration (pages can declare a server-rendered `document` and be exported as static files), a React adapter, semantic search with embeddings, measurement with real agents, a web operations dashboard, a hosted public module registry, and key revocation.
 
 ## The engineering cycle
 
@@ -114,7 +114,7 @@ Field syntax example: `--fields title:string,summary:text?,status:string` (a tra
 
 ## Front end
 
-Vue 3 without Vite: `Bun.build` builds the client, Nitro v3 serves the server, with state-preserving HMR, all in one Bun process, without Nuxt (ADR 0017). Pages use the Inertia protocol. `@fellowframework/vue` provides a typed client, `useForm`, `useQuery`, `usePagination` and `useAuth`.
+Vue 3 without Vite: `Bun.build` builds the client, Nitro v3 serves the server, with state-preserving HMR, all in one Bun process, without Nuxt (ADR 0017). Pages use the Inertia protocol. `@fellowframework/vue` provides a typed client, `useForm`, `useQuery`, `usePagination` and `useAuth`. For Astro sites, `@fellowframework/astro` loads the framework documentation as a content collection and serves Fellow routes from Astro endpoints; https://fellow.run is built with it (source: https://github.com/FellowFramework/fellow.run).
 
 ## Modules
 

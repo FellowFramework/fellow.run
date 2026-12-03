@@ -28,8 +28,8 @@
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
 
-# Built by Fellow: file names carry a content hash.
-/_fellow/*
+# Built by Astro: file names carry a content hash.
+/_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Not hashed (home.js, site.css, images): revalidate.

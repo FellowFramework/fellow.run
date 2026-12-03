@@ -35,7 +35,7 @@ The MCP server (`fellow mcp`) offers 12 tools. It does not expose approvals, tok
 
 ## Status, honestly
 
-Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, templates. Not yet: SSR of Vue components, React and Astro adapters, embeddings search, a hosted module registry, key revocation.
+Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, templates. Not yet: SSR of Vue components, a React adapter, embeddings search, a hosted module registry, key revocation.
 
 ## Start
 

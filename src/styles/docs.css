@@ -28,8 +28,6 @@ html{color-scheme:dark}
 .prose h2{font:700 24px/1.25 var(--display);letter-spacing:-.01em;color:var(--cloud);margin:48px 0 14px;padding-top:20px;border-top:1px solid rgba(37,49,74,.6);scroll-margin-top:72px}
 .prose h3{font:700 18px/1.3 var(--display);color:var(--cloud);margin:32px 0 10px;scroll-margin-top:80px}
 .prose h4{font:600 16px var(--sans);color:var(--cloud);margin:24px 0 8px}
-.prose .anchor{color:inherit;text-decoration:none}
-.prose .anchor:hover::after{content:' #';color:var(--slate)}
 .prose p,.prose ul,.prose ol,.prose table,.prose pre,.prose blockquote{margin:0 0 18px}
 .prose ul,.prose ol{padding-left:24px}
 .prose li{margin:6px 0}

@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content'
+import Docs from '../../layouts/Docs.astro'
+import { docs, navLabel, version } from '../../lib/site'
+
+export async function getStaticPaths() {
+  const entries = await docs()
+  return entries.map((entry, index) => ({ params: { slug: entry.id }, props: { entry, previous: entries[index - 1], next: entries[index + 1] } }))
+}
+
+const { entry, previous, next } = Astro.props
+const { Content, headings } = await render(entry)
+---
+<Docs
+  title={`${entry.data.title} · Fellow Framework docs`}
+  description={entry.data.description || entry.data.title}
+  current={entry.id}
+  headings={headings.filter((heading) => heading.depth === 2)}
+>
+  <article class="prose" data-docs-article><Content /></article>
+  <nav class="docs-pager" aria-label="Previous and next page">
+    {previous ? <a class="docs-pager-link is-previous" href={`/docs/${previous.id}`}><span>Previous</span><strong>{navLabel(previous)}</strong></a> : <span></span>}
+    {next ? <a class="docs-pager-link is-next" href={`/docs/${next.id}`}><span>Next</span><strong>{navLabel(next)}</strong></a> : <span></span>}
+  </nav>
+  <footer class="docs-foot">
+    <p>Built from <code>@fellowframework/core@{version}</code>. The same page ships in the package: <code>fellow docs {entry.id}</code>.</p>
+    <p><a href={`/docs/${entry.id}.md`}>This page as Markdown</a> · <a href="/llms-full.txt">Everything in one file</a></p>
+  </footer>
+</Docs>

@@ -1,0 +1,117 @@
+---
+import '../styles/docs.css'
+import Base from './Base.astro'
+import { REPOSITORY, docs, grouped, navLabel, version } from '../lib/site'
+
+interface Props {
+  title: string
+  description: string
+  /** Slug of the current topic; omitted on the overview. */
+  current?: string
+  headings?: { slug: string; text: string }[]
+}
+const { title, description, current, headings = [] } = Astro.props
+const groups = grouped(await docs())
+const path = current ? `/docs/${current}` : '/docs'
+---
+<Base title={title} description={description} path={path} markdown={current ? `/docs/${current}.md` : undefined}>
+  <div class="docs">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav docs-top">
+      <div class="docs-row">
+        <a class="brand" href="/" aria-label="Fellow, home"><img src="/assets/img/mark.svg" alt="" width="34" height="34"><span>Fellow</span></a>
+        <a class="docs-crumb" href="/docs">Docs</a>
+        <span class="pill mono docs-version" title="Version of @fellowframework/core these pages were built from">{version}</span>
+        <div class="nav-actions">
+          <a class="docs-link" href="/llms.txt">llms.txt</a>
+          <a class="docs-link" href="https://www.npmjs.com/package/@fellowframework/core" rel="noopener">npm</a>
+          <a class="docs-link" href={REPOSITORY} rel="noopener">GitHub</a>
+          <button class="docs-menu" type="button" aria-controls="docs-nav" aria-expanded="false" data-docs-menu>Menu</button>
+        </div>
+      </div>
+    </header>
+    <div class="docs-grid">
+      <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+        <label class="docs-filter"><span class="sr-only">Filter the documentation</span><input type="search" placeholder="Filter…" autocomplete="off" data-docs-filter></label>
+        <a class="docs-home" href="/docs" aria-current={current ? undefined : 'page'}>Overview</a>
+        {groups.map((group) => (
+          <section class="docs-group">
+            <h2>{group.label}</h2>
+            <ul>
+              {group.entries.map((entry) => (
+                <li><a href={`/docs/${entry.id}`} aria-current={entry.id === current ? 'page' : undefined}>{navLabel(entry)}</a></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p class="docs-empty" hidden>No page matches.</p>
+      </nav>
+      <main id="main" class="docs-main">
+        <slot />
+      </main>
+      {headings.length > 1 ? (
+        <aside class="docs-toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>{headings.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+        </aside>
+      ) : <div class="docs-toc"></div>}
+    </div>
+  </div>
+</Base>
+
+<script>
+  // What needs a browser: the filter, the menu, copy buttons and the current section. The pages read fine without it.
+  const nav = document.querySelector<HTMLElement>('.docs-nav')
+  const filter = document.querySelector<HTMLInputElement>('[data-docs-filter]')
+  const empty = document.querySelector<HTMLElement>('.docs-empty')
+  filter?.addEventListener('input', () => {
+    const terms = filter.value.toLowerCase().split(/\s+/).filter(Boolean)
+    let shown = 0
+    for (const group of nav!.querySelectorAll<HTMLElement>('.docs-group')) {
+      let inGroup = 0
+      for (const item of group.querySelectorAll<HTMLElement>('li')) {
+        const match = terms.every((term) => item.textContent!.toLowerCase().includes(term))
+        item.hidden = !match
+        if (match) inGroup++
+      }
+      group.hidden = inGroup === 0
+      shown += inGroup
+    }
+    if (empty) empty.hidden = shown > 0
+  })
+
+  const menu = document.querySelector<HTMLButtonElement>('[data-docs-menu]')
+  menu?.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav!.classList.toggle('is-open'))))
+
+  for (const block of document.querySelectorAll<HTMLElement>('[data-docs-article] pre')) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'docs-copy'
+    button.textContent = 'Copy'
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(block.querySelector('code')?.textContent ?? '')
+      button.textContent = 'Copied'
+      setTimeout(() => (button.textContent = 'Copy'), 1600)
+    })
+    block.append(button)
+  }
+
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.docs-toc a')].map((link) => [decodeURIComponent(link.hash.slice(1)), link]))
+  if (links.size) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          links.forEach((link) => link.classList.remove('is-active'))
+          links.get(entry.target.id)?.classList.add('is-active')
+        }
+      },
+      { rootMargin: '-80px 0px -70% 0px' },
+    )
+    for (const id of links.keys()) {
+      const heading = document.getElementById(id)
+      if (heading) observer.observe(heading)
+    }
+  }
+  nav?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' })
+</script>

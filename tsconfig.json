@@ -1,32 +1,6 @@
 {
-  "compilerOptions": {
-    "target": "ESNext",
-    "module": "Preserve",
-    "moduleResolution": "bundler",
-    "lib": [
-      "ESNext",
-      "DOM",
-      "DOM.Iterable"
-    ],
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "types": [
-      "bun"
-    ],
-    "paths": {
-      "~/*": [
-        "./*"
-      ]
-    }
-  },
-  "include": [
-    "modules",
-    "src",
-    "scripts",
-    "app.ts"
-  ]
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "types": ["bun"], "paths": { "~/*": ["./*"] } },
+  "include": [".astro/types.d.ts", "src", "scripts", "astro.config.ts"],
+  "exclude": ["dist"]
 }

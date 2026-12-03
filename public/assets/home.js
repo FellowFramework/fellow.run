@@ -267,10 +267,10 @@
     released: '2026-12-03',
     stage: 'alpha: APIs, diagnostics and CLI output may still change before 1.0.0',
     onNpm: true,
-    packages: ['@fellowframework/core', '@fellowframework/vue', '@fellowframework/build', '@fellowframework/cli'],
+    packages: ['@fellowframework/core', '@fellowframework/vue', '@fellowframework/build', '@fellowframework/cli', '@fellowframework/astro'],
     docs: `${SITE}/docs`,
     requirements: ['Bun >= 1.4.4', 'PostgreSQL 16', 'a PostgreSQL role that is not a superuser'],
-    notYet: ['SSR of Vue components with hydration', 'React and Astro adapters', 'semantic search with embeddings', 'measurement with real agents', 'web operations dashboard', 'hosted public module registry', 'key revocation'],
+    notYet: ['SSR of Vue components with hydration', 'React adapter', 'semantic search with embeddings', 'measurement with real agents', 'web operations dashboard', 'hosted public module registry', 'key revocation'],
     source: REPO,
   };
 

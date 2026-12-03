@@ -1,43 +1,38 @@
 # fellow.run
 
-Site da Fellow Framework, feito com a própria Fellow e exportado como arquivos estáticos
-(`fellow build --preset static`): sem servidor e sem banco em produção. Texto do site em inglês.
-A regra de como as docs chegam aqui está em `../CLAUDE.md`.
+The Fellow Framework website, built with Astro and `@fellowframework/astro`. It is also the public reference
+example of Fellow with Astro: the guide at https://fellow.run/docs/astro points here, so keep the code something
+worth copying.
 
-## De onde vem cada coisa
-| Conteúdo | Fonte | Não editar |
-|---|---|---|
-| `/docs`, `/docs/<tópico>`, `/docs/adr/<n>` | `node_modules/@fellowframework/core/docs` (via `modules/docs`) | nada de docs neste repositório |
-| `/docs/*.md`, `llms.txt`, `llms-full.txt`, `index.md`, `sitemap.xml` | gerados por `scripts/sync-docs.ts` em `public/` | os arquivos gerados (estão no `.gitignore`) |
-| Home | `content/home.html`; comportamento em `public/assets/home.js` | |
-| Textos para agentes | `content/llms.md`, `content/llms-full.md`, `content/index.md` | |
+## Bun only
+No Node.js: `bunx --bun astro ...`, `bun run`, `bunx wrangler`. The Fellow packages ship TypeScript and do not
+run on Node.
 
-`{{version}}` nesses arquivos vira a versão do `@fellowframework/core` instalado. O objeto `STATUS` e as
-ferramentas WebMCP ficam em `public/assets/home.js`; quando mudar o que a framework oferece, alinhar
-`home.html`, `home.js`, `llms-full.md` e `index.md`.
+## Where things come from
+- `/docs/**` (HTML and `.md`), `llms.txt`, `llms-full.txt`, `sitemap.xml`: generated at build time from
+  `node_modules/@fellowframework/core/docs` by the `fellowDocs()` loader. There is no documentation in this
+  repository; documentation changes belong in the framework.
+- Home page: `content/home.html`; its behaviour (WebMCP tools, Ask, agent view, the eyes) is
+  `public/assets/home.js`.
+- `{{version}}` in `content/` becomes the installed core version. When what the framework offers changes, align
+  `home.html`, `home.js` (the `STATUS` object), `llms-full.md` and `index.md`.
 
-## Comandos
-- `bun run dev`: servidor de desenvolvimento. `bun run check`: validador da Fellow e testes.
-- `bun run build`: gera `.output/public` e confere que toda página de docs saiu com o conteúdo no HTML.
-- Conferir como o Cloudflare serve: `bunx wrangler pages dev .output/public` (o `bunx serve` esconde
-  redirecionamentos de barra final).
+## Moving to a new framework version
+Raise `@fellowframework/core` and `@fellowframework/astro` in `package.json`, `bun install`, `bun run build`
+(`scripts/check-build.ts` fails on a missing page or a broken link), then look at `/docs` with `bun run preview`.
 
-## Atualizar para uma versão nova da framework
-Subir os quatro `@fellowframework/*` no `package.json` para a versão publicada, `bun install`, `bun run check`,
-`bun run build`, olhar `/docs` e uma página alterada, e então publicar.
+## Deploying
+`bun run deploy` (build, then `wrangler deploy`) publishes the `fellow-run` Worker. Deploy only when the
+maintainer asks. Afterwards check that `https://fellow.run/docs/astro` answers 200 without a redirect and that
+the version at the top of `/docs` is the new one. Request logs: Workers Logs of the `fellow-run` Worker, one
+record per request, written by `worker/index.ts`.
 
-## Publicar
-Produção é o conteúdo de `.output/public` na raiz de `fellow.run` (Cloudflare; `_headers` no formato do
-Pages). Publicar pede o OK do Hermes. Depois, conferir `https://fellow.run/docs/vue` (200, sem redirecionar) e
-a versão no topo de `/docs`.
-
-## Armadilhas
-- **Sem SSR:** cada tela é renderizada uma vez no servidor como HTML (`services/render.ts`, `content/home.html`),
-  enviada dentro de `<div id="app">` (`document` do contrato) e de novo como prop, que o componente Vue mostra com
-  `v-html`. Marcação nova entra nesse HTML, não no template do `.vue`, senão some para quem lê sem JavaScript.
-- **Links são `<a href>` comuns.** Site estático não responde navegação Inertia (`<Link>` quebraria).
-- **URL sem barra final.** As páginas saem como `docs/vue.html`; canonical, sitemap e links usam `/docs/vue`.
-- **Cache:** `/assets/*` já foi servido como imutável por um ano. Ao mudar um arquivo de lá de forma que não
-  possa ficar velho no navegador, trocar o nome (foi assim que `app.js` virou `home.js`).
-- `public/docs` e os demais gerados precisam de `bun run sync` antes de `fellow check` num clone novo (os
-  scripts do `package.json` já fazem).
+## Traps
+- **No `@astrojs/cloudflare`.** The adapter prerenders inside workerd and the build never finishes under Bun.
+  The site is fully static; the Worker only serves `dist/` and logs.
+- **No trailing slash.** `build.format: 'file'` writes `docs/vue.html`; canonicals, the sitemap and links use
+  `/docs/vue`.
+- **Cache.** `/assets/*` was once served as immutable for a year. When a file there must not go stale in
+  browsers, rename it (that is how `app.js` became `home.js`).
+- A leftover `.wrangler/deploy/config.json` from another configuration makes `wrangler dev` fail: delete
+  `.wrangler`.
