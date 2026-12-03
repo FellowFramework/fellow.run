@@ -4,9 +4,7 @@ The Fellow Framework website, built with Astro and `@fellowframework/astro`. It 
 example of Fellow with Astro: the guide at https://fellow.run/docs/astro points here, so keep the code something
 worth copying.
 
-## Bun only
-No Node.js: `bunx --bun astro ...`, `bun run`, `bunx wrangler`. The Fellow packages ship TypeScript and do not
-run on Node.
+Bun only: `bunx --bun astro ...`, `bun run`, `bunx wrangler`. The Fellow packages ship TypeScript for Bun.
 
 ## Where things come from
 - `/docs/**` (HTML and `.md`), `llms.txt`, `llms-full.txt`, `sitemap.xml`: generated at build time from
@@ -19,8 +17,8 @@ run on Node.
   `home.html`, `page.js` (the `STATUS` object), `llms-full.md` and `index.md`.
 
 ## Moving to a new framework version
-Raise `@fellowframework/core` and `@fellowframework/astro` in `package.json`, `bun install`, `bun run build`
-(`scripts/check-build.ts` fails on a missing page or a broken link), then look at `/docs` with `bun run preview`.
+Raise `@fellowframework/core`, `@fellowframework/astro` and `@fellowframework/ask` in `package.json`, `bun install`, `bun run build`
+(`scripts/check-build.ts` fails on a missing page or a broken link), then look at `/docs` with `bun run preview`. Raise the site's own version too (below).
 
 ## Versions and releases
 The site has its own semantic version in `package.json`, in alpha while the framework is (`1.0.0-alpha.N`). A
@@ -29,8 +27,7 @@ change that goes to production raises it and adds a section to `CHANGELOG.md`, i
 (pre-)release from that section. Never tag by hand. A push without a new version is verified and not released.
 
 ## Deploying
-`bun run deploy` (build, then `wrangler deploy`) publishes the `fellow-run` Worker. Deploy only when the
-maintainer asks. Afterwards check that `https://fellow.run/docs/astro` answers 200 without a redirect and that
+`bun run deploy` (build, then `wrangler deploy`) publishes the `fellow-run` Worker. Afterwards check that `https://fellow.run/docs/astro` answers 200 without a redirect and that
 the version at the top of `/docs` is the new one. Request logs: Workers Logs of the `fellow-run` Worker, one
 record per request, written by `worker/index.ts`.
 
@@ -41,5 +38,6 @@ record per request, written by `worker/index.ts`.
   `/docs/vue`.
 - **Cache.** `/assets/*` was once served as immutable for a year. When a file there must not go stale in
   browsers, rename it (that is how `app.js` became `home.js`, then `page.js`).
-- A leftover `.wrangler/deploy/config.json` from another configuration makes `wrangler dev` fail: delete
-  `.wrangler`.
+- `wrangler dev` answers as `localhost` (`dev.host`); without it the Worker redirects every request to
+  https://fellow.run, and Chrome remembers that 301 for the port. A leftover `.wrangler/deploy/config.json`
+  from another configuration also breaks it: delete `.wrangler`.
