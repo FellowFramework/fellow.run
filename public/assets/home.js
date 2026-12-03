@@ -8,7 +8,7 @@
 
   const SITE = 'https://fellow.run';
   const REPO = 'https://github.com/FellowFramework/fellow';
-  const VERSION = '1.0.0-alpha.1';
+  const VERSION = document.querySelector('[data-fellow-version]')?.dataset.fellowVersion ?? '1.0.0-alpha';
 
   /* ------------------------------------------------------------------ */
   /* Toast                                                               */
@@ -259,16 +259,18 @@
     70: 'Internal error: a bug in Fellow itself. Report it with the command and output.',
   };
   const QUICKSTART = {
-    common: [`git clone ${REPO}`, 'cd fellow && bun install'],
-    after: ['cd my-app', 'fellow skills:install', 'fellow doctor', 'fellow migrate', 'fellow check --tests', 'fellow dev'],
+    common: [],
+    after: ['cd my-app', 'bun install', 'cp .env.example .env', 'bun fellow skills:install', 'bun fellow doctor', 'bun fellow migrate', 'bun fellow check --tests', 'bun fellow dev'],
   };
   const STATUS = {
     version: VERSION,
     released: '2026-12-03',
     stage: 'alpha: APIs, diagnostics and CLI output may still change before 1.0.0',
-    onNpm: false,
+    onNpm: true,
+    packages: ['@fellowframework/core', '@fellowframework/vue', '@fellowframework/build', '@fellowframework/cli'],
+    docs: `${SITE}/docs`,
     requirements: ['Bun >= 1.4.4', 'PostgreSQL 16', 'a PostgreSQL role that is not a superuser'],
-    notYet: ['SSR', 'semantic search with embeddings', 'measurement with real agents', 'web operations dashboard', 'hosted public module registry', 'npm publication', 'key revocation'],
+    notYet: ['SSR of Vue components with hydration', 'React and Astro adapters', 'semantic search with embeddings', 'measurement with real agents', 'web operations dashboard', 'hosted public module registry', 'key revocation'],
     source: REPO,
   };
 
@@ -297,7 +299,7 @@
     {
       name: 'fellow_get_quickstart',
       title: 'Get the Fellow quickstart',
-      description: 'Returns the exact shell commands to create a new Fellow application from a clone of the repository, for the chosen template. Fellow is not on npm yet.',
+      description: 'Returns the exact shell commands to create a new Fellow application from npm (@fellowframework/cli), for the chosen template.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -309,7 +311,7 @@
       async execute({ template = 'saas', name = 'my-app' }) {
         const safe = /^[a-z][a-z0-9-]*$/.test(name) ? name : 'my-app';
         const t = ['web', 'saas', 'module'].includes(template) ? template : 'saas';
-        const cmds = [...QUICKSTART.common, `bun packages/cli/src/bin.ts new ${safe} --template ${t}`, ...QUICKSTART.after.map((c) => c.replace('my-app', safe))];
+        const cmds = [...QUICKSTART.common, `bunx @fellowframework/cli new ${safe} --template ${t}`, ...QUICKSTART.after.map((c) => c.replace('my-app', safe))];
         return JSON.stringify({ template: t, requirements: STATUS.requirements, commands: cmds }, null, 2);
       },
     },

@@ -1,0 +1,25 @@
+# Fellow Framework
+
+> Fellow is an AI-first engineering platform for modular, secure, multi-tenant applications on Nitro 3, Bun, Vue 3 and PostgreSQL. Every CLI command has `--json` output and stable exit codes, the same operations are offered over MCP, and every change can be reported as an Evidence Report built from verifiable facts. Current version: {{version}} (pre-release, on npm as `@fellowframework/*`). License: MIT.
+
+Fellow does not require or assume any AI provider. Agents operate the engineering cycle (understand, plan, change, verify, report); high-risk actions are bound to a human approval that is never exposed over MCP or `--json`.
+
+## Start here
+
+- [Full context in one file](https://fellow.run/llms-full.txt): everything on this site as Markdown, written for agents
+- [This page as Markdown](https://fellow.run/index.md): the home page without HTML
+- [MCP client config](https://fellow.run/mcp.json): run `bun fellow mcp` from a Fellow project directory
+- [Documentation](https://fellow.run/docs): the pages below as HTML
+- [Source code](https://github.com/FellowFramework/fellow): monorepo, Bun only
+
+{{docs}}
+
+## Tools on this page (WebMCP)
+
+When a WebMCP-aware browser agent visits https://fellow.run, the page registers these tools through `document.modelContext`: `fellow_search_docs`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status`. All are read-only.
+
+## Optional
+
+- [Changelog](https://github.com/FellowFramework/fellow/blob/main/CHANGELOG.md)
+- [Agent benchmark](https://github.com/FellowFramework/fellow/tree/main/benchmarks/agent)
+- [npm packages](https://www.npmjs.com/org/fellowframework)

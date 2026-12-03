@@ -2,7 +2,7 @@
 
 The AI-first engineering platform on Bun, Nitro 3, Vue 3 and PostgreSQL. Every command speaks JSON, every change carries evidence, and the risky ones wait for a person.
 
-Version 1.0.0-alpha.1 · MIT · Bun only · not on npm yet · https://github.com/FellowFramework/fellow
+Version {{version}} · MIT · Bun only · npm: `@fellowframework/*` · Docs: https://fellow.run/docs · https://github.com/FellowFramework/fellow
 
 ## This page has two readers
 
@@ -35,14 +35,15 @@ The MCP server (`fellow mcp`) offers 12 tools. It does not expose approvals, tok
 
 ## Status, honestly
 
-Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, templates. Not yet: SSR, embeddings search, a hosted module registry, npm packages, key revocation.
+Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, templates. Not yet: SSR of Vue components, React and Astro adapters, embeddings search, a hosted module registry, key revocation.
 
 ## Start
 
 ```bash
-git clone https://github.com/FellowFramework/fellow
-cd fellow && bun install
-bun packages/cli/src/bin.ts new my-app --template saas
+bunx @fellowframework/cli new my-app --template saas
+cd my-app && bun install && cp .env.example .env
+bun fellow migrate && bun fellow dev
 ```
 
+Documentation: https://fellow.run/docs (each page also as Markdown, listed in https://fellow.run/llms.txt)
 Full context: https://fellow.run/llms-full.txt

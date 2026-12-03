@@ -12,13 +12,13 @@ Fellow treats an agent as an operator of the engineering cycle: understand, plan
 
 ## Version and status
 
-- Current version: 1.0.0-alpha.1, released 2026-12-03. First pre-release of Fellow 1.0.
+- Current version: {{version}}, a pre-release of Fellow 1.0.
 - Alpha: APIs, diagnostics and CLI output may still change before 1.0.0.
-- Not published on npm yet. Packages ship as TypeScript and run on Bun only.
+- Published on npm as `@fellowframework/core`, `@fellowframework/vue`, `@fellowframework/build` and `@fellowframework/cli` (dist-tag `alpha`). Packages ship as TypeScript and run on Bun only.
 - The public launch will be 1.0.0, after validation and once stable Nitro 3 and Bun releases are out.
-- Requirements from the 1.0.0-alpha.1 release notes: Bun >= 1.4.4, PostgreSQL 16, `nitro@3.0.261103-rc` (pinned), and a PostgreSQL role that is not a superuser.
+- Requirements: Bun >= 1.4.4, PostgreSQL 16, `nitro@3.0.261103-rc` (pinned), and a PostgreSQL role that is not a superuser.
 
-Not built yet: server-side rendering (SSR), semantic search with embeddings, measurement with real agents, a web operations dashboard, a hosted public module registry, npm publication of the packages, and key revocation.
+Not built yet: server-side rendering of Vue components with hydration (pages can declare a server-rendered `document` and be exported as static files), React and Astro adapters, semantic search with embeddings, measurement with real agents, a web operations dashboard, a hosted public module registry, and key revocation.
 
 ## The engineering cycle
 
@@ -80,7 +80,7 @@ Test failures are classified: `code` (exit 1), `environment` (could not run, exi
 Routes are declared with `defineRoute`. Authentication, permission, tenant, input and output validation are enforced by the pipeline; Nitro still does the routing. The typed client, JSON Schema and OpenAPI 3.1 are generated from the same contracts, with no second source of truth.
 
 ```ts
-import { defineRoute } from '@fellow/core'
+import { defineRoute } from '@fellowframework/core'
 import { documentInputSchema, documentSchema } from '../entities/document'
 import { createDocument } from '../services/documents'
 
@@ -114,7 +114,7 @@ Field syntax example: `--fields title:string,summary:text?,status:string` (a tra
 
 ## Front end
 
-Vue 3 without Vite: `Bun.build` builds the client, Nitro v3 serves the server, with state-preserving HMR, all in one Bun process, without Nuxt (ADR 0017). Pages use the Inertia protocol. `@fellow/vue` provides a typed client, `useForm`, `useQuery`, `usePagination` and `useAuth`.
+Vue 3 without Vite: `Bun.build` builds the client, Nitro v3 serves the server, with state-preserving HMR, all in one Bun process, without Nuxt (ADR 0017). Pages use the Inertia protocol. `@fellowframework/vue` provides a typed client, `useForm`, `useQuery`, `usePagination` and `useAuth`.
 
 ## Modules
 
@@ -126,12 +126,11 @@ PostgreSQL queue (SKIP LOCKED, retries, dead letter, idempotency) transactional 
 
 ## Quickstart
 
-Fellow is not on npm yet. From a clone of the repository:
+Fellow is on npm under the `@fellowframework` scope:
 
 ```bash
-git clone https://github.com/FellowFramework/fellow
-cd fellow && bun install
-bun packages/cli/src/bin.ts new my-app --template saas
+bunx @fellowframework/cli new my-app --template saas
+cd my-app && bun install && cp .env.example .env
 ```
 
 Templates: `web` (Vue applications), `saas` (web plus the `accounts` module and per-tenant module activation), `module` (for module authors). Every template passes `fellow check` as generated.

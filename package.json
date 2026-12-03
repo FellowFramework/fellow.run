@@ -1,0 +1,30 @@
+{
+  "name": "fellow-run",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "bun scripts/sync-docs.ts",
+    "dev": "bun run sync && fellow dev",
+    "build": "bun run sync && fellow build --preset static && bun scripts/finish-export.ts",
+    "preview": "bunx serve .output/public",
+    "test": "fellow test",
+    "check": "bun run sync && fellow check --tests",
+    "fellow": "fellow"
+  },
+  "dependencies": {
+    "@fellowframework/core": "1.0.0-alpha.2",
+    "@fellowframework/vue": "1.0.0-alpha.2",
+    "@inertiajs/vue3": "^3.11.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@fellowframework/build": "1.0.0-alpha.2",
+    "@fellowframework/cli": "1.0.0-alpha.2",
+    "@types/bun": "latest",
+    "nitro": "3.0.261103-rc",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "bun": ">=1.4.4"
+  }
+}
