@@ -1,4 +1,4 @@
-# Cloudflare Pages headers for fellow.run
+# Headers for fellow.run (applied by the Workers assets binding)
 
 /*
   Link: </llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt"

@@ -10,6 +10,12 @@
     "run_worker_first": true,
     "not_found_handling": "404-page"
   },
-  "routes": [{ "pattern": "fellow.run", "custom_domain": true }],
+  // One public address: www answers only to redirect (worker/index.ts), and there is no workers.dev copy.
+  "routes": [
+    { "pattern": "fellow.run", "custom_domain": true },
+    { "pattern": "www.fellow.run", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": { "enabled": true }
 }

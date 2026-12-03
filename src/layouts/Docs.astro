@@ -13,8 +13,15 @@ interface Props {
 const { title, description, current, headings = [] } = Astro.props
 const groups = grouped(await docs())
 const path = current ? `/docs/${current}` : '/docs'
+const crumb = (position: number, name: string, item: string) => ({ '@type': 'ListItem', position, name, item: new URL(item, Astro.site).href })
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [crumb(1, 'Fellow Framework', '/'), crumb(2, 'Docs', '/docs'), ...(current ? [crumb(3, title.split(' · ')[0]!, path)] : [])],
+}
 ---
 <Base title={title} description={description} path={path} markdown={current ? `/docs/${current}.md` : undefined}>
+  <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(breadcrumbs)} />
   <div class="docs">
     <a class="skip" href="#main">Skip to content</a>
     <header class="nav docs-top">
