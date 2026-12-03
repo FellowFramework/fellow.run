@@ -152,52 +152,6 @@
   }));
 
   /* ------------------------------------------------------------------ */
-  /* Docs: llms-full.txt, split into sections, with a small BM25 search  */
-  /* ------------------------------------------------------------------ */
-  let docsPromise;
-  function loadDocs() {
-    docsPromise ??= fetch('/llms-full.txt', { cache: 'force-cache' })
-      .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(parseSections)
-      .catch(() => null);
-    return docsPromise;
-  }
-  const STOP = new Set('a an and are as at be by can do does for from how i if in is it its of on or so that the this to what when where which who why with you your fellow'.split(' '));
-  const SYN = { tenants: 'tenant', tenancy: 'tenant', isolation: 'tenant rls', apart: 'tenant isolation', separate: 'tenant isolation', npm: 'npm published', install: 'install clone quickstart', mcp: 'mcp tools', approve: 'approval', approvals: 'approval', exit: 'exit code', error: 'exit code diagnostic', agents: 'agent', test: 'tests verify', tests: 'tests verify', route: 'routes contract', routes: 'contract', ssr: 'ssr rendering' };
-  const tok = (s) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9-]+/g)?.flatMap((w) => {
-    if (STOP.has(w)) return [];
-    const base = w.length > 4 && w.endsWith('s') ? w.slice(0, -1) : w;
-    return SYN[w] ? [base, ...SYN[w].split(' ')] : [base];
-  }) ?? [];
-
-  function parseSections(text) {
-    const parts = text.split(/\n(?=## )/);
-    const sections = parts.slice(1).map((p) => {
-      const title = p.match(/^## (.+)/)[1].trim();
-      return { title, body: p.replace(/^## .+\n/, '').trim(), terms: tok(title + ' ' + title + ' ' + p) };
-    });
-    const N = sections.length, df = new Map();
-    sections.forEach((s) => new Set(s.terms).forEach((t) => df.set(t, (df.get(t) || 0) + 1)));
-    const avg = sections.reduce((a, s) => a + s.terms.length, 0) / N;
-    return {
-      sections,
-      search(q, k = 3) {
-        const qt = [...new Set(tok(q))];
-        return sections.map((s) => {
-          let score = 0;
-          for (const t of qt) {
-            const f = s.terms.filter((x) => x === t).length;
-            if (!f) continue;
-            const idf = Math.log(1 + (N - df.get(t) + 0.5) / (df.get(t) + 0.5));
-            score += idf * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * s.terms.length / avg));
-          }
-          return { ...s, score };
-        }).filter((s) => s.score > 0).sort((a, b) => b.score - a.score).slice(0, k);
-      },
-    };
-  }
-
-  /* ------------------------------------------------------------------ */
   /* Vertical slice planner (also a declarative WebMCP tool)              */
   /* ------------------------------------------------------------------ */
   function planSlice({ module, entity, fields }) {
@@ -288,13 +242,8 @@
         required: ['query'],
       },
       annotations: { readOnlyHint: true },
-      async execute({ query, limit = 3 }) {
-        const docs = await loadDocs();
-        if (!docs) return `Could not load ${SITE}/llms-full.txt. Fetch it directly.`;
-        const hits = docs.search(query, Math.min(5, Math.max(1, limit | 0 || 3)));
-        if (!hits.length) return `No section of llms-full.txt matches "${query}". The full file is at ${SITE}/llms-full.txt.`;
-        return hits.map((h) => `## ${h.title}\n\n${h.body}`).join('\n\n---\n\n') + `\n\nSource: ${SITE}/llms-full.txt`;
-      },
+      // Registered by <fellow-ask tool-name="fellow_search_docs">; listed here for the agent view.
+      external: true,
     },
     {
       name: 'fellow_get_quickstart',
@@ -359,6 +308,7 @@
   const webmcpReady = (async () => {
     if (!modelContext || typeof modelContext.registerTool !== 'function') return false;
     for (const t of TOOLS) {
+      if (t.external) { toolsRegistered++; continue; }
       const run = t.execute;
       try {
         await modelContext.registerTool({
@@ -450,7 +400,7 @@
       const head = ok
         ? `<span class="c">document.modelContext</span> · ${toolsRegistered} imperative + 1 declarative tool registered on this page.\n\n`
         : `<span class="a">This browser has no WebMCP.</span> In a WebMCP-aware browser these tools are registered on this page (Chrome: origin trial from 149, or chrome://flags/#enable-webmcp-testing).\n\n`;
-      const defs = [...TOOLS.map(({ execute, ...d }) => d), DECLARATIVE];
+      const defs = [...TOOLS.map(({ execute, external, ...d }) => d), DECLARATIVE];
       lensBody.innerHTML = head + defs.map((d) => hlMarkdown(`## ${d.name}\n`) + esc(JSON.stringify(d, null, 2))).join('\n\n');
     } else {
       const lines = $$('head link[rel="canonical"], head link[rel="alternate"], head meta[name="description"]').map((n) => n.outerHTML);
@@ -480,134 +430,12 @@
   if (location.hash === '#agent') setLens(true);
 
   /* ------------------------------------------------------------------ */
-  /* Ask the Fellows: on-device Prompt API, grounded in llms-full.txt    */
+  /* Ask and translation: <fellow-ask> from @fellowframework/ask         */
+  /* (src/scripts/home-ask.ts). Here, only how the page reacts to it.     */
   /* ------------------------------------------------------------------ */
-  const askForm = $('[data-ask]');
-  const answer = $('[data-answer]');
-  let session = null;
-
-  function showPassages(hits, why) {
-    answer.innerHTML = `<p class="meta">${esc(why)}</p>` + (hits.length
-      ? hits.map((h) => `<p class="src">llms-full.txt › ${esc(h.title)}</p><p class="passage">${esc(h.body.length > 520 ? h.body.slice(0, 520).replace(/\s+\S*$/, '') + ' …' : h.body)}</p>`).join('')
-      : '<p>Nothing in llms-full.txt matches that. Try other words, or read the full file.</p>');
-  }
-
-  async function ask(q) {
-    look.at(answer, 4000);
-    answer.innerHTML = '<p class="t-dim">Looking it up…</p>';
-    const docs = await loadDocs();
-    if (!docs) { answer.innerHTML = '<p>Could not load <a href="/llms-full.txt">llms-full.txt</a>. Open it directly.</p>'; return; }
-    const hits = docs.search(q, 3);
-    const cap = await probe;
-    if (!['available', 'downloadable', 'downloading'].includes(cap.prompt)) {
-      showPassages(hits, 'No built-in model in this browser, so here are the matching sections, word for word:');
-      return;
-    }
-    if (!hits.length) { answer.innerHTML = '<p>That isn\'t covered in llms-full.txt, so the Fellows won\'t guess. Try other words.</p>'; return; }
-    try {
-      if (!session) {
-        answer.innerHTML = '<p class="t-dim">Waking the on-device model…</p>';
-        session = await LanguageModel.create({
-          expectedInputs: [{ type: 'text', languages: ['en'] }],
-          expectedOutputs: [{ type: 'text', languages: ['en'] }],
-          initialPrompts: [{
-            role: 'system',
-            content: 'You answer questions about Fellow Framework, using only the context you are given. If the context does not contain the answer, say that it is not covered and suggest reading https://fellow.run/llms-full.txt. Never invent commands, numbers or features. Be brief: at most five sentences. Reply in the language of the question.',
-          }],
-          monitor(m) {
-            m.addEventListener('downloadprogress', (e) => {
-              answer.innerHTML = `<p class="t-dim">Downloading the on-device model: ${Math.round(e.loaded * 100)}%. This happens once.</p>`;
-            });
-          },
-        });
-      }
-      const context = hits.map((h) => `## ${h.title}\n${h.body.slice(0, 2400)}`).join('\n\n');
-      const stream = session.promptStreaming(`Context:\n${context}\n\nQuestion: ${q}`);
-      answer.textContent = '';
-      const out = document.createElement('p');
-      answer.appendChild(out);
-      let text = '';
-      for await (const chunk of stream) {
-        text = chunk.startsWith(text) && text ? chunk : text + chunk; // works with delta and cumulative streams
-        out.textContent = text;
-      }
-      const meta = document.createElement('p');
-      meta.className = 'meta';
-      meta.textContent = 'Answered on your device · from ' + hits.map((h) => h.title).join(', ');
-      answer.appendChild(meta);
-    } catch (err) {
-      console.warn('[fellow] Prompt API', err);
-      session = null;
-      showPassages(hits, 'The on-device model could not answer, so here are the matching sections:');
-    }
-  }
-  askForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const q = new FormData(askForm).get('q')?.toString().trim();
-    if (q) ask(q);
-  });
-  $$('.sugg').forEach((b) => b.addEventListener('click', () => {
-    const input = $('#q'); input.value = b.dataset.q; ask(b.dataset.q);
-  }));
-
-  /* ------------------------------------------------------------------ */
-  /* Translate the page on device                                         */
-  /* ------------------------------------------------------------------ */
-  (async () => {
-    const box = $('[data-translate]');
-    if (!box || userLang === 'en' || !('Translator' in self)) return;
-    const cap = await probe;
-    if (!cap.translator || ['unavailable', 'missing'].includes(cap.translator)) return;
-    let name = userLang;
-    try { name = new Intl.DisplayNames([navigator.language], { type: 'language' }).of(userLang) || userLang; } catch {}
-    $('[data-lang-name]', box).textContent = name;
-    box.hidden = false;
-    const btn = $('[data-translate-btn]', box);
-    const originals = new Map();
-    let translated = false, translator = null;
-
-    function textNodes() {
-      const roots = [$('main'), $('.nav-links'), $('.footer')].filter(Boolean);
-      const out = [];
-      for (const root of roots) {
-        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-          acceptNode: (n) => {
-            if (!n.nodeValue.trim() || n.nodeValue.trim().length < 2) return NodeFilter.FILTER_REJECT;
-            if (n.parentElement.closest('code, pre, .mono, script, style, svg, .lens, [data-answer], [data-translate]')) return NodeFilter.FILTER_REJECT;
-            return NodeFilter.FILTER_ACCEPT;
-          },
-        });
-        while (w.nextNode()) out.push(w.currentNode);
-      }
-      return out;
-    }
-    btn.addEventListener('click', async () => {
-      if (translated) {
-        originals.forEach((v, n) => (n.nodeValue = v));
-        translated = false; btn.innerHTML = `Read this page in <span data-lang-name>${esc(name)}</span>`;
-        document.documentElement.lang = 'en';
-        return;
-      }
-      btn.disabled = true; btn.textContent = 'Translating on your device…';
-      try {
-        translator ??= await Translator.create({
-          sourceLanguage: 'en', targetLanguage: userLang,
-          monitor(m) { m.addEventListener('downloadprogress', (e) => { btn.textContent = `Downloading language pack: ${Math.round(e.loaded * 100)}%`; }); },
-        });
-        for (const n of textNodes()) {
-          if (!originals.has(n)) originals.set(n, n.nodeValue);
-          const src = originals.get(n);
-          const lead = src.match(/^\s*/)[0], trail = src.match(/\s*$/)[0];
-          n.nodeValue = lead + (await translator.translate(src.trim())) + trail;
-        }
-        translated = true; btn.textContent = 'Back to English';
-        document.documentElement.lang = userLang;
-      } catch (err) {
-        console.warn('[fellow] Translator', err);
-        btn.textContent = 'Translation unavailable here';
-      } finally { btn.disabled = false; }
-    });
-  })();
+  const askEl = $('fellow-ask');
+  askEl?.addEventListener('fellow-ask-question', () => look.at(askEl, 4000));
+  document.addEventListener('fellow-ask-tool', () => toast('An agent used <span class="mono">fellow_search_docs</span> on this page.'));
 
   // A friendly hello for anyone reading the console — human or not.
   console.log('%c[◐ ◑] fellow', 'font-weight:700;color:#01B9E0', `\nNever build alone. Agents: start at ${SITE}/llms.txt`);

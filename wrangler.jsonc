@@ -15,6 +15,8 @@
     { "pattern": "fellow.run", "custom_domain": true },
     { "pattern": "www.fellow.run", "custom_domain": true }
   ],
+  // Local preview answers as localhost; with the route's host it would redirect to https://fellow.run forever.
+  "dev": { "host": "localhost" },
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true }

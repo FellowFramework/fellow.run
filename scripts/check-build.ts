@@ -28,7 +28,7 @@ for (const page of pages) {
 for (const topic of topics) if (!existsSync(join(out, `docs/${topic.slug}.md`))) problems.push(`docs/${topic.slug}.md: missing`)
 const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8')
 if (sitemap.match(/<loc>/g)?.length !== pages.length) problems.push('sitemap.xml: it must list every HTML page and nothing else')
-for (const file of ['llms.txt', 'llms-full.txt', 'index.md', 'sitemap.xml', '_headers', '404.html', 'assets/home.js']) {
+for (const file of ['llms.txt', 'llms-full.txt', 'index.md', 'sitemap.xml', '_headers', '404.html', 'assets/page.js']) {
   if (!existsSync(join(out, file))) problems.push(`${file}: missing`)
 }
 if (!readFileSync(join(out, 'docs.html'), 'utf8').includes(frameworkVersion(root))) problems.push('docs.html: the framework version is not shown')

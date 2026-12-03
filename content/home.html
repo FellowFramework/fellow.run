@@ -339,21 +339,13 @@
       </div>
     </div>
 
-    <form class="ask" data-ask>
-      <label for="q" class="ask-label">Your question</label>
-      <div class="ask-row">
-        <input id="q" name="q" type="text" placeholder="How does Fellow keep tenants apart?" autocomplete="off" required data-look>
-        <button class="btn btn-primary" type="submit">Ask</button>
-      </div>
-      <div class="ask-suggest">
-        <button type="button" class="sugg" data-q="What can an agent never do over MCP?">What can an agent never do over MCP?</button>
-        <button type="button" class="sugg" data-q="What does exit code 3 mean?">What does exit code 3 mean?</button>
-        <button type="button" class="sugg" data-q="Is Fellow on npm?">Is Fellow on npm?</button>
-      </div>
-      <div class="answer" data-answer aria-live="polite">
+    <div class="ask">
+      <fellow-ask source="/llms-full.txt" subject="Fellow Framework" lang="en" tool-name="fellow_search_docs"
+        placeholder="How does Fellow keep tenants apart?"
+        suggestions="What can an agent never do over MCP?|What does exit code 3 mean?|Is Fellow on npm?" data-look>
         <p class="t-dim">Answers come from the same file agents read. If it isn't in there, the Fellows will say so.</p>
-      </div>
-    </form>
+      </fellow-ask>
+    </div>
   </div>
 </section>
 

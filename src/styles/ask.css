@@ -1,0 +1,13 @@
+/* <fellow-ask> (@fellowframework/ask) in the Ask section */
+fellow-ask{--fellow-ask-gap:10px;--fellow-ask-radius:14px;--fellow-ask-border:var(--line);--fellow-ask-field:var(--deep);--fellow-ask-accent:var(--cloud);--fellow-ask-accent-text:var(--deep)}
+fellow-ask::part(label){font:13px var(--mono);color:var(--muted);margin-bottom:10px;opacity:1}
+fellow-ask::part(input){height:52px;padding:0 16px;font:15px var(--mono);color:var(--cloud);box-sizing:border-box}
+fellow-ask::part(input):focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(1,185,224,.2)}
+fellow-ask::part(button){min-height:52px;padding:0 22px;font:600 15px var(--sans)}
+fellow-ask::part(suggestions){gap:8px;margin:14px 0 18px}
+fellow-ask::part(suggestion){font:13px var(--sans);color:#C9D2DF;border-color:var(--line);min-height:36px;padding:0 14px}
+fellow-ask::part(answer){min-height:150px;border-radius:16px;background:#0A0F1A;border:1px solid var(--line);padding:18px 20px;font-size:15.5px;color:#D7DEEA;margin-top:0}
+fellow-ask::part(source){font:12px var(--mono);color:var(--cyan)}
+fellow-ask::part(passage){color:#C9D2DF;font-size:14.5px}
+fellow-ask::part(meta),fellow-ask::part(status){font:12px var(--mono);color:var(--muted);opacity:1}
+@media (max-width:640px){fellow-ask::part(form){flex-direction:column}}

@@ -13,13 +13,20 @@ run on Node.
   `node_modules/@fellowframework/core/docs` by the `fellowDocs()` loader. There is no documentation in this
   repository; documentation changes belong in the framework.
 - Home page: `content/home.html`; its behaviour (WebMCP tools, Ask, agent view, the eyes) is
-  `public/assets/home.js`.
+  `public/assets/page.js`. Ask, the WebMCP search and the translation are `<fellow-ask>` from
+  `@fellowframework/ask`, wired in `src/scripts/home-ask.ts`.
 - `{{version}}` in `content/` becomes the installed core version. When what the framework offers changes, align
-  `home.html`, `home.js` (the `STATUS` object), `llms-full.md` and `index.md`.
+  `home.html`, `page.js` (the `STATUS` object), `llms-full.md` and `index.md`.
 
 ## Moving to a new framework version
 Raise `@fellowframework/core` and `@fellowframework/astro` in `package.json`, `bun install`, `bun run build`
 (`scripts/check-build.ts` fails on a missing page or a broken link), then look at `/docs` with `bun run preview`.
+
+## Versions and releases
+The site has its own semantic version in `package.json`, in alpha while the framework is (`1.0.0-alpha.N`). A
+change that goes to production raises it and adds a section to `CHANGELOG.md`, in the same commit. On push to
+`main`, `.github/workflows/release.yml` tests and builds on Bun, then creates the tag `v<version>` and the GitHub
+(pre-)release from that section. Never tag by hand. A push without a new version is verified and not released.
 
 ## Deploying
 `bun run deploy` (build, then `wrangler deploy`) publishes the `fellow-run` Worker. Deploy only when the
@@ -33,6 +40,6 @@ record per request, written by `worker/index.ts`.
 - **No trailing slash.** `build.format: 'file'` writes `docs/vue.html`; canonicals, the sitemap and links use
   `/docs/vue`.
 - **Cache.** `/assets/*` was once served as immutable for a year. When a file there must not go stale in
-  browsers, rename it (that is how `app.js` became `home.js`).
+  browsers, rename it (that is how `app.js` became `home.js`, then `page.js`).
 - A leftover `.wrangler/deploy/config.json` from another configuration makes `wrangler dev` fail: delete
   `.wrangler`.
