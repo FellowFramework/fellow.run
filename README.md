@@ -1,4 +1,18 @@
-# fellow.run
+<p align="center">
+  <a href="https://fellow.run">
+    <img src="https://raw.githubusercontent.com/FellowFramework/.github/main/assets/fellow-banner.webp" alt="Fellow Framework: never build alone. The Explorer (cyan) and the Builder (amber)." width="100%">
+  </a>
+</p>
+
+<h1 align="center">fellow.run</h1>
+
+<p align="center">
+  <a href="https://fellow.run"><img src="https://img.shields.io/website?url=https%3A%2F%2Ffellow.run&style=flat-square&label=fellow.run&up_color=01B9E0" alt="fellow.run status"></a>
+  <a href="https://github.com/FellowFramework/fellow.run/releases"><img src="https://img.shields.io/github/v/release/FellowFramework/fellow.run?include_prereleases&style=flat-square&color=FEA800" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/built%20with-Astro%20%2B%20%40fellowframework%2Fastro-00A3D7?style=flat-square" alt="Built with Astro and @fellowframework/astro">
+  <img src="https://img.shields.io/badge/hosted%20on-Cloudflare%20Workers-FE682D?style=flat-square" alt="Cloudflare Workers">
+  <img src="https://img.shields.io/badge/runtime-Bun-101827?style=flat-square&logo=bun&logoColor=F5F7FA" alt="Bun">
+</p>
 
 The website of [Fellow Framework](https://fellow.run), and the reference example of **Fellow with Astro**: an
 [Astro](https://astro.build) site that uses [`@fellowframework/astro`](https://www.npmjs.com/package/@fellowframework/astro)
@@ -36,6 +50,20 @@ change. The guide for the integration is https://fellow.run/docs/astro.
 | `content/` | The home page as HTML and the templates of `llms.txt`, `llms-full.txt` and `index.md` (`{{version}}` is the installed framework) |
 | `public/` | Files served as they are: images, `page.js` (WebMCP tools, agent view), `site.css`, `_headers`, `404.html` |
 | `worker/` | The Cloudflare Worker that serves `dist/` and logs each request |
+
+## FAQ
+
+### How does the site stay in sync with the framework?
+It does not keep a copy of the documentation. `fellowDocs()` from `@fellowframework/astro` reads the `docs/` folder of the installed `@fellowframework/core` at build time, so upgrading the dependency is what updates https://fellow.run/docs, and a new guide in the framework appears without any change here.
+
+### Why is every page also available as Markdown?
+Agents read Markdown better than HTML. Every docs page has a `.md` twin (for example https://fellow.run/docs/routes.md), `/llms.txt` is the index and `/llms-full.txt` is the whole documentation in one file. The Markdown copies send `Link: rel="canonical"` to their HTML page, so search engines index one URL per page.
+
+### How does "Ask" answer without a server?
+It is `<fellow-ask>` from `@fellowframework/ask`: a search over the sections of `/llms-full.txt` runs in the browser, and the browser's built-in model (Chrome's Prompt API) writes the answer on the user's device. Without a built-in model, the matching sections are shown word for word. The same search is offered to browser agents through WebMCP.
+
+### How is it versioned?
+Semantic versioning, in alpha for as long as the framework is (`1.0.0-alpha.N`). Each new version in `package.json` with its `CHANGELOG.md` section is tagged and released by GitHub Actions.
 
 ## License
 
