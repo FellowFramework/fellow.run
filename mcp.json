@@ -1,0 +1,9 @@
+{
+  "$comment": "Example MCP client config for a Fellow application. Run from the application directory. See https://fellow.run/llms-full.txt#mcp-server",
+  "mcpServers": {
+    "fellow": {
+      "command": "bun",
+      "args": ["fellow", "mcp"]
+    }
+  }
+}

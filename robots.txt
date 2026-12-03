@@ -1,0 +1,7 @@
+# fellow.run welcomes agents and crawlers.
+# Start with /llms.txt (index) or /llms-full.txt (everything, one file).
+
+User-agent: *
+Allow: /
+
+Sitemap: https://fellow.run/sitemap.xml
