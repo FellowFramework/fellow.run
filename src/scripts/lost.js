@@ -1,15 +1,18 @@
-/* fellow.run — the 404 page (public/404.html). Lost, but not alone.
-   Plain script, no build step: served as-is from /assets. Candidates for "did you mean" come from /sitemap.xml. */
+/* fellow.run — the 404 page (src/pages/404.astro). Lost, but not alone.
+   Bundled by Astro. Candidates for "did you mean" are the site's pages plus every documentation page, written
+   into the page at build time from the docs collection. Its tools for browser agents go through
+   @fellowframework/ask (WebMCP). */
+import { defineTool, registerTools } from '@fellowframework/ask';
+import { REPOSITORY, SITE } from '../agent/tools';
+
 (() => {
-  'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rand = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SITE = 'https://fellow.run';
-  const REPO = 'https://github.com/FellowFramework/fellow';
+  const REPO = REPOSITORY;
 
   /* ---------------- where are we ---------------- */
   let path = '/';
@@ -34,7 +37,7 @@
 
   /* ---------------- path-aware hints ---------------- */
   const HINTS = [
-    { re: /^\/mcp(\/|\.|$)/i, hint: 'The MCP server isn\'t a page: it lives in your project. Run <code>bun fellow mcp</code> inside a Fellow app. Client config: <a href="/mcp.json"><code>/mcp.json</code></a>.', e: ['MCP? Out here?', 'It lives in the project.'], b: ['<code>bun fellow mcp</code>'] },
+    { re: /^\/mcp(\/|\.|$)/i, hint: 'The MCP server for these docs is <code>https://fellow.run/mcp</code>, exactly that path, over POST: <code>claude mcp add --transport http fellow-docs https://fellow.run/mcp</code>. Inside a Fellow app, use <code>bun fellow mcp</code>. Both in <a href="/mcp.json"><code>/mcp.json</code></a>.', e: ['MCP? Right next door.', 'No trailing anything.'], b: ['<code>/mcp</code>, over POST.'] },
     { re: /^\/(wp-|wordpress|admin|administrator|phpmyadmin|\.env|\.git|\.aws|config|backup|server-status|xmlrpc)/i, hint: 'Nothing to find here. Secrets are one of the things that wait for <code>fellow approve</code>, and for a person.', e: ['Nice try.'], b: ['Secrets need a human.'] },
     { re: /^\/\.well-known/i, hint: 'No well-known file here yet. For agents, the front door is <a href="/llms.txt"><code>/llms.txt</code></a>.', e: ['Well-known? Not to me.'], b: ['Try <code>/llms.txt</code>.'] },
     { re: /^\/(api|openapi|swagger|graphql|rest)\b/i, hint: 'This site has no API. Fellow generates OpenAPI 3.1 for <em>your</em> application, from its route contracts.', e: ['An API? Here?'], b: ['Yours will have one.'] },
@@ -56,7 +59,7 @@
     { href: '/', label: '/', title: 'Home', why: 'Never build alone. The whole story on one page.', kw: 'home index start fellow framework main landing site' },
     { href: '/#cycle', label: '/#cycle', title: 'The cycle', why: 'Understand, plan, change, verify, report, approve.', kw: 'cycle workflow understand plan change verify report approve task tasks evidence context' },
     { href: '/#protocol', label: '/#protocol', title: 'Protocol and MCP', why: 'Exit codes, and the MCP server inside every project.', kw: 'protocol mcp exit codes code tools server json agent model context' },
-    { href: '/mcp.json', label: '/mcp.json', title: 'MCP client config', why: 'Run bun fellow mcp from a Fellow project.', kw: 'mcp json config client server claude cursor setup model context protocol' },
+    { href: '/mcp.json', label: '/mcp.json', title: 'MCP client config', why: 'The docs server at fellow.run/mcp, and bun fellow mcp inside a project.', kw: 'mcp json config client server remote http claude cursor setup model context protocol' },
     { href: '/#contracts', label: '/#contracts', title: 'Contracts', why: 'defineRoute, OpenAPI 3.1, two-layer tenant isolation.', kw: 'contracts contract routes route api openapi defineroute tenant tenants tenancy rls schema zod security' },
     { href: '/#ask', label: '/#ask', title: 'Ask the Fellows', why: 'On-device answers from llms-full.txt.', kw: 'ask question questions help chat search ai prompt faq' },
     { href: '/#status', label: '/#status', title: 'Status', why: 'Alpha, and honest about what isn\'t built yet.', kw: 'status roadmap version alpha release ssr missing todo' },
@@ -71,27 +74,14 @@
     { href: REPO, label: 'github', title: 'Source on GitHub', why: 'MIT. Bun only.', kw: 'github source code repo repository git clone contribute license issues' },
   ];
   PAGES.forEach((p) => (p.words = p.kw.split(' ')));
-  // Every documentation page joins the candidates, from the sitemap the site already publishes.
-  const titleOf = (slug) => slug.split(/[-/]/).filter(Boolean).map((w) => (w.length <= 3 && /^(api|adr|cli|mcp|rls|ssr|sse)$/.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1))).join(' ');
-  async function loadSitemap() {
-    try {
-      const r = await fetch('/sitemap.xml', { cache: 'force-cache' });
-      if (!r.ok) return false;
-      const xml = await r.text();
-      let added = 0;
-      for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-        let p; try { p = new URL(loc).pathname; } catch { continue; }
-        const m = /^\/docs\/(.+)$/.exec(p);
-        if (!m || PAGES.some((x) => x.href === p)) continue;
-        const slug = m[1];
-        const adr = /^adr\/(\d+)-(.+)$/.exec(slug);
-        const title = adr ? `ADR ${adr[1]} · ${titleOf(adr[2])}` : titleOf(slug);
-        const kw = `${slug.replace(/[-/]/g, ' ')} docs guide${adr ? ' adr decision' : ''}`;
-        PAGES.push({ href: p, label: p, title, why: adr ? 'Architecture decision record.' : 'Guide in the documentation.', kw, words: kw.split(' ') });
-        added++;
-      }
-      return added > 0;
-    } catch { return false; }
+  const tokens = (s) => (s.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[a-z0-9]+/g) || []).filter((t) => !['html', 'htm', 'www', 'the', 'a', 'of', 'and'].includes(t));
+  // Every documentation page joins the candidates: the list is written into the page at build time.
+  const DOCS = (() => { try { return JSON.parse($('#fellow-pages').textContent); } catch { return []; } })();
+  for (const doc of DOCS) {
+    if (PAGES.some((x) => x.href === doc.path)) continue;
+    const adr = /^\/docs\/adr\//.test(doc.path);
+    const kw = `${doc.path.slice(6).replace(/[-/]/g, ' ')} ${doc.title.toLowerCase()} docs guide${adr ? ' adr decision' : ''}`;
+    PAGES.push({ href: doc.path, label: doc.path, title: doc.title, why: doc.description || (adr ? 'Architecture decision record.' : 'Guide in the documentation.'), kw, words: tokens(kw) });
   }
   function lev(a, b) {
     if (Math.abs(a.length - b.length) > 2) return 9;
@@ -101,7 +91,6 @@
       d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     return d[a.length][b.length];
   }
-  const tokens = (s) => (s.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[a-z0-9]+/g) || []).filter((t) => !['html', 'htm', 'www', 'the', 'a', 'of', 'and'].includes(t));
   function findPages(q, k = 3) {
     const qt = tokens(q);
     const scored = PAGES.map((p) => {
@@ -143,7 +132,6 @@
   $('#fellow-404').textContent = JSON.stringify(info, null, 2);
   }
   renderSuggestions();
-  loadSitemap().then((more) => { if (more) { suggestions = findPages(path); renderSuggestions(); } });
 
   /* ---------------- the stage ---------------- */
   const stage = $('[data-stage]');
@@ -455,7 +443,7 @@
           '  pwd · whoami      where and who',
           '  fellow            meet the Fellows',
           '  fellow doctor     check this site',
-          '  fellow mcp        where the MCP server lives',
+          '  fellow mcp        where the MCP servers live',
           '  clear · history   housekeeping',
           '<span class="c-dim">There are a few more. Agents tend to find them.</span>'].join('\n'));
         break;
@@ -494,7 +482,7 @@
         const sub = (args[0] || '').toLowerCase();
         if (!sub) { print(ART + '   <b>FELLOW</b> — Never build alone.\n\n<span class="c-dim">This is a 404, not the CLI. The real one: </span><span class="c-amber">bunx @fellowframework/cli new my-app</span>'); hop(explorer); setTimeout(() => hop(builder), 120); break; }
         if (sub === 'doctor') { await doctor(); break; }
-        if (sub === 'mcp') { print('The MCP server runs inside a Fellow application, on stdio:\n  <span class="c-amber">bun fellow mcp</span>\nClient config: <a href="/mcp.json">/mcp.json</a>\nNever exposed over MCP: approvals, tokens, destructive migrations, forced overwrites.'); break; }
+        if (sub === 'mcp') { print('Two MCP servers:\n  <span class="c-amber">https://fellow.run/mcp</span>   these docs, over HTTP (POST): <span class="c-amber">claude mcp add --transport http fellow-docs https://fellow.run/mcp</span>\n  <span class="c-amber">bun fellow mcp</span>            inside a Fellow application, on stdio\nClient config: <a href="/mcp.json">/mcp.json</a>\nNever exposed over MCP: approvals, tokens, destructive migrations, forced overwrites.'); break; }
         if (sub === 'approve') { print('<span class="c-coral">fellow approve</span> only works in a real terminal, run by a person. Never over MCP or --json.\n<b>Agents propose. People approve.</b>'); break; }
         if (sub === 'help') { print('In a real project: <span class="c-amber">fellow help --json</span> lists every command, argument and option. Here, try <span class="c-amber">help</span>.'); break; }
         print(`This 404 only knows <span class="c-amber">fellow</span>, <span class="c-amber">fellow doctor</span> and <span class="c-amber">fellow mcp</span>. The real CLI knows much more. (exit 2, invalid usage)`);
@@ -536,23 +524,13 @@
     print(`→ suggestion: <a href="${esc(s.href)}">${esc(s.title)}</a> <span class="c-dim">${esc(s.label)}</span>`);
   }
 
-  const HAIKU_FALLBACK = 'Four, then zero, four.\nA page that wandered alone.\nCome. We\'ll build it back.';
+  const HAIKUS = [
+    'Four, then zero, four.\nA page that wandered alone.\nCome. We\'ll build it back.',
+    'No route answers here.\nTwo Fellows read the sitemap.\nThe way home is short.',
+    'Exit code: four-oh-four.\nNot a bug, just a wrong turn.\nThe docs know the road.',
+  ];
   async function haiku() {
-    if ('LanguageModel' in self) {
-      try {
-        const a = await LanguageModel.availability({ expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }] });
-        if (a === 'available') {
-          print('<span class="c-dim">writing on your device …</span>');
-          const timeout = (ms) => new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms));
-          const s = await Promise.race([LanguageModel.create({ expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }] }), timeout(8000)]);
-          const t = await Promise.race([s.prompt(`Write one original haiku (three lines, 5-7-5 syllables) about a web page that could not be found at the path "${path}", and two companions who find the way back together. Output only the three lines.`), timeout(15000)]);
-          s.destroy?.();
-          print(`<span class="c-amber">${esc(t.trim())}</span>\n<span class="c-dim">— written by the model in your browser</span>`);
-          return;
-        }
-      } catch {}
-    }
-    print(`<span class="c-amber">${esc(HAIKU_FALLBACK)}</span>\n<span class="c-dim">— the Fellows (no on-device model here, so they wrote it themselves)</span>`);
+    print(`<span class="c-amber">${esc(HAIKUS[Math.floor(Math.random() * HAIKUS.length)])}</span>\n<span class="c-dim">— the Fellows</span>`);
   }
 
   form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; run(v); });
@@ -609,36 +587,34 @@
   );
   console.log(`Lost at ${path}. Not alone, though. Type fellow.help() — agents: ${SITE}/llms.txt`);
 
-  /* WebMCP */
-  const mc = document.modelContext || navigator.modelContext;
-  if (mc && typeof mc.registerTool === 'function') {
-    const tools = [
-      {
-        name: 'fellow_where_am_i',
-        title: 'Where am I on fellow.run',
-        description: 'Explains that the current page is a 404 on fellow.run and returns the requested path, the best matching pages and where agents should start.',
-        inputSchema: { type: 'object', properties: {} },
-        annotations: { readOnlyHint: true },
-        async execute() { return JSON.stringify(api.whereAmI(), null, 2); },
-      },
-      {
-        name: 'fellow_find_page',
-        title: 'Find a page on fellow.run',
-        description: 'Finds the pages of fellow.run, documentation guides included, that best match a path or a few words, ranked.',
-        inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'A path or words, for example "/mcp" or "tenant isolation".' } }, required: ['query'] },
-        annotations: { readOnlyHint: true },
-        async execute({ query }) { return JSON.stringify(findPages(String(query || '')).map((s) => ({ ...s, url: s.href.startsWith('http') ? s.href : SITE + s.href })), null, 2); },
-      },
-      {
-        name: 'fellow_reunite',
-        title: 'Reunite the Fellows',
-        description: 'Brings the Explorer and the Builder back together on this 404 page, with a small celebration the person can see. Changes nothing but the page.',
-        inputSchema: { type: 'object', properties: {} },
-        async execute() { const ok = reunite('agent'); return ok ? 'Reunited. Never build alone.' : 'They are already together.'; },
-      },
-    ];
-    tools.forEach((t) => { try { mc.registerTool(t); } catch (err) { console.warn('[fellow] WebMCP', t.name, err); } });
-  }
+  /* WebMCP, through @fellowframework/ask */
+  const readOnly = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
+  registerTools([
+    defineTool({
+      name: 'fellow_where_am_i',
+      title: 'Where am I on fellow.run',
+      description: 'Explains that the current page is a 404 on fellow.run and returns the requested path, the best matching pages and where agents should start.',
+      inputSchema: { type: 'object', properties: {} },
+      annotations: readOnly,
+      run: () => api.whereAmI(),
+    }),
+    defineTool({
+      name: 'fellow_find_page',
+      title: 'Find a page on fellow.run',
+      description: 'Finds the pages of fellow.run, documentation guides included, that best match a path or a few words, ranked.',
+      inputSchema: { type: 'object', properties: { query: { type: 'string', minLength: 1, description: 'A path or words, for example "/docs/tenency" or "tenant isolation".' } }, required: ['query'] },
+      annotations: readOnly,
+      run: ({ query }) => ({ query, pages: findPages(String(query || '')).map((s) => ({ ...s, url: s.href.startsWith('http') ? s.href : SITE + s.href })) }),
+    }),
+    defineTool({
+      name: 'fellow_reunite',
+      title: 'Reunite the Fellows',
+      description: 'Brings the Explorer and the Builder back together on this 404 page, with a small celebration the person can see. Changes nothing but the page.',
+      inputSchema: { type: 'object', properties: {} },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      run: () => (reunite('agent') ? 'Reunited. Never build alone.' : 'They are already together.'),
+    }),
+  ], { onUse: (name) => { if (name !== 'fellow_reunite') toast(`An agent used <span class="mono">${esc(name)}</span> on this page.`); } });
 
   /* go */
   measure(); setX(startX); target = startX;

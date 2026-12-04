@@ -35,6 +35,8 @@ bun run preview    # the Worker and dist/ locally, as Cloudflare serves them
 | The framework version in a page | `virtual:fellow`, added by the integration in `astro.config.ts` |
 | Every page also as Markdown, `llms.txt`, `llms-full.txt` | `src/pages/docs/[...slug].md.ts`, `src/pages/llms.txt.ts`, `src/pages/llms-full.txt.ts` |
 | Ask on the user's device, search for browser agents (WebMCP), page translation | `<fellow-ask>` in `content/home.html`, `src/scripts/home-ask.ts` (`@fellowframework/ask`) |
+| Tools for agents written once: WebMCP on the pages and an MCP server at `/mcp` | `src/agent/tools.ts` (`defineTool`), `src/scripts/home-agent.ts` (`registerTools`), `worker/mcp.ts` (`createMcpEndpoint` from `@fellowframework/ask/mcp`) |
+| A 404 page that suggests the closest documentation pages | `src/pages/404.astro`, `src/scripts/lost.js` |
 | A static Astro site on Cloudflare Workers with request logs | `worker/index.ts`, `wrangler.jsonc` |
 
 The documentation is not in this repository. Upgrading `@fellowframework/core` and `@fellowframework/astro` in
@@ -48,8 +50,9 @@ change. The guide for the integration is https://fellow.run/docs/astro.
 | `src/pages` | The home page, `/docs`, and the endpoints for agents |
 | `src/layouts` | `Base.astro` (head, meta tags) and `Docs.astro` (sidebar, table of contents, filter) |
 | `content/` | The home page as HTML and the templates of `llms.txt`, `llms-full.txt` and `index.md` (`{{version}}` is the installed framework) |
-| `public/` | Files served as they are: images, `page.js` (WebMCP tools, agent view), `site.css`, `_headers`, `404.html` |
-| `worker/` | The Cloudflare Worker that serves `dist/` and logs each request |
+| `src/agent/` | The site's tools for agents, shared by the pages and the Worker |
+| `public/` | Files served as they are: images, `landing.js` (agent view, capability probe, the eyes), `site.css`, `_headers` |
+| `worker/` | The Cloudflare Worker that serves `dist/`, answers `/mcp` and logs each request |
 
 ## FAQ
 

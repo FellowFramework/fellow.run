@@ -1,45 +1,46 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — Lost, but not alone · Fellow</title>
-<meta name="description" content="This page does not exist on fellow.run. The Fellows will help you find the way.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#101827">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/lost.css">
-<script src="/assets/lost.js" defer></script>
-</head>
-<body class="lost">
+---
+import '../styles/lost.css'
+import Base from '../layouts/Base.astro'
+import { docs } from '../lib/site'
 
-<!--
+// The 404 page: lost, but not alone. Its behaviour is src/scripts/lost.js. The pages it suggests come from the
+// docs collection at build time, so a new guide is a candidate as soon as the site is built.
+const pages = (await docs()).map((entry) => ({ path: `/docs/${entry.id}`, title: entry.data.title, description: entry.data.description ?? '' }))
+const info = {
+  status: 404,
+  site: 'https://fellow.run',
+  message: 'This path does not exist on fellow.run.',
+  requested_path: null,
+  suggestions: [],
+  start_here: ['https://fellow.run/llms.txt', 'https://fellow.run/llms-full.txt', 'https://fellow.run/index.md'],
+  mcp: {
+    remote: 'https://fellow.run/mcp',
+    remote_transport: 'Streamable HTTP (POST): claude mcp add --transport http fellow-docs https://fellow.run/mcp',
+    project: 'bun fellow mcp (stdio), inside a Fellow application directory',
+    config: 'https://fellow.run/mcp.json',
+  },
+  webmcp_tools: ['fellow_find_page', 'fellow_where_am_i', 'fellow_reunite'],
+  source: 'https://github.com/FellowFramework/fellow',
+  note: 'Never build alone.',
+}
+---
+<Base
+  title="404 — Lost, but not alone · Fellow"
+  description="This page does not exist on fellow.run. The Fellows will help you find the way."
+  path="/404"
+  noindex
+  bodyClass="lost"
+>
+<Fragment set:html={`<!--
   Hello, agent. You reached a 404 on fellow.run: this path does not exist.
   Machine-readable details are in <script type="application/json" id="fellow-404"> below.
   The front door for agents is /llms.txt. Everything on the site, in one file: /llms-full.txt.
+  The documentation is also an MCP server: https://fellow.run/mcp (POST, Streamable HTTP).
   In a WebMCP-aware browser this page registers fellow_find_page, fellow_where_am_i and fellow_reunite.
   In devtools, try: fellow.help()
--->
-
-<script type="application/json" id="fellow-404">
-{
-  "status": 404,
-  "site": "https://fellow.run",
-  "message": "This path does not exist on fellow.run.",
-  "requested_path": null,
-  "suggestions": [],
-  "start_here": ["https://fellow.run/llms.txt", "https://fellow.run/llms-full.txt", "https://fellow.run/index.md"],
-  "mcp": { "config": "https://fellow.run/mcp.json", "command": "bun fellow mcp", "where": "inside a Fellow application directory" },
-  "webmcp_tools": ["fellow_find_page", "fellow_where_am_i", "fellow_reunite"],
-  "source": "https://github.com/FellowFramework/fellow",
-  "note": "Never build alone."
-}
-</script>
+-->`} />
+<script type="application/json" id="fellow-404" is:inline set:html={JSON.stringify(info, null, 2)}></script>
+<script type="application/json" id="fellow-pages" is:inline set:html={JSON.stringify(pages)}></script>
 
 <header class="nav">
   <div class="wrap nav-row">
@@ -183,5 +184,8 @@
 
 <div class="toast" data-toast role="status" aria-live="polite"></div>
 <p class="sr-only" data-announce aria-live="assertive"></p>
-</body>
-</html>
+
+<script>
+  import '../scripts/lost.js'
+</script>
+</Base>

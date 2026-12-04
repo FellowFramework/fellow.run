@@ -28,9 +28,13 @@ for (const page of pages) {
 for (const topic of topics) if (!existsSync(join(out, `docs/${topic.slug}.md`))) problems.push(`docs/${topic.slug}.md: missing`)
 const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8')
 if (sitemap.match(/<loc>/g)?.length !== pages.length) problems.push('sitemap.xml: it must list every HTML page and nothing else')
-for (const file of ['llms.txt', 'llms-full.txt', 'index.md', 'sitemap.xml', 'docs.json', 'mcp.json', '_headers', '404.html', 'assets/page.js', 'assets/lost.js', 'assets/lost.css']) {
+for (const file of ['llms.txt', 'llms-full.txt', 'index.md', 'sitemap.xml', 'docs.json', 'mcp.json', '_headers', '404.html', 'assets/landing.js']) {
   if (!existsSync(join(out, file))) problems.push(`${file}: missing`)
 }
+const lost = readFileSync(join(out, '404.html'), 'utf8')
+const listed = JSON.parse(/<script type="application\/json" id="fellow-pages">(.*?)<\/script>/s.exec(lost)?.[1] ?? '[]') as { path: string }[]
+if (listed.length !== topics.length) problems.push(`404.html: it suggests ${listed.length} documentation pages, not the ${topics.length} there are`)
+if (!lost.includes('name="robots" content="noindex"')) problems.push('404.html: it must not be indexed')
 if (!readFileSync(join(out, 'docs.html'), 'utf8').includes(frameworkVersion(root))) problems.push('docs.html: the framework version is not shown')
 
 if (problems.length) {

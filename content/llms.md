@@ -17,7 +17,7 @@ Fellow does not require or assume any AI provider. Agents operate the engineerin
 
 ## Tools on this page (WebMCP)
 
-When a WebMCP-aware browser agent visits https://fellow.run, the page registers these tools through `document.modelContext`: `fellow_search_docs`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status`. All are read-only.
+When a WebMCP-aware browser agent visits https://fellow.run, the page registers these tools through `document.modelContext`: `fellow_search_docs`, `fellow_get_doc`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status`. All are read-only, and they are the same tools https://fellow.run/mcp serves.
 
 Any missing path answers HTTP 404 with a page that describes itself as JSON in `<script type="application/json" id="fellow-404">` (requested path, closest pages) and registers `fellow_where_am_i`, `fellow_find_page` and `fellow_reunite`.
 

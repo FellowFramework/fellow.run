@@ -3,6 +3,34 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.6 (2026-12-04)
+
+Built with Fellow Framework 1.0.0-alpha.10.
+
+### Features
+
+- **A new 404 page:** the Explorer is lost and the person drags it back to the Builder (or presses Enter, or
+  "Reunite them"); they celebrate and the page offers the closest pages to the missing path. Every documentation
+  page is a candidate, written in at build time from the docs collection. Hints for common guesses (`/mcp/...`,
+  `/api`, `/docs/...`, `/npm`, `/wp-admin`, ...), a small shell (`help`, `fellow doctor`, `fellow mcp`, `cat
+  llms.txt`, ...) and a reactive dot field. Respects `prefers-reduced-motion`.
+- For agents, the 404 describes itself as JSON in `<script type="application/json" id="fellow-404">`, registers
+  `fellow_where_am_i`, `fellow_find_page` and `fellow_reunite` through `@fellowframework/ask`, and offers
+  `fellow.help()` in the console.
+- The home page also offers `fellow_get_doc` to browser agents: six tools, the same ones `/mcp` serves.
+
+### Changes
+
+- **Built with Fellow, end to end.** The site's tools for agents are written once (`src/agent/tools.ts`, with
+  `defineTool`), registered on the pages with `registerTools` and served at `/mcp` with `createMcpEndpoint` from
+  `@fellowframework/ask/mcp` (official MCP SDK v2), replacing the hand-written JSON-RPC server and the second copy of
+  the tools in the home page script. The 404 page is an Astro page in the site layout, not a static file.
+- `/mcp` validates arguments against each tool's schema and refuses what does not match (it used to adjust them);
+  objects come back also as `structuredContent`; clients of the 2025 protocol revisions get one-event SSE answers.
+- `public/assets/page.js` is now `landing.js` (agent view, capability probe, the eyes), so browsers do not keep the
+  old script with its own tools.
+- The home page counts 16 MCP tools in `fellow mcp`, and its "copy for your agent" prompt starts from npm.
+
 ## 1.0.0-alpha.5 (2026-12-04)
 
 Built with Fellow Framework 1.0.0-alpha.8.

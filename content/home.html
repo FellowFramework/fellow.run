@@ -147,7 +147,7 @@
         </li>
         <li>
           <span class="ep-path mono">document.modelContext</span>
-          <p>Five read-only WebMCP tools, registered by this page for browser agents.</p>
+          <p>Six read-only tools for browser agents, registered by this page with <span class="mono">@fellowframework/ask</span>: the same ones <span class="mono">/mcp</span> serves.</p>
         </li>
       </ol>
 
@@ -305,12 +305,12 @@
 
     <ul class="facts">
       <li><span class="fact-n">53</span><span>architecture rules with stable ids, file, line and a suggested fix</span></li>
-      <li><span class="fact-n">12</span><span>MCP tools, and none of them can approve anything</span></li>
+      <li><span class="fact-n">16</span><span>MCP tools, and none of them can approve anything</span></li>
       <li><span class="fact-n">2</span><span>layers of tenant isolation: scoped queries and forced RLS</span></li>
       <li><span class="fact-n">1</span><span>Bun process for client build, Nitro server and HMR. No Vite, no Node</span></li>
     </ul>
 
-    <form class="slice" id="slice" toolname="fellow_plan_resource" tooldescription="Plans a Fellow vertical slice. Returns the exact fellow make:resource commands (dry run first) and the files it generates. Read-only: nothing is written." data-look>
+    <form class="slice" id="slice" toolname="fellow_plan_resource" tooldescription="Plans a Fellow vertical slice. Returns the exact fellow make:resource commands (dry run first) and the files it generates. Nothing is written." data-look>
       <div class="slice-head">
         <h3>Plan a vertical slice</h3>
         <span class="mono badge">this form is also a WebMCP tool</span>
@@ -345,7 +345,7 @@
     </div>
 
     <div class="ask">
-      <fellow-ask source="/llms-full.txt" subject="Fellow Framework" lang="en" tool-name="fellow_search_docs"
+      <fellow-ask source="/llms-full.txt" subject="Fellow Framework" lang="en" tools="off"
         placeholder="How does Fellow keep tenants apart?"
         suggestions="What can an agent never do over MCP?|What does exit code 3 mean?|Is Fellow on npm?" data-look>
         <p class="t-dim">Answers come from the same file agents read. If it isn't in there, the Fellows will say so.</p>
