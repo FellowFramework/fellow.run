@@ -3,6 +3,17 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.2 (2026-12-04)
+
+Built with Fellow Framework 1.0.0-alpha.6.
+
+### Changes
+
+- `/docs` comes from `@fellowframework/core@1.0.0-alpha.6`: Standard Schema contracts, compiled Zod, and ADR 0019
+  with why Zod stays the default.
+- The home page, `llms.txt` and `llms-full.txt` name the three front ends (Vue 3, Astro, React), say that contracts
+  accept any Standard Schema, and list `@fellowframework/ask` among the packages.
+
 ## 1.0.0-alpha.1 (2026-12-03)
 
 Built with Fellow Framework 1.0.0-alpha.4.

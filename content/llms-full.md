@@ -1,12 +1,12 @@
 # Fellow Framework — full context for agents
 
-> Never build alone. Fellow is an AI-first engineering platform for modular, secure, multi-tenant applications on Nitro 3, Bun, Vue 3 and PostgreSQL. Site: https://fellow.run. Source: https://github.com/FellowFramework/fellow. License: MIT. Copyright 2026 Softagon Sistemas and Fellow Framework contributors.
+> Never build alone. Fellow is an AI-first engineering platform for modular, secure, multi-tenant applications on Nitro 3, Bun and PostgreSQL, with Vue 3, Astro or React on the front end. Site: https://fellow.run. Source: https://github.com/FellowFramework/fellow. License: MIT. Copyright 2026 Softagon Sistemas and Fellow Framework contributors.
 
 This file is the single Markdown source of the fellow.run site. Section titles are stable so you can cite them.
 
 ## What Fellow is
 
-Fellow turns Nitro and Bun into a development platform for applications built with Fellow. It is not a rewrite of either: Nitro still does the routing, Bun runs everything, Vue 3 renders the front end and PostgreSQL stores the data.
+Fellow turns Nitro and Bun into a development platform for applications built with Fellow. It is not a rewrite of either: Nitro still does the routing, Bun runs everything, PostgreSQL stores the data, and the front end is Vue 3 pages, an Astro site or a React app using the API.
 
 Fellow treats an agent as an operator of the engineering cycle: understand, plan, change, verify, report. Every step is a CLI command with JSON output and stable exit codes, and the same operations are offered over MCP. No AI provider is required or assumed.
 
@@ -14,7 +14,7 @@ Fellow treats an agent as an operator of the engineering cycle: understand, plan
 
 - Current version: {{version}}, a pre-release of Fellow 1.0.
 - Alpha: APIs, diagnostics and CLI output may still change before 1.0.0.
-- Published on npm as `@fellowframework/core`, `@fellowframework/vue`, `@fellowframework/build`, `@fellowframework/cli` and `@fellowframework/astro` (dist-tag `alpha`). Packages ship as TypeScript and run on Bun only.
+- Published on npm as `@fellowframework/core`, `@fellowframework/vue`, `@fellowframework/build`, `@fellowframework/cli`, `@fellowframework/astro` and `@fellowframework/ask` (dist-tag `alpha`). Packages ship as TypeScript and run on Bun only.
 - The public launch will be 1.0.0, after validation and once stable Nitro 3 and Bun releases are out.
 - Requirements: Bun >= 1.4.4, PostgreSQL 16, `nitro@3.0.261103-rc` (pinned), and a PostgreSQL role that is not a superuser.
 
@@ -77,7 +77,7 @@ Test failures are classified: `code` (exit 1), `environment` (could not run, exi
 
 ## Contracts
 
-Routes are declared with `defineRoute`. Authentication, permission, tenant, input and output validation are enforced by the pipeline; Nitro still does the routing. The typed client, JSON Schema and OpenAPI 3.1 are generated from the same contracts, with no second source of truth.
+Routes are declared with `defineRoute`. Authentication, permission, tenant, input and output validation are enforced by the pipeline; Nitro still does the routing. The typed client, JSON Schema and OpenAPI 3.1 are generated from the same contracts, with no second source of truth. Schemas are Zod by default, compiled on the server with `z.compile`; contracts also accept any Standard Schema (ArkType, Valibot). ADR 0019 says why Zod stays the default: performance in the route and in the type checker, and compatibility with AI tooling.
 
 ```ts
 import { defineRoute } from '@fellowframework/core'

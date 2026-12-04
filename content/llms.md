@@ -1,6 +1,6 @@
 # Fellow Framework
 
-> Fellow is an AI-first engineering platform for modular, secure, multi-tenant applications on Nitro 3, Bun, Vue 3 and PostgreSQL. Every CLI command has `--json` output and stable exit codes, the same operations are offered over MCP, and every change can be reported as an Evidence Report built from verifiable facts. Current version: {{version}} (pre-release, on npm as `@fellowframework/*`). License: MIT.
+> Fellow is an AI-first engineering platform for modular, secure, multi-tenant applications on Nitro 3, Bun and PostgreSQL, with Vue 3, Astro or React on the front end. Every CLI command has `--json` output and stable exit codes, the same operations are offered over MCP, and every change can be reported as an Evidence Report built from verifiable facts. Current version: {{version}} (pre-release, on npm as `@fellowframework/*`). License: MIT.
 
 Fellow does not require or assume any AI provider. Agents operate the engineering cycle (understand, plan, change, verify, report); high-risk actions are bound to a human approval that is never exposed over MCP or `--json`.
 

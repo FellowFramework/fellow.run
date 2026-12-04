@@ -119,7 +119,7 @@
   /* Copy helpers                                                         */
   /* ------------------------------------------------------------------ */
   const AGENT_PROMPT = [
-    `Read ${SITE}/llms.txt, then ${SITE}/llms-full.txt. They describe Fellow Framework (${VERSION}), an AI-first engineering platform on Bun, Nitro 3, Vue 3 and PostgreSQL.`,
+    `Read ${SITE}/llms.txt, then ${SITE}/llms-full.txt. They describe Fellow Framework (${VERSION}), an AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end.`,
     `Help me start a Fellow app: clone ${REPO}, run \`bun install\`, create an app with \`bun packages/cli/src/bin.ts new my-app --template saas\`, then run \`fellow skills:install\` and \`fellow doctor\` inside it.`,
     'Work through the Fellow cycle: `fellow context` to understand, `fellow task:new` and `fellow task:check` to plan, generators with `--dry-run` before writing, `fellow check --tests` to verify and `fellow task:evidence` to report.',
     'Use `--json` and read exit codes (0 ok, 1 problems, 2 usage, 3 environment, 70 bug). Never run `fellow approve` for me: stop and ask me whenever an approval is needed.',
@@ -218,10 +218,10 @@
   };
   const STATUS = {
     version: VERSION,
-    released: '2026-12-03',
+    released: '2026-12-04',
     stage: 'alpha: APIs, diagnostics and CLI output may still change before 1.0.0',
     onNpm: true,
-    packages: ['@fellowframework/core', '@fellowframework/vue', '@fellowframework/build', '@fellowframework/cli', '@fellowframework/astro'],
+    packages: ['@fellowframework/core', '@fellowframework/vue', '@fellowframework/build', '@fellowframework/cli', '@fellowframework/astro', '@fellowframework/ask'],
     docs: `${SITE}/docs`,
     requirements: ['Bun >= 1.4.4', 'PostgreSQL 16', 'a PostgreSQL role that is not a superuser'],
     notYet: ['SSR of Vue components with hydration', 'React adapter', 'semantic search with embeddings', 'measurement with real agents', 'web operations dashboard', 'hosted public module registry', 'key revocation'],

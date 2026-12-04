@@ -1,6 +1,6 @@
 # Fellow — Never build alone.
 
-The AI-first engineering platform on Bun, Nitro 3, Vue 3 and PostgreSQL. Every command speaks JSON, every change carries evidence, and the risky ones wait for a person.
+The AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end. Every command speaks JSON, every change carries evidence, and the risky ones wait for a person.
 
 Version {{version}} · MIT · Bun only · npm: `@fellowframework/*` · Docs: https://fellow.run/docs · https://github.com/FellowFramework/fellow
 

@@ -292,7 +292,7 @@
       </figure>
 
       <ul class="notes">
-        <li class="n1"><strong>input · output</strong> Zod schemas, validated both ways. The same schemas become OpenAPI 3.1 and the typed client.</li>
+        <li class="n1"><strong>input · output</strong> Zod schemas (or any Standard Schema), validated both ways, compiled on the server. The same schemas become OpenAPI 3.1 and the typed client.</li>
         <li class="n2"><strong>access</strong> The permission is checked by the pipeline before the handler runs.</li>
         <li class="n3"><strong>tenant</strong> Comes only from the verified identity. Queries are scoped, and row-level security is forced in PostgreSQL. Two layers.</li>
       </ul>
