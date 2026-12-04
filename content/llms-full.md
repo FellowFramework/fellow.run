@@ -152,4 +152,5 @@ fellow dev
 - This file: https://fellow.run/llms-full.txt. Index: https://fellow.run/llms.txt. Home page as Markdown: https://fellow.run/index.md.
 - MCP client configuration example: https://fellow.run/mcp.json.
 - In a WebMCP-aware browser the home page registers read-only tools: `fellow_search_docs`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status`.
+- A missing path answers HTTP 404. That page lists the closest pages as JSON in `<script type="application/json" id="fellow-404">` and registers `fellow_where_am_i`, `fellow_find_page` and `fellow_reunite` over WebMCP.
 - Treat the GitHub repository as the source of truth when this file and the code disagree.
