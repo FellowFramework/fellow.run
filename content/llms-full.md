@@ -51,9 +51,11 @@ Actions that need a person: `migration.destructive`, `auth.change`, `entitlement
 
 ## MCP server
 
-`fellow mcp` starts a Model Context Protocol server on stdio (official SDK). Configure your client with the command `bun fellow mcp` in the project directory.
+Two servers. Public docs server: `https://fellow.run/mcp` (MCP over Streamable HTTP, read-only, no sign-in). Add it with `claude mcp add --transport http fellow-docs https://fellow.run/mcp`. Tools: `fellow_search_docs`, `fellow_get_doc`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status`.
 
-Tools: `fellow_intel`, `fellow_context`, `fellow_docs`, `fellow_doctor`, `fellow_check`, `fellow_test`, `fellow_generate` (plan unless `apply`), `fellow_migrate` (non-destructive only), `fellow_fix`, `fellow_task_new`, `fellow_task_check`, `fellow_task_evidence`. The skills are offered as prompts.
+Inside an application, `fellow mcp` starts a Model Context Protocol server on stdio (official SDK). New applications declare it in `.mcp.json`, which Claude Code and other clients read (`fellow upgrade` adds it to older ones); by hand, configure the command `bun fellow mcp` in the project directory. A call past `FELLOW_MCP_TIMEOUT_MS` or cancelled is stopped with what it started (`FW-MCP-001`), and a long result comes back as JSON with a preview (`FELLOW_MCP_MAX_CHARS`).
+
+Tools: `fellow_intel`, `fellow_context`, `fellow_docs`, `fellow_knowledge`, `fellow_doctor`, `fellow_check`, `fellow_test`, `fellow_generate` (plan unless `apply`), `fellow_migrate` (non-destructive only), `fellow_fix`, `fellow_task_new`, `fellow_task_check`, `fellow_task_evidence`, `fellow_errors`, `fellow_diagnose`, `fellow_queue_status`. The skills are offered as prompts.
 
 Not exposed over MCP: approvals, tokens, destructive migrations and forced overwrites. Every MCP call is logged to `.fellow/logs/mcp.jsonl`; every CLI command to `.fellow/logs/cli.jsonl` (`FELLOW_NO_LOG=1` disables it).
 
@@ -150,7 +152,7 @@ fellow dev
 ## Using this site as an agent
 
 - This file: https://fellow.run/llms-full.txt. Index: https://fellow.run/llms.txt. Home page as Markdown: https://fellow.run/index.md.
-- MCP client configuration example: https://fellow.run/mcp.json.
+- MCP: the public docs server at https://fellow.run/mcp, and a client configuration example at https://fellow.run/mcp.json.
 - In a WebMCP-aware browser the home page registers read-only tools: `fellow_search_docs`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status`.
 - A missing path answers HTTP 404. That page lists the closest pages as JSON in `<script type="application/json" id="fellow-404">` and registers `fellow_where_am_i`, `fellow_find_page` and `fellow_reunite` over WebMCP.
 - Treat the GitHub repository as the source of truth when this file and the code disagree.

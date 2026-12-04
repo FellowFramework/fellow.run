@@ -8,7 +8,8 @@ Fellow does not require or assume any AI provider. Agents operate the engineerin
 
 - [Full context in one file](https://fellow.run/llms-full.txt): everything on this site as Markdown, written for agents
 - [This page as Markdown](https://fellow.run/index.md): the home page without HTML
-- [MCP client config](https://fellow.run/mcp.json): run `bun fellow mcp` from a Fellow project directory
+- [MCP server for the docs](https://fellow.run/mcp): public and read-only, over Streamable HTTP: `claude mcp add --transport http fellow-docs https://fellow.run/mcp`
+- [MCP client config](https://fellow.run/mcp.json): the docs server, and `bun fellow mcp` run from a Fellow project directory
 - [Documentation](https://fellow.run/docs): the pages below as HTML
 - [Source code](https://github.com/FellowFramework/fellow): monorepo, Bun only
 

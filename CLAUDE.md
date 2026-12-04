@@ -13,6 +13,10 @@ Bun only: `bunx --bun astro ...`, `bun run`, `bunx wrangler`. The Fellow package
 - Home page: `content/home.html`; its behaviour (WebMCP tools, Ask, agent view, the eyes) is
   `public/assets/page.js`. Ask, the WebMCP search and the translation are `<fellow-ask>` from
   `@fellowframework/ask`, wired in `src/scripts/home-ask.ts`.
+- `/mcp`: a public, read-only MCP server (Streamable HTTP, stateless JSON) in `worker/mcp.ts`, rate limited by the
+  `MCP_LIMITER` binding (`wrangler.jsonc`). Its tools live in `worker/agent-tools.ts`; the home page offers the same
+  ones through WebMCP from `page.js`, and `tests/mcp.test.ts` fails if they drift. Version and page list come from
+  `/docs.json`, built by `src/pages/docs.json.ts`. Check it after a deploy with the SDK's `StreamableHTTPClientTransport`.
 - `{{version}}` in `content/` becomes the installed core version. When what the framework offers changes, align
   `home.html`, `page.js` (the `STATUS` object), `llms-full.md` and `index.md`.
 

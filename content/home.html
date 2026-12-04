@@ -138,8 +138,12 @@
           <p>This page without the HTML. Advertised in the <span class="mono">Link</span> header and <span class="mono">&lt;link rel="alternate"&gt;</span>.</p>
         </li>
         <li>
+          <span class="ep-path mono">/mcp</span>
+          <p>A public, read-only MCP server for these docs (Streamable HTTP): <span class="mono">claude mcp add --transport http fellow-docs https://fellow.run/mcp</span></p>
+        </li>
+        <li>
           <a href="/mcp.json" class="ep-path mono">/mcp.json</a>
-          <p>Client config for <span class="mono">bun fellow mcp</span>, the server inside every Fellow project.</p>
+          <p>Client config for the docs server and for <span class="mono">bun fellow mcp</span>, the server inside every Fellow project (new projects ship it as <span class="mono">.mcp.json</span>).</p>
         </li>
         <li>
           <span class="ep-path mono">document.modelContext</span>
@@ -250,9 +254,10 @@
         <p class="t-dim"># Model Context Protocol server on stdio</p>
         <p class="t-head">tools</p>
         <ul class="t-tools">
-          <li>fellow_intel</li><li>fellow_context</li><li>fellow_docs</li><li>fellow_doctor</li>
-          <li>fellow_check</li><li>fellow_test</li><li>fellow_generate</li><li>fellow_migrate</li>
-          <li>fellow_fix</li><li>fellow_task_new</li><li>fellow_task_check</li><li>fellow_task_evidence</li>
+          <li>fellow_intel</li><li>fellow_context</li><li>fellow_docs</li><li>fellow_knowledge</li>
+          <li>fellow_doctor</li><li>fellow_check</li><li>fellow_test</li><li>fellow_generate</li>
+          <li>fellow_migrate</li><li>fellow_fix</li><li>fellow_task_new</li><li>fellow_task_check</li>
+          <li>fellow_task_evidence</li><li>fellow_errors</li><li>fellow_diagnose</li><li>fellow_queue_status</li>
         </ul>
         <p class="t-head t-amber">never exposed</p>
         <p>approvals · tokens · destructive migrations · forced overwrites</p>

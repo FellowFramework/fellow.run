@@ -3,19 +3,37 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.5 (2026-12-04)
+
+Built with Fellow Framework 1.0.0-alpha.8.
+
+### Changes
+
+- The home page lists `/mcp` among the agent endpoints and the 16 tools of `fellow mcp`.
+- The `/mcp` rate limiter uses its own namespace instead of the documentation's example id.
+
+## 1.0.0-alpha.4 (2026-12-04)
+
+Built with Fellow Framework 1.0.0-alpha.8.
+
+### Changes
+
+- `/docs` and the `/mcp` server come from `@fellowframework/core@1.0.0-alpha.8`: `fellow docs agents` lists the 16
+  tools of `fellow mcp`, the `.mcp.json` of new applications and this site's public server.
+- `llms-full.txt` describes `.mcp.json`, the timeouts and the bounded results of `fellow mcp`.
+
 ## 1.0.0-alpha.3 (2026-12-04)
 
 Built with Fellow Framework 1.0.0-alpha.6.
 
 ### Features
 
-- A new 404 page: the Explorer is lost and the person drags it back to the Builder (or presses Enter, or "Reunite
-  them"); they celebrate and the page offers the closest pages to the missing path, scored against `/sitemap.xml`.
-  Hints for common guesses (`/mcp`, `/api`, `/docs/...`, `/npm`, `/wp-admin`, ...), a small shell (`help`,
-  `fellow doctor`, `cat llms.txt`, ...), and a reactive dot field. Respects `prefers-reduced-motion`.
-- For agents: the 404 describes itself as JSON in `<script type="application/json" id="fellow-404">`, registers
-  `fellow_where_am_i`, `fellow_find_page` and `fellow_reunite` over WebMCP, and offers `fellow.help()` in the console.
-  `llms.txt` and `llms-full.txt` say so.
+- **`https://fellow.run/mcp`:** a public, read-only MCP server over Streamable HTTP for agents that are not inside a
+  Fellow project yet: `fellow_search_docs`, `fellow_get_doc`, `fellow_get_quickstart`, `fellow_plan_resource`,
+  `fellow_explain_exit_code` and `fellow_get_status`. Stateless JSON responses, no sign-in, at most 120 requests a
+  minute per address. The version and the page list come from `/docs.json`, generated at build time; a test fails
+  if its tools drift from the WebMCP tools of the home page.
+- `/mcp.json` declares both servers; `llms.txt`, `llms-full.txt` and `index.md` describe them.
 
 ## 1.0.0-alpha.2 (2026-12-04)
 

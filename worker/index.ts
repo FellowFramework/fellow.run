@@ -1,8 +1,12 @@
 // Serves the static build (dist/) and writes one structured log line per request, which Workers Logs keeps
 // (observability in wrangler.jsonc). `_headers` and the 404 page are applied by the assets binding.
 // It also keeps the site on one address for search engines: https://fellow.run, never http or www.
+import { handleMcp } from './mcp'
+
 interface Env {
-  ASSETS: { fetch(request: Request): Promise<Response> }
+  ASSETS: { fetch(request: Request | string): Promise<Response> }
+  /** Rate limit of /mcp per client address (wrangler.jsonc, ratelimits). */
+  MCP_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> }
 }
 
 const HOST = 'fellow.run'
@@ -30,6 +34,11 @@ export default {
     let response: Response
     if (target) {
       response = new Response(null, { status: 301, headers: { location: target } })
+    } else if (url.pathname === '/mcp') {
+      const key = request.headers.get('cf-connecting-ip') ?? 'unknown'
+      const allowed = request.method === 'OPTIONS' || !env.MCP_LIMITER || (await env.MCP_LIMITER.limit({ key })).success
+      // The request body is never logged: the log line below has only method, path and status.
+      response = allowed ? await handleMcp(request, env) : new Response('Too many requests to /mcp; try again in a minute.\n', { status: 429, headers: { 'retry-after': '60' } })
     } else {
       const asset = await env.ASSETS.fetch(request)
       response = new Response(asset.body, asset)

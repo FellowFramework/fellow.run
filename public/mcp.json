@@ -1,9 +1,16 @@
 {
-  "$comment": "Example MCP client config for a Fellow application. Run from the application directory. See https://fellow.run/llms-full.txt#mcp-server",
+  "$comment": "MCP client config. fellow: the server of a Fellow application, run from its directory (new applications already have this in .mcp.json). fellow-docs: the public, read-only docs server at https://fellow.run/mcp. See https://fellow.run/docs/agents",
   "mcpServers": {
     "fellow": {
       "command": "bun",
-      "args": ["fellow", "mcp"]
+      "args": [
+        "fellow",
+        "mcp"
+      ]
+    },
+    "fellow-docs": {
+      "type": "http",
+      "url": "https://fellow.run/mcp"
     }
   }
 }

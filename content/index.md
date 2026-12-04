@@ -11,7 +11,8 @@ You, and the agent working with you. Both get the same facts:
 - `/llms.txt` — index for agents
 - `/llms-full.txt` — the whole site as one Markdown file
 - `/index.md` — this page
-- `/mcp.json` — MCP client config for `bun fellow mcp`
+- `/mcp` — public, read-only MCP server for the docs (Streamable HTTP)
+- `/mcp.json` — MCP client config for the docs server and for `bun fellow mcp`
 - WebMCP tools on the page: `fellow_search_docs`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status` (read-only)
 
 ## The cycle
@@ -27,7 +28,7 @@ You, and the agent working with you. Both get the same facts:
 
 Exit codes are public API: `0` success, `1` problems found, `2` invalid usage, `3` environment not ready, `70` a bug in Fellow.
 
-The MCP server (`fellow mcp`) offers 12 tools. It does not expose approvals, tokens, destructive migrations or forced overwrites, and logs every call.
+The MCP server of an application (`fellow mcp`) offers 16 tools. It does not expose approvals, tokens, destructive migrations or forced overwrites, and logs every call.
 
 ## Contracts the pipeline enforces
 

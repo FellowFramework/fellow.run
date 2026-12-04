@@ -5,9 +5,9 @@
     "": {
       "name": "fellow-run",
       "dependencies": {
-        "@fellowframework/ask": "1.0.0-alpha.6",
-        "@fellowframework/astro": "1.0.0-alpha.6",
-        "@fellowframework/core": "1.0.0-alpha.6",
+        "@fellowframework/ask": "1.0.0-alpha.8",
+        "@fellowframework/astro": "1.0.0-alpha.8",
+        "@fellowframework/core": "1.0.0-alpha.8",
         "astro": "latest",
       },
       "devDependencies": {
@@ -189,11 +189,11 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@fellowframework/ask": ["@fellowframework/ask@1.0.0-alpha.6", "", {}, "sha512-eFJPf44eJ5s9B+awsgRJP0+nWg9mSKRZq08t2MJz30zCTnx+qfnxO2EXUthxKshSO9t32XfU1TSZD/Ptjf0ICw=="],
+    "@fellowframework/ask": ["@fellowframework/ask@1.0.0-alpha.8", "", {}, "sha512-KquaBgVM9TxzvFJ7VhdKp/UptBDgrtPUPEV7gule/y6en4nco3H5WpIoIvyHGnWats4vBV27+k04kVQFexMbKw=="],
 
-    "@fellowframework/astro": ["@fellowframework/astro@1.0.0-alpha.6", "", { "dependencies": { "@fellowframework/core": "1.0.0-alpha.6" }, "peerDependencies": { "astro": ">=5.0.0" }, "optionalPeers": ["astro"] }, "sha512-ZrLAeJLaYWSpE9vfXF80TFyqNjLNSiBsBbP7DL4oGApzJEEKGdd+J4AlSJBxpLNMFvOwqwK4qg5z176fJK4mpQ=="],
+    "@fellowframework/astro": ["@fellowframework/astro@1.0.0-alpha.8", "", { "dependencies": { "@fellowframework/core": "1.0.0-alpha.8" }, "peerDependencies": { "astro": ">=5.0.0" }, "optionalPeers": ["astro"] }, "sha512-eHnUvVDRAYfXSn5CRk570Kl5F6Pg2zpZhxdipybJ4MwIM7rz7BHPtgx0e4O+fgo7M3DdoqS6/7apVao6d5FcTg=="],
 
-    "@fellowframework/core": ["@fellowframework/core@1.0.0-alpha.6", "", { "dependencies": { "@opentelemetry/api": "^1.9.0", "jose": "^6.0.0", "nodemailer": "^10.6.3", "openid-client": "^6.9.1", "zod": "^4.0.0" }, "peerDependencies": { "nitro": ">=3.0.0-0" }, "optionalPeers": ["nitro"] }, "sha512-0/jxrHMB/QU1EqerxzbS2H52l4pJ7idcGCncLg9Poxb5kr4b/9WlZTBOCSdI68KIsOyjCnoBfRdi6LVcpqFd/g=="],
+    "@fellowframework/core": ["@fellowframework/core@1.0.0-alpha.8", "", { "dependencies": { "@opentelemetry/api": "^1.9.0", "jose": "^6.0.0", "nodemailer": "^10.6.3", "openid-client": "^6.9.1", "zod": "^4.0.0" }, "peerDependencies": { "nitro": ">=3.0.0-0" }, "optionalPeers": ["nitro"] }, "sha512-USwiZIG17P1w2D9Fxg5zih5b3/X7YOzRUXP98hCOsL4VKZyDuZMisVhYkaZOMB26LkzT91Lj3Tk4L6OCKcaNog=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
