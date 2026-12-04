@@ -3,6 +3,19 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.3 (2026-12-04)
+
+Built with Fellow Framework 1.0.0-alpha.6.
+
+### Features
+
+- **`https://fellow.run/mcp`:** a public, read-only MCP server over Streamable HTTP for agents that are not inside a
+  Fellow project yet: `fellow_search_docs`, `fellow_get_doc`, `fellow_get_quickstart`, `fellow_plan_resource`,
+  `fellow_explain_exit_code` and `fellow_get_status`. Stateless JSON responses, no sign-in, at most 120 requests a
+  minute per address. The version and the page list come from `/docs.json`, generated at build time; a test fails
+  if its tools drift from the WebMCP tools of the home page.
+- `/mcp.json` declares both servers; `llms.txt`, `llms-full.txt` and `index.md` describe them.
+
 ## 1.0.0-alpha.2 (2026-12-04)
 
 Built with Fellow Framework 1.0.0-alpha.6.
