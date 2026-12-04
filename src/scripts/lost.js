@@ -1,8 +1,8 @@
 /* fellow.run — the 404 page (src/pages/404.astro). Lost, but not alone.
    Bundled by Astro. Candidates for "did you mean" are the site's pages plus every documentation page, written
-   into the page at build time from the docs collection. Its tools for browser agents go through
-   @fellowframework/ask (WebMCP). */
-import { defineTool, registerTools } from '@fellowframework/ask';
+   into the page at build time from the docs collection and ranked with createIndex from @fellowframework/ask.
+   Its tools for browser agents go through @fellowframework/ask (WebMCP). */
+import { createIndex, defineTool, registerTools } from '@fellowframework/ask';
 import { REPOSITORY, SITE } from '../agent/tools';
 
 (() => {
@@ -73,47 +73,36 @@ import { REPOSITORY, SITE } from '../agent/tools';
     { href: `${REPO}/blob/main/CHANGELOG.md`, label: 'github › changelog', title: 'Changelog', why: 'Release notes for every version.', kw: 'changelog release releases notes news blog version updates' },
     { href: REPO, label: 'github', title: 'Source on GitHub', why: 'MIT. Bun only.', kw: 'github source code repo repository git clone contribute license issues' },
   ];
-  PAGES.forEach((p) => (p.words = p.kw.split(' ')));
-  const tokens = (s) => (s.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[a-z0-9]+/g) || []).filter((t) => !['html', 'htm', 'www', 'the', 'a', 'of', 'and'].includes(t));
   // Every documentation page joins the candidates: the list is written into the page at build time.
   const DOCS = (() => { try { return JSON.parse($('#fellow-pages').textContent); } catch { return []; } })();
   for (const doc of DOCS) {
     if (PAGES.some((x) => x.href === doc.path)) continue;
     const adr = /^\/docs\/adr\//.test(doc.path);
     const kw = `${doc.path.slice(6).replace(/[-/]/g, ' ')} ${doc.title.toLowerCase()} docs guide${adr ? ' adr decision' : ''}`;
-    PAGES.push({ href: doc.path, label: doc.path, title: doc.title, why: doc.description || (adr ? 'Architecture decision record.' : 'Guide in the documentation.'), kw, words: tokens(kw) });
+    PAGES.push({ href: doc.path, label: doc.path, title: doc.title, why: doc.description || (adr ? 'Architecture decision record.' : 'Guide in the documentation.'), kw });
   }
-  function lev(a, b) {
-    if (Math.abs(a.length - b.length) > 2) return 9;
-    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-    for (let j = 1; j <= b.length; j++) d[0][j] = j;
-    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    return d[a.length][b.length];
-  }
+  const pageByKey = new Map();
+  const pageIndex = createIndex(
+    PAGES.map((p) => {
+      const key = `${p.title} ${p.href.replace(/^https?:\/\/[^/]+/, '').replace(/[/#_-]+/g, ' ')}`.trim();
+      pageByKey.set(key, p);
+      return { title: key, body: `${p.why} ${p.kw}` };
+    }),
+    { stopWords: ['html', 'htm', 'www', 'the', 'a', 'of', 'and', 'in', 'to', 'for', 'on', 'is'] },
+  );
   function findPages(q, k = 3) {
-    const qt = tokens(q);
-    const scored = PAGES.map((p) => {
-      let s = 0;
-      for (const t of qt) {
-        let best = 0;
-        for (const w of p.words) {
-          if (w === t) best = Math.max(best, 3);
-          else if (t.length >= 3 && w.length >= 3 && (w.startsWith(t) || t.startsWith(w))) best = Math.max(best, 2);
-          else if (t.length >= 4) { const L = lev(t, w); if (L <= 1) best = Math.max(best, 1.5); else if (L <= 2 && t.length >= 6) best = Math.max(best, 1); }
-        }
-        s += best;
-      }
-      return { ...p, score: s };
-    }).sort((a, b) => b.score - a.score);
-    let top = scored.filter((p) => p.score > 0).slice(0, k);
+    const normalized = String(q || '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[/._-]+/g, ' ');
+    const top = pageIndex
+      .search(normalized, k)
+      .map((hit) => ({ ...pageByKey.get(hit.title), score: hit.score }))
+      .filter((entry) => entry.href);
     if (top.length < k) {
       for (const fb of ['/', '/llms.txt', REPO]) {
         if (top.length >= k) break;
         if (!top.some((t) => t.href === fb)) top.push({ ...PAGES.find((p) => p.href === fb), score: 0 });
       }
     }
-    const max = Math.max(1, ...top.map((t) => t.score));
+    const max = Math.max(...top.map((t) => t.score)) || 1
     return top.map((t) => ({ href: t.href, label: t.label, title: t.title, why: t.why, score: +(t.score / max).toFixed(2) }));
   }
   let suggestions = findPages(path);

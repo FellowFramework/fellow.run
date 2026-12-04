@@ -1,6 +1,6 @@
 ---
 import Docs from '../../layouts/Docs.astro'
-import { docs, grouped, navLabel, version } from '../../lib/site'
+import { docs, fill, grouped, manifest, navLabel, version } from '../../lib/site'
 
 const groups = grouped(await docs())
 ---
@@ -8,10 +8,8 @@ const groups = grouped(await docs())
   <article class="prose docs-overview" data-docs-article>
     <h1>Fellow Framework documentation</h1>
     <p class="docs-lede">The guides, references and architecture decisions that ship inside <code>@fellowframework/core@{version}</code>. The same text is read by <code>fellow docs</code> and by coding agents through <code>fellow context</code>, so these pages cannot drift from the release they describe.</p>
-    <pre><code class="language-bash">{`bunx @fellowframework/cli new my-app
-cd my-app && bun install && cp .env.example .env
-bun fellow migrate && bun fellow dev`}</code></pre>
-    <p>Requirements: Bun 1.4.4 or newer and PostgreSQL 16 with a role that is not a superuser. Fellow is a pre-release: APIs may change before 1.0.0.</p>
+    <pre><code class="language-bash">{fill('{{quickstartShort}}')}</code></pre>
+    <p>Requirements: Bun {manifest.requirements.bun.replace(/^>=\s*/, '')} or newer and PostgreSQL {manifest.requirements.postgresql} with a role that is not a superuser. Fellow is a pre-release: APIs may change before 1.0.0.</p>
     <ul class="docs-fronts">
       <li><a href="/docs/vue"><strong>Vue</strong><span>Pages over Inertia, typed client, forms</span></a></li>
       <li><a href="/docs/astro"><strong>Astro</strong><span>Docs as a collection, routes as endpoints. This site is the example</span></a></li>

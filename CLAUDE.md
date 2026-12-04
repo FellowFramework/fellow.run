@@ -7,26 +7,32 @@ worth copying.
 Bun only: `bunx --bun astro ...`, `bun run`, `bunx wrangler`. The Fellow packages ship TypeScript for Bun.
 
 ## Where things come from
-- `/docs/**` (HTML and `.md`), `llms.txt`, `llms-full.txt`, `sitemap.xml`: generated at build time from
-  `node_modules/@fellowframework/core/docs` by the `fellowDocs()` loader. There is no documentation in this
-  repository; documentation changes belong in the framework.
+- `/docs/**` (HTML and `.md`), `llms.txt`, `llms-full.txt`, `index.md`, `docs.json`, `sitemap.xml` and Markdown `Link`
+  headers: generated from `node_modules/@fellowframework/core` (`docs/` and `manifest.json`) by `fellow()` and
+  `fellowDocs()` from `@fellowframework/astro`. There is no documentation in this repository; documentation and
+  manifest changes belong in the framework.
 - **Fellow first.** This site is the reference example of Fellow with Astro: what it does for people or agents goes
-  through a Fellow package (`@fellowframework/astro`, `@fellowframework/ask`), never a third-party library or a
-  hand-written copy of what Fellow offers. When Fellow lacks something the site needs, add it to the framework
-  first (with docs), release it, then use it here.
-- Tools for agents: written once in `src/agent/tools.ts` with `defineTool`. The home page registers them through
-  WebMCP (`src/scripts/home-agent.ts`, `registerTools`); the slice planner is declared by its form, and a test
-  checks the form says what the tool says. `/mcp` serves the same list with `createMcpEndpoint` from
+  through a Fellow package (`@fellowframework/astro`, `@fellowframework/ask`, `@fellowframework/core/manifest`), never a
+  third-party library or a hand-written copy of what Fellow offers. When Fellow lacks something the site needs, add it
+  to the framework first (with docs), release it, then use it here.
+- Tools for agents: written once in `src/agent/tools.ts` with `defineTool`, reading exit codes, packages, requirements,
+  templates, quickstart and `notYet` from the framework manifest (`/docs.json` + `@fellowframework/core/manifest`). The
+  home page registers them through WebMCP (`src/scripts/home-agent.ts`, `registerTools`), which also probes browser
+  capabilities through `capabilities()` from `@fellowframework/ask`. The slice planner is declared by its form, and a
+  test checks the form says what the tool says. `/mcp` serves the same list with `createMcpEndpoint` from
   `@fellowframework/ask/mcp` (`worker/mcp.ts`, official MCP SDK v2, stateless; 2025 clients get one-event SSE
-  answers), rate limited by the `MCP_LIMITER` binding (`wrangler.jsonc`). Version and page list come from
-  `/docs.json`, built by `src/pages/docs.json.ts`. Check it after a deploy with the SDK's `StreamableHTTPClientTransport`.
+  answers), rate limited by the `MCP_LIMITER` binding (`wrangler.jsonc`). Check it after a deploy with the SDK's
+  `StreamableHTTPClientTransport`.
 - Home page: `content/home.html`; Ask and the translation are `<fellow-ask>` (`src/scripts/home-ask.ts`, with
-  `tools="off"`: the search tool comes from the site's list); the agent view, the capability probe and the eyes are
-  `public/assets/landing.js`, which reads `window.fellowAgent` from `home-agent.ts`.
+  `tools="off"`: the search tool comes from the site's list); the agent view, the capability chip rendering and the
+  eyes are `public/assets/landing.js`, which reads `window.fellowAgent` (tools + `capabilities()`) from `home-agent.ts`.
+  Fonts are self-hosted in `public/assets/fonts/`.
 - 404: `src/pages/404.astro` (in the `Base` layout, `noindex`), behaviour in `src/scripts/lost.js`. Its candidate
-  pages come from the docs collection at build time.
-- `{{version}}` in `content/` becomes the installed core version. When what the framework offers changes, align
-  `home.html`, `src/agent/tools.ts` (status, packages, what is not built yet), `llms-full.md` and `index.md`.
+  pages come from the docs collection at build time and are ranked with typo-tolerant `createIndex` from
+  `@fellowframework/ask`.
+- Placeholders like `{{version}}`, `{{exitCodes}}`, `{{mcpToolCount}}`, `{{notYet}}` in `content/` expand from the
+  installed `@fellowframework/core` manifest via `fill()` from `virtual:fellow`. `scripts/check-build.ts` also runs
+  `fellow docs:check` on the built site pages to catch drifted commands, options, diagnostic ids or imports.
 
 ## Moving to a new framework version
 Raise `@fellowframework/core`, `@fellowframework/astro` and `@fellowframework/ask` in `package.json`, `bun install`, `bun run build`

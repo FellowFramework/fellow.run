@@ -13,12 +13,12 @@ Fellow treats an agent as an operator of the engineering cycle: understand, plan
 ## Version and status
 
 - Current version: {{version}}, a pre-release of Fellow 1.0.
-- Alpha: APIs, diagnostics and CLI output may still change before 1.0.0.
-- Published on npm as `@fellowframework/core`, `@fellowframework/vue`, `@fellowframework/build`, `@fellowframework/cli`, `@fellowframework/astro` and `@fellowframework/ask` (dist-tag `alpha`). Packages ship as TypeScript and run on Bun only.
+- Stage: {{stageSummary}}.
+- Published on npm as {{packages}} (dist-tag `alpha`). Packages ship as TypeScript and run on Bun only.
 - The public launch will be 1.0.0, after validation and once stable Nitro 3 and Bun releases are out.
-- Requirements: Bun >= 1.4.4, PostgreSQL 16, `nitro@3.0.261103-rc` (pinned), and a PostgreSQL role that is not a superuser.
+- Requirements: Bun {{bunVersion}}, PostgreSQL {{postgresVersion}}, `nitro@{{nitroVersion}}` (pinned), and a PostgreSQL role that is not a superuser.
 
-Not built yet: server-side rendering of Vue components with hydration (pages can declare a server-rendered `document` and be exported as static files), a React adapter, semantic search with embeddings, measurement with real agents, a web operations dashboard, a hosted public module registry, and key revocation.
+Not built yet: {{notYetLower}} (pages can declare a server-rendered `document` and be exported as static files).
 
 ## The engineering cycle
 
@@ -45,7 +45,7 @@ Status is `complete` only when everything passes, every criterion is verified an
 
 ## Human approval
 
-Actions that need a person: `migration.destructive`, `auth.change`, `entitlement.change`, `module.publish`, `deploy.production`, `tenant.cross`, `secrets`. Approvals are recorded in `.fellow/approvals.json` with the approver, the time, the reason and a digest of what was approved; editing an approved migration invalidates the approval.
+Actions that need a person: {{approvals}}. Approvals are recorded in `.fellow/approvals.json` with the approver, the time, the reason and a digest of what was approved; editing an approved migration invalidates the approval.
 
 `fellow approve` only works interactively, in a terminal, and never through MCP or `--json`. It is a process control and an audit trail, not a security boundary against someone with shell access.
 
@@ -55,9 +55,9 @@ Two servers. Public docs server: `https://fellow.run/mcp` (MCP over Streamable H
 
 Inside an application, `fellow mcp` starts a Model Context Protocol server on stdio (official SDK). New applications declare it in `.mcp.json`, which Claude Code and other clients read (`fellow upgrade` adds it to older ones); by hand, configure the command `bun fellow mcp` in the project directory. A call past `FELLOW_MCP_TIMEOUT_MS` or cancelled is stopped with what it started (`FW-MCP-001`), and a long result comes back as JSON with a preview (`FELLOW_MCP_MAX_CHARS`).
 
-Tools: `fellow_intel`, `fellow_context`, `fellow_docs`, `fellow_knowledge`, `fellow_doctor`, `fellow_check`, `fellow_test`, `fellow_generate` (plan unless `apply`), `fellow_migrate` (non-destructive only), `fellow_fix`, `fellow_task_new`, `fellow_task_check`, `fellow_task_evidence`, `fellow_errors`, `fellow_diagnose`, `fellow_queue_status`. The skills are offered as prompts.
+Tools ({{mcpToolCount}}): {{mcpTools}}. The skills are offered as prompts.
 
-Not exposed over MCP: approvals, tokens, destructive migrations and forced overwrites. Every MCP call is logged to `.fellow/logs/mcp.jsonl`; every CLI command to `.fellow/logs/cli.jsonl` (`FELLOW_NO_LOG=1` disables it).
+Not exposed over MCP: {{mcpNeverExposed}}. Every MCP call is logged to `{{mcpLogFile}}`; every CLI command to `.fellow/logs/cli.jsonl` (`FELLOW_NO_LOG=1` disables it).
 
 ## CLI for people and agents
 
@@ -67,13 +67,7 @@ Not exposed over MCP: approvals, tokens, destructive migrations and forced overw
 
 Exit codes:
 
-| Code | Meaning |
-|---|---|
-| 0 | Success |
-| 1 | Problems found: diagnostics, failing tests, generator conflicts |
-| 2 | Invalid usage |
-| 3 | Environment not ready: variables, database, missing tools |
-| 70 | Internal error (a bug in Fellow) |
+{{exitCodes}}
 
 Test failures are classified: `code` (exit 1), `environment` (could not run, exit 3), `infrastructure` (a service failed during the run, exit 3).
 
@@ -106,7 +100,7 @@ Two-layer isolation: explicit scoping in queries and row-level security forced i
 
 ## Architecture Validator
 
-53 rules with stable ids, file, line and a suggested fix, including agent-first code shape rules (`fellow docs principles`). Static SQL rules read text, so dynamically built SQL can slip through; row-level security is the final guarantee.
+{{validatorRuleCount}} rules with stable ids, file, line and a suggested fix, including agent-first code shape rules (`fellow docs principles`). Static SQL rules read text, so dynamically built SQL can slip through; row-level security is the final guarantee.
 
 ## Generators
 
@@ -131,22 +125,17 @@ PostgreSQL queue (SKIP LOCKED, retries, dead letter, idempotency) transactional 
 Fellow is on npm under the `@fellowframework` scope:
 
 ```bash
-bunx @fellowframework/cli new my-app --template saas
-cd my-app && bun install && cp .env.example .env
+{{quickstart}}
 ```
 
 Templates: `web` (Vue applications), `saas` (web plus the `accounts` module and per-tenant module activation), `module` (for module authors). Every template passes `fellow check` as generated.
 
-Inside a Fellow application:
+Add your first vertical slice inside the application:
 
 ```bash
-fellow skills:install          # teach coding agents the conventions
-fellow doctor                  # environment, database, RLS
-fellow migrate
 fellow make:resource records.document --fields title:string,summary:text?,status:string --dry-run
 fellow make:resource records.document --fields title:string,summary:text?,status:string
-fellow check --tests
-fellow dev
+fellow migrate && fellow check --tests
 ```
 
 ## Using this site as an agent

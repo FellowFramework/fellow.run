@@ -239,11 +239,7 @@
       <p class="section-lede">Exit codes and diagnostic ids are public API. They are never renumbered, so an agent can branch on them today and next year.</p>
 
       <dl class="exits">
-        <div><dt class="mono">0</dt><dd>Success</dd></div>
-        <div><dt class="mono">1</dt><dd>Problems found: diagnostics, failing tests, generator conflicts</dd></div>
-        <div><dt class="mono">2</dt><dd>Invalid usage</dd></div>
-        <div><dt class="mono">3</dt><dd>Environment not ready: variables, database, missing tools</dd></div>
-        <div><dt class="mono">70</dt><dd>Internal error, a bug in Fellow</dd></div>
+        {{exitCodesHtml}}
       </dl>
     </div>
 
@@ -254,15 +250,12 @@
         <p class="t-dim"># Model Context Protocol server on stdio</p>
         <p class="t-head">tools</p>
         <ul class="t-tools">
-          <li>fellow_intel</li><li>fellow_context</li><li>fellow_docs</li><li>fellow_knowledge</li>
-          <li>fellow_doctor</li><li>fellow_check</li><li>fellow_test</li><li>fellow_generate</li>
-          <li>fellow_migrate</li><li>fellow_fix</li><li>fellow_task_new</li><li>fellow_task_check</li>
-          <li>fellow_task_evidence</li><li>fellow_errors</li><li>fellow_diagnose</li><li>fellow_queue_status</li>
+          {{mcpToolsHtml}}
         </ul>
         <p class="t-head t-amber">never exposed</p>
-        <p>approvals · tokens · destructive migrations · forced overwrites</p>
+        <p>{{mcpNeverExposedDots}}</p>
         <p class="t-head">every call logged</p>
-        <p>.fellow/logs/mcp.jsonl</p>
+        <p>{{mcpLogFile}}</p>
       </div>
     </div>
   </div>
@@ -304,8 +297,8 @@
     </div>
 
     <ul class="facts">
-      <li><span class="fact-n">53</span><span>architecture rules with stable ids, file, line and a suggested fix</span></li>
-      <li><span class="fact-n">16</span><span>MCP tools, and none of them can approve anything</span></li>
+      <li><span class="fact-n">{{validatorRuleCount}}</span><span>architecture rules with stable ids, file, line and a suggested fix</span></li>
+      <li><span class="fact-n">{{mcpToolCount}}</span><span>MCP tools, and none of them can approve anything</span></li>
       <li><span class="fact-n">2</span><span>layers of tenant isolation: scoped queries and forced RLS</span></li>
       <li><span class="fact-n">1</span><span>Bun process for client build, Nitro server and HMR. No Vite, no Node</span></li>
     </ul>
@@ -369,18 +362,13 @@
           <li>Modules: lifecycle, per-tenant activation, signed packages</li>
           <li>Queues, durable workflows, outbox events, cron, SSE</li>
           <li>Task plans, Evidence Reports, approvals, MCP, skills</li>
-          <li><span class="mono">web</span>, <span class="mono">saas</span> and <span class="mono">module</span> templates, upgrade codemods</li>
+          <li>{{templatesHtml}} templates, upgrade codemods</li>
         </ul>
       </div>
       <div class="status-col">
         <h3><span class="sdot" aria-hidden="true"></span>Not yet</h3>
         <ul>
-          <li>Server-side rendering of Vue components with hydration</li>
-          <li>A React adapter (<a href="/docs/react">what works today</a>)</li>
-          <li>Semantic search with embeddings</li>
-          <li>Measurement with real agents</li>
-          <li>Web operations dashboard</li>
-          <li>Hosted public module registry and key revocation</li>
+          {{notYetHtml}}
         </ul>
       </div>
     </div>
@@ -393,7 +381,7 @@
     <div>
       <p class="eyebrow mono">07 — Start</p>
       <h2 id="start-title">Start with a companion.</h2>
-      <p class="section-lede">Fellow is on npm as <code>@fellowframework/*</code>. Bun 1.4.4 or newer and PostgreSQL 16, with a role that is not a superuser.</p>
+      <p class="section-lede">Fellow is on npm as <code>@fellowframework/*</code>. Bun {{bunMinVersion}} or newer and PostgreSQL {{postgresVersion}}, with a role that is not a superuser.</p>
       <div class="ctas">
         <button class="btn btn-primary" type="button" data-copy-prompt data-look>Hand it to your agent</button>
         <a class="btn btn-ghost" href="/docs/getting-started">Getting started</a>
@@ -401,11 +389,7 @@
     </div>
     <div class="terminal">
       <div class="term-bar"><i></i><i></i><i></i><span class="mono">~</span></div>
-<pre class="term-body mono" id="start-code"><span class="t-dim">$</span> bunx @fellowframework/cli new my-app --template saas
-<span class="t-dim">$</span> cd my-app &amp;&amp; bun install &amp;&amp; cp .env.example .env
-<span class="t-dim">$</span> bun fellow skills:install
-<span class="t-dim">$</span> bun fellow doctor &amp;&amp; bun fellow migrate
-<span class="t-dim">$</span> bun fellow dev</pre>
+<pre class="term-body mono" id="start-code">{{quickstartHtml}}</pre>
       <button class="copy copy-term" type="button" data-copy="#start-code" aria-label="Copy commands">Copy</button>
     </div>
   </div>

@@ -3,6 +3,31 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.7 (2026-12-04)
+
+Built with Fellow Framework 1.0.0-alpha.11.
+
+### Changes
+
+- **Zero hand-copied framework facts:** exit codes, packages, requirements, templates, quickstart commands, `fellow mcp`
+  tools, Architecture Validator rule count, approval actions and the "not yet" list now come from the manifest shipped
+  inside `@fellowframework/core` (`virtual:fellow` and `/docs.json`), replacing the hardcoded copies in
+  `src/agent/tools.ts`, `content/home.html`, `content/llms-full.md`, `content/index.md` and `src/pages/docs/index.astro`.
+- **Generated agent routes and Markdown `Link` headers:** `fellow()` from `@fellowframework/astro` now generates
+  `/llms.txt`, `/llms-full.txt`, `/docs/[...slug].md`, `/docs.json`, `/sitemap.xml` and `/index.md`, removing those
+  six hand-written route files from `src/pages/`. `worker/index.ts` uses `applyAgentHeaders` from
+  `@fellowframework/astro/headers` so every `/docs/*` HTML page also sends `Link: </docs/...md>; rel="alternate"`.
+- **Browser capability probe via `@fellowframework/ask`:** `src/scripts/home-agent.ts` calls `capabilities()` from
+  `@fellowframework/ask` and `public/assets/landing.js` only renders the chips, without touching `LanguageModel`,
+  `Translator`, `Summarizer` or `LanguageDetector` directly.
+- **Typo-tolerant 404 search via `@fellowframework/ask`:** `src/scripts/lost.js` uses `createIndex` from
+  `@fellowframework/ask` instead of its own Levenshtein implementation.
+- **Automated content verification in the build:** `scripts/check-build.ts` runs `fellow docs:check` against the built
+  site pages (`dist/index.html`, `dist/index.md`, `dist/llms.txt`, `dist/llms-full.txt`), verifies no unexpanded
+  placeholders remain and checks that no external Google Fonts requests exist.
+- **Self-hosted fonts:** Inter, JetBrains Mono and Plus Jakarta Sans variable `.woff2` files are served from
+  `public/assets/fonts/` with immutable caching, removing all requests to `fonts.googleapis.com` and `fonts.gstatic.com`.
+
 ## 1.0.0-alpha.6 (2026-12-04)
 
 Built with Fellow Framework 1.0.0-alpha.10.

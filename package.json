@@ -1,6 +1,6 @@
 {
   "name": "fellow-run",
-  "version": "1.0.0-alpha.6",
+  "version": "1.0.0-alpha.7",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -12,13 +12,14 @@
     "check": "bunx --bun astro check"
   },
   "dependencies": {
-    "@fellowframework/ask": "1.0.0-alpha.10",
-    "@fellowframework/astro": "1.0.0-alpha.10",
-    "@fellowframework/core": "1.0.0-alpha.10",
+    "@fellowframework/ask": "1.0.0-alpha.11",
+    "@fellowframework/astro": "1.0.0-alpha.11",
+    "@fellowframework/core": "1.0.0-alpha.11",
     "astro": "latest"
   },
   "devDependencies": {
     "@astrojs/check": "latest",
+    "@fellowframework/cli": "1.0.0-alpha.11",
     "@types/bun": "latest",
     "typescript": "^5.9.0",
     "wrangler": "latest"

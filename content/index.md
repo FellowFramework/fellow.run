@@ -26,24 +26,22 @@ You, and the agent working with you. Both get the same facts:
 
 ## Agents propose. People approve.
 
-Exit codes are public API: `0` success, `1` problems found, `2` invalid usage, `3` environment not ready, `70` a bug in Fellow.
+Exit codes are public API: {{exitCodesInline}}.
 
-The MCP server of an application (`fellow mcp`) offers 16 tools. It does not expose approvals, tokens, destructive migrations or forced overwrites, and logs every call.
+The MCP server of an application (`fellow mcp`) offers {{mcpToolCount}} tools. It does not expose {{mcpNeverExposed}}, and logs every call.
 
 ## Contracts the pipeline enforces
 
-`defineRoute` declares authentication, permission, tenant, input and output; the pipeline enforces them and Nitro routes. OpenAPI 3.1, JSON Schema and the typed client come from the same contract. Tenants are isolated twice: scoped queries and forced row-level security. The Architecture Validator checks 53 rules with stable ids and suggested fixes.
+`defineRoute` declares authentication, permission, tenant, input and output; the pipeline enforces them and Nitro routes. OpenAPI 3.1, JSON Schema and the typed client come from the same contract. Tenants are isolated twice: scoped queries and forced row-level security. The Architecture Validator checks {{validatorRuleCount}} rules with stable ids and suggested fixes.
 
 ## Status, honestly
 
-Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, templates. Not yet: SSR of Vue components, a React adapter, embeddings search, a hosted module registry, key revocation.
+Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, templates ({{templates}}). Not yet: {{notYetLower}}.
 
 ## Start
 
 ```bash
-bunx @fellowframework/cli new my-app --template saas
-cd my-app && bun install && cp .env.example .env
-bun fellow migrate && bun fellow dev
+{{quickstartShort}}
 ```
 
 Documentation: https://fellow.run/docs (each page also as Markdown, listed in https://fellow.run/llms.txt)

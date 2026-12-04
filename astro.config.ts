@@ -7,5 +7,11 @@ export default defineConfig({
   trailingSlash: 'never',
   // /docs/vue is written as docs/vue.html, so its URL has no trailing slash and no redirect.
   build: { format: 'file' },
-  integrations: [fellow()],
+  integrations: [
+    fellow({
+      llms: 'content/llms.md',
+      llmsFull: 'content/llms-full.md',
+      indexMarkdown: 'content/index.md',
+    }),
+  ],
 })

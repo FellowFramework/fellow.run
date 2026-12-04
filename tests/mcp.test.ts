@@ -1,12 +1,13 @@
 import { beforeEach, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { EXIT, PLAN_RESOURCE, PLAN_RESOURCE_DESCRIPTION, planSlice, siteTools } from '../src/agent/tools'
+import { FELLOW_MANIFEST } from '@fellowframework/core/manifest'
+import { PLAN_RESOURCE, PLAN_RESOURCE_DESCRIPTION, explainExitCode, planSlice, siteTools } from '../src/agent/tools'
 import { handleMcp, resetIndexes, type McpEnv } from '../worker/mcp'
 
 // The assets the Worker would serve, in memory.
 const files: Record<string, string> = {
-  '/docs.json': JSON.stringify({ version: '9.9.9-test', pages: [{ id: 'routes', title: 'Routes', description: 'Contract routes' }, { id: 'adr/0019-standard-schema-compiled-zod', title: 'ADR 0019', description: '' }] }),
+  '/docs.json': JSON.stringify({ version: '9.9.9-test', manifest: { ...FELLOW_MANIFEST, version: '9.9.9-test' }, pages: [{ id: 'routes', title: 'Routes', description: 'Contract routes' }, { id: 'adr/0019-standard-schema-compiled-zod', title: 'ADR 0019', description: '' }] }),
   '/llms-full.txt': '# Fellow\n\n## Tenant isolation\n\nRow-level security is forced in PostgreSQL.\n\n## Exit codes\n\nExit code 3 means the environment is not ready.\n',
   '/docs/routes.md': '# Routes\n\nDeclared with defineRoute.\n',
 }
@@ -54,8 +55,9 @@ test('the six tools are listed read-only, in the order of the site module', asyn
   for (const tool of result.tools) expect(tool.annotations.readOnlyHint).toBe(true)
 })
 
-test('search and pages come from the published assets', async () => {
+test('search and pages come from the published assets, with typo tolerance', async () => {
   expect((await call('fellow_search_docs', { query: 'row-level security' })).content[0]!.text).toContain('## Tenant isolation')
+  expect((await call('fellow_search_docs', { query: 'tenent isolatoin' })).content[0]!.text).toContain('## Tenant isolation')
   expect((await call('fellow_search_docs', { query: 'x' })).isError).toBe(true)
   const list = await call('fellow_get_doc')
   expect(list.structuredContent.pages.map((page: { topic: string }) => page.topic)).toContain('routes')
@@ -74,7 +76,7 @@ test('quickstart, slice plan and exit codes, with arguments checked against each
   const bad = await call('fellow_plan_resource', { module: 'Bad', entity: 'x', fields: '' })
   expect(bad.isError).toBe(true)
   expect(bad.content[0]!.text).toContain('module must be lower case')
-  expect((await call('fellow_explain_exit_code', { code: 3 })).content[0]!.text).toBe(`Exit 3: ${EXIT[3]}`)
+  expect((await call('fellow_explain_exit_code', { code: 3 })).content[0]!.text).toBe(explainExitCode(3))
   expect((await call('fellow_explain_exit_code', { code: 'three' })).isError).toBe(true)
 })
 

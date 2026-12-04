@@ -165,45 +165,30 @@
   document.addEventListener('fellow-agent-tool', (e) => toast(`An agent used <span class="mono">${esc(e.detail?.name || 'a tool')}</span> on this page.`));
 
   /* ------------------------------------------------------------------ */
-  /* Capability probe                                                     */
+  /* Capability probe: probed by @fellowframework/ask in home-agent.ts.  */
+  /* Here, only rendering the state chips.                               */
   /* ------------------------------------------------------------------ */
-  const userLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
   const LABEL = { available: ['on', 'on device'], downloadable: ['ready', 'downloadable'], downloading: ['ready', 'downloading'], unavailable: ['off', 'unavailable'], unknown: ['off', 'no answer'] };
   function setChip(cap, state, text) {
     const chip = $(`[data-cap="${cap}"] .chip`);
     if (chip) { chip.dataset.state = state; chip.textContent = text; }
   }
-  async function availability(api, opts) {
-    if (!(api in self)) return 'missing';
-    try {
-      return await Promise.race([self[api].availability(opts), new Promise((r) => setTimeout(() => r('unknown'), 5000))]);
-    } catch { return 'unavailable'; }
-  }
   const probe = (async () => {
-    const result = {};
     const agent = await agentState;
     // The registered tools, plus the slice planner the form declares.
     const ok = agent.registered.length > 0;
     const count = agent.registered.length + 1;
-    result.webmcp = ok;
     setChip('webmcp', ok ? 'on' : 'off', ok ? `${count} tools` : 'not here');
     const flag = $('[data-webmcp-flag]');
     if (flag && ok) { flag.dataset.on = 'true'; flag.textContent = `WebMCP · ${count} tools`; }
 
-    const io = [{ type: 'text', languages: ['en'] }];
-    const checks = {
-      prompt: ['LanguageModel', { expectedInputs: io, expectedOutputs: io }],
-      translator: ['Translator', { sourceLanguage: 'en', targetLanguage: userLang === 'en' ? 'es' : userLang }],
-      summarizer: ['Summarizer', undefined],
-      detector: ['LanguageDetector', undefined],
-    };
-    await Promise.all(Object.entries(checks).map(async ([cap, [api, opts]]) => {
-      const a = await availability(api, opts);
-      result[cap] = a;
+    const caps = agent.capabilities || { prompt: 'missing', translator: 'missing', summarizer: 'missing', detector: 'missing' };
+    for (const cap of ['prompt', 'translator', 'summarizer', 'detector']) {
+      const a = caps[cap] || 'missing';
       if (a === 'missing') setChip(cap, 'off', 'not in browser');
       else { const [s, t] = LABEL[a] || ['off', String(a)]; setChip(cap, s, t); }
-    }));
-    return result;
+    }
+    return { webmcp: ok, ...caps };
   })();
 
   /* ------------------------------------------------------------------ */

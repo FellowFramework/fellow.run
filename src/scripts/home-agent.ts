@@ -1,7 +1,8 @@
-// The home page's tools for browser agents (WebMCP), from the same module the /mcp server serves. The search reuses
-// the index of the page's <fellow-ask>, which therefore registers no tool of its own (tools="off"). The slice
-// planner is declared by its form (declarative WebMCP); its plan comes from the same module.
-import { hasWebMcp, registerTools, type AgentTool, type Searchable } from '@fellowframework/ask'
+// The home page's tools for browser agents (WebMCP) and browser capability probe, both through
+// @fellowframework/ask. The tools come from the same module the /mcp server serves. The search reuses the index
+// of the page's <fellow-ask>, which therefore registers no tool of its own (tools="off"). The slice planner is
+// declared by its form (declarative WebMCP); its plan comes from the same module.
+import { capabilities, hasWebMcp, registerTools, type AgentTool, type BrowserCapabilities, type Searchable } from '@fellowframework/ask'
 import { PLAN_RESOURCE, planSlice } from '../agent/tools'
 import { announceUse, browserTools } from './browser-tools'
 
@@ -9,6 +10,7 @@ export interface AgentState {
   webmcp: boolean
   registered: string[]
   tools: Omit<AgentTool, 'run'>[]
+  capabilities: BrowserCapabilities
 }
 
 const ask = document.querySelector('fellow-ask') as (HTMLElement & { engine: Searchable }) | null
@@ -18,12 +20,16 @@ const plan = tools.find((tool) => tool.name === PLAN_RESOURCE)!
 const imperative = tools.filter((tool) => tool !== plan)
 
 const describe = ({ run, ...definition }: AgentTool) => definition
-const state: Promise<AgentState> = registerTools(imperative, { onUse: announceUse }).then((registered) => ({
+const state: Promise<AgentState> = Promise.all([
+  registerTools(imperative, { onUse: announceUse }),
+  capabilities({ from: 'en' }),
+]).then(([registered, caps]) => ({
   webmcp: hasWebMcp(),
   registered,
   tools: [...imperative.map(describe), { ...describe(plan), declaredOn: 'form#slice (declarative WebMCP)' }],
+  capabilities: caps,
 }))
-// public/assets/landing.js reads it for the capability probe and the agent view.
+// public/assets/landing.js reads it to render the capability probe and the agent view.
 ;(window as { fellowAgent?: Promise<AgentState> }).fellowAgent = state
 document.dispatchEvent(new CustomEvent('fellow-agent-ready'))
 

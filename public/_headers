@@ -32,9 +32,14 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Not hashed (page.js, site.css, images): revalidate.
+# Not hashed (landing.js, site.css, images): revalidate.
 /assets/*
   Cache-Control: public, max-age=3600
+
+# Self-hosted variable fonts: content never changes at these filenames.
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
 /
   Link: </index.md>; rel="alternate"; type="text/markdown"

@@ -1,28 +1,18 @@
 // What fellow.run tells agents, written once with @fellowframework/ask: the Worker serves these tools at /mcp
 // (worker/mcp.ts) and the pages register them for browser agents through WebMCP (src/scripts/home-agent.ts).
 // Plain data and functions, so the same module runs in the Worker and in the browser.
+// Framework facts (exit codes, packages, requirements, templates, quickstart, notYet) come from the manifest
+// shipped inside @fellowframework/core (embedded in /docs.json at build time).
 import { defineTool, searchTool, type AgentTool, type Searchable } from '@fellowframework/ask'
+import { FELLOW_MANIFEST, explainExitCode as explainFromManifest, quickstartCommands, type FrameworkManifest } from '@fellowframework/core/manifest'
 
 export const SITE = 'https://fellow.run'
-export const REPOSITORY = 'https://github.com/FellowFramework/fellow'
+export const REPOSITORY = FELLOW_MANIFEST.repository
 
-export const EXIT: Record<number, string> = {
-  0: 'Success.',
-  1: 'Problems found: diagnostics, failing tests or generator conflicts. Read the diagnostics (FW-* ids) and fix the code.',
-  2: 'Invalid usage: a wrong command, argument or option. Check `fellow help <command> --json`.',
-  3: 'Environment not ready: variables, database or missing tools. Run `fellow doctor`. Test failures of category environment or infrastructure also exit 3.',
-  70: 'Internal error: a bug in Fellow itself. Report it with the command and output.',
-}
-
-export const QUICKSTART_AFTER = ['cd my-app', 'bun install', 'cp .env.example .env', 'bun fellow skills:install', 'bun fellow doctor', 'bun fellow migrate', 'bun fellow check --tests', 'bun fellow dev']
-export const REQUIREMENTS = ['Bun >= 1.4.4', 'PostgreSQL 16', 'a PostgreSQL role that is not a superuser']
-export const PACKAGES = ['@fellowframework/core', '@fellowframework/vue', '@fellowframework/build', '@fellowframework/cli', '@fellowframework/astro', '@fellowframework/ask']
-export const NOT_YET = ['SSR of Vue components with hydration', 'React adapter', 'semantic search with embeddings', 'measurement with real agents', 'web operations dashboard', 'hosted public module registry', 'key revocation']
-export const TEMPLATES = ['web', 'saas', 'module'] as const
-
-/** `/docs.json`, generated at build time by src/pages/docs.json.ts. */
+/** `/docs.json`, generated at build time by @fellowframework/astro. */
 export interface DocsIndex {
   version: string
+  manifest?: FrameworkManifest
   pages: { id: string; title: string; description: string }[]
 }
 
@@ -34,29 +24,30 @@ export interface DocsSource {
   search: Searchable
 }
 
-export function status(version: string) {
+const manifestOf = (index?: DocsIndex): FrameworkManifest => index?.manifest ?? { ...FELLOW_MANIFEST, version: index?.version || FELLOW_MANIFEST.version }
+
+export function status(index: DocsIndex | string) {
+  const resolved = typeof index === 'string' ? { ...FELLOW_MANIFEST, version: index } : manifestOf(index)
   return {
-    version,
-    stage: 'alpha: APIs, diagnostics and CLI output may still change before 1.0.0',
-    onNpm: true,
-    packages: PACKAGES,
+    version: resolved.version,
+    stage: resolved.stageSummary,
+    onNpm: resolved.onNpm,
+    packages: resolved.packages.map((entry) => entry.name),
     docs: `${SITE}/docs`,
-    requirements: REQUIREMENTS,
-    notYet: NOT_YET,
-    source: REPOSITORY,
+    requirements: resolved.requirements.list,
+    notYet: resolved.notYet,
+    source: resolved.repository,
     mcp: { remote: `${SITE}/mcp`, project: 'bun fellow mcp (stdio), declared in .mcp.json of a Fellow application' },
   }
 }
 
-export function quickstart(template: unknown = 'saas', name: unknown = 'my-app') {
-  const safe = typeof name === 'string' && /^[a-z][a-z0-9-]*$/.test(name) ? name : 'my-app'
-  const chosen = TEMPLATES.includes(template as (typeof TEMPLATES)[number]) ? (template as string) : 'saas'
-  return { template: chosen, requirements: REQUIREMENTS, commands: [`bunx @fellowframework/cli new ${safe} --template ${chosen}`, ...QUICKSTART_AFTER.map((command) => command.replace('my-app', safe))] }
+export function quickstart(template: unknown = FELLOW_MANIFEST.quickstart.defaultTemplate, name: unknown = FELLOW_MANIFEST.quickstart.defaultName, manifest: FrameworkManifest = FELLOW_MANIFEST) {
+  const result = quickstartCommands(manifest, template, name)
+  return { template: result.template, requirements: manifest.requirements.list, commands: result.commands }
 }
 
-export function explainExitCode(code: unknown): string {
-  const known = typeof code === 'number' ? EXIT[code] : undefined
-  return known ? `Exit ${code}: ${known}` : `Fellow does not define exit code ${String(code)}. Defined codes: 0, 1, 2, 3, 70.`
+export function explainExitCode(code: unknown, manifest: FrameworkManifest = FELLOW_MANIFEST): string {
+  return explainFromManifest(manifest, code)
 }
 
 /** The commands for a vertical slice (`fellow make:resource`), validated like the CLI validates them. */
@@ -85,6 +76,10 @@ const readOnly = { readOnlyHint: true, destructiveHint: false, openWorldHint: fa
 
 export const PLAN_RESOURCE = 'fellow_plan_resource'
 export const PLAN_RESOURCE_DESCRIPTION = 'Plans a Fellow vertical slice. Returns the exact fellow make:resource commands (dry run first) and the files it generates. Nothing is written.'
+
+const templateNames = FELLOW_MANIFEST.templates.map((entry) => entry.name)
+const templateDescription = FELLOW_MANIFEST.templates.map((entry) => `${entry.name}: ${entry.description}`).join(' ')
+const exitCodeList = FELLOW_MANIFEST.exitCodes.map((entry) => entry.code).join(', ')
 
 /** The tools of fellow.run, in the order agents see them. */
 export function siteTools(source: DocsSource): AgentTool<any>[] {
@@ -118,12 +113,12 @@ export function siteTools(source: DocsSource): AgentTool<any>[] {
       inputSchema: {
         type: 'object',
         properties: {
-          template: { type: 'string', enum: [...TEMPLATES], description: 'web: Vue application. saas: web plus accounts and per-tenant module activation. module: for module authors.' },
-          name: { type: 'string', pattern: '^[a-z][a-z0-9-]*$', description: 'Application directory name, lower case. Default my-app.' },
+          template: { type: 'string', enum: templateNames, description: templateDescription },
+          name: { type: 'string', pattern: '^[a-z][a-z0-9-]*$', description: `Application directory name, lower case. Default ${FELLOW_MANIFEST.quickstart.defaultName}.` },
         },
       },
       annotations: readOnly,
-      run: ({ template, name }) => quickstart(template, name),
+      run: async ({ template, name }) => quickstart(template, name, manifestOf(await source.index())),
     }),
     defineTool<{ module: string; entity: string; fields: string }>({
       name: PLAN_RESOURCE,
@@ -149,9 +144,9 @@ export function siteTools(source: DocsSource): AgentTool<any>[] {
       name: 'fellow_explain_exit_code',
       title: 'Explain a Fellow exit code',
       description: 'Explains what a Fellow CLI exit code means and what to do next. Exit codes are public API and never renumbered.',
-      inputSchema: { type: 'object', properties: { code: { type: 'integer', description: 'The exit code returned by a fellow command: 0, 1, 2, 3 or 70.' } }, required: ['code'] },
+      inputSchema: { type: 'object', properties: { code: { type: 'integer', description: `The exit code returned by a fellow command: ${exitCodeList}.` } }, required: ['code'] },
       annotations: readOnly,
-      run: ({ code }) => explainExitCode(code),
+      run: async ({ code }) => explainExitCode(code, manifestOf(await source.index())),
     }),
     defineTool({
       name: 'fellow_get_status',
@@ -159,7 +154,7 @@ export function siteTools(source: DocsSource): AgentTool<any>[] {
       description: 'Returns the current Fellow version, release stage, packages, requirements and the features that are not built yet.',
       inputSchema: { type: 'object', properties: {} },
       annotations: readOnly,
-      run: async () => status((await source.index()).version),
+      run: async () => status(await source.index()),
     }),
   ]
 }

@@ -1,0 +1,7 @@
+The font files in this directory are distributed under the SIL Open Font License, Version 1.1 (OFL-1.1):
+
+- Inter — https://github.com/rsms/inter (Copyright 2020 The Inter Project Authors)
+- JetBrains Mono — https://github.com/JetBrains/JetBrainsMono (Copyright 2020 The JetBrains Mono Project Authors)
+- Plus Jakarta Sans — https://github.com/tokotype/PlusJakartaSans (Copyright 2020 The Plus Jakarta Sans Project Authors)
+
+Full license text: https://openfontlicense.org/open-font-license-official-text/
