@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.4 (2026-12-04)
+
+Built with Fellow Framework 1.0.0-alpha.8.
+
+### Changes
+
+- `/docs` and the `/mcp` server come from `@fellowframework/core@1.0.0-alpha.8`: `fellow docs agents` lists the 16
+  tools of `fellow mcp`, the `.mcp.json` of new applications and this site's public server.
+- `llms-full.txt` describes `.mcp.json`, the timeouts and the bounded results of `fellow mcp`.
+
 ## 1.0.0-alpha.3 (2026-12-04)
 
 Built with Fellow Framework 1.0.0-alpha.6.
