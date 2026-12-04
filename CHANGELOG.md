@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.5 (2026-12-04)
+
+Built with Fellow Framework 1.0.0-alpha.8.
+
+### Changes
+
+- The home page lists `/mcp` among the agent endpoints and the 16 tools of `fellow mcp`.
+- The `/mcp` rate limiter uses its own namespace instead of the documentation's example id.
+
 ## 1.0.0-alpha.4 (2026-12-04)
 
 Built with Fellow Framework 1.0.0-alpha.8.
