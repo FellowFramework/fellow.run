@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.8 (2026-12-04)
+
+Built with Fellow Framework 1.0.0-alpha.11.
+
+### Changes
+
+- Removed the standalone "Vue 3" highlight from the home page hero kicker (`MIT · Bun · Nitro 3 · PostgreSQL`), since
+  Fellow works with Vue, Astro and React.
+
 ## 1.0.0-alpha.7 (2026-12-04)
 
 Built with Fellow Framework 1.0.0-alpha.11.
