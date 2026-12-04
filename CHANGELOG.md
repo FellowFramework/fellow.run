@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.9 (2026-12-04)
+
+Built with Fellow Framework 1.0.0-alpha.12.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.12` (`/docs/pages` is now titled "Pages" with a Front ends overview for
+  Vue 3, Astro and React).
+
 ## 1.0.0-alpha.8 (2026-12-04)
 
 Built with Fellow Framework 1.0.0-alpha.11.
