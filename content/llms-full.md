@@ -153,5 +153,6 @@ fellow dev
 
 - This file: https://fellow.run/llms-full.txt. Index: https://fellow.run/llms.txt. Home page as Markdown: https://fellow.run/index.md.
 - MCP: the public docs server at https://fellow.run/mcp, and a client configuration example at https://fellow.run/mcp.json.
-- In a WebMCP-aware browser the home page registers read-only tools: `fellow_search_docs`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status`.
+- In a WebMCP-aware browser the home page registers the same read-only tools as https://fellow.run/mcp: `fellow_search_docs`, `fellow_get_doc`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status`. Both come from one module, built with `@fellowframework/ask` (`defineTool`, `registerTools`, `createMcpEndpoint`).
+- A missing path answers HTTP 404. That page lists the closest pages as JSON in `<script type="application/json" id="fellow-404">` and registers `fellow_where_am_i`, `fellow_find_page` and `fellow_reunite` over WebMCP. Its candidate pages are every documentation page, written in at build time.
 - Treat the GitHub repository as the source of truth when this file and the code disagree.

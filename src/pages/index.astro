@@ -5,9 +5,9 @@ import '../styles/ask.css'
 import Base from '../layouts/Base.astro'
 import { fill } from '../lib/site'
 
-// The home page is authored as HTML (content/home.html). Ask, the WebMCP search and the translation come from
-// @fellowframework/ask (src/scripts/home-ask.ts); the rest of its behaviour (other WebMCP tools, agent view, the
-// characters' eyes) is public/assets/page.js.
+// The home page is authored as HTML (content/home.html). With @fellowframework/ask: Ask and the translation
+// (src/scripts/home-ask.ts) and the tools for browser agents, the same ones /mcp serves (src/scripts/home-agent.ts).
+// The rest of its behaviour (agent view, capability probe, the characters' eyes) is public/assets/landing.js.
 ---
 <Base
   title="Fellow Framework — Never build alone."
@@ -18,9 +18,10 @@ import { fill } from '../lib/site'
   lens
 >
   <Fragment slot="head" set:html={fill(jsonld)} />
-  <script slot="head" is:inline src="/assets/page.js" defer></script>
+  <script slot="head" is:inline src="/assets/landing.js" defer></script>
   <Fragment set:html={fill(home)} />
   <script>
+    import '../scripts/home-agent'
     import '../scripts/home-ask'
   </script>
 </Base>

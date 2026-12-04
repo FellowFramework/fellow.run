@@ -10,15 +10,23 @@ Bun only: `bunx --bun astro ...`, `bun run`, `bunx wrangler`. The Fellow package
 - `/docs/**` (HTML and `.md`), `llms.txt`, `llms-full.txt`, `sitemap.xml`: generated at build time from
   `node_modules/@fellowframework/core/docs` by the `fellowDocs()` loader. There is no documentation in this
   repository; documentation changes belong in the framework.
-- Home page: `content/home.html`; its behaviour (WebMCP tools, Ask, agent view, the eyes) is
-  `public/assets/page.js`. Ask, the WebMCP search and the translation are `<fellow-ask>` from
-  `@fellowframework/ask`, wired in `src/scripts/home-ask.ts`.
-- `/mcp`: a public, read-only MCP server (Streamable HTTP, stateless JSON) in `worker/mcp.ts`, rate limited by the
-  `MCP_LIMITER` binding (`wrangler.jsonc`). Its tools live in `worker/agent-tools.ts`; the home page offers the same
-  ones through WebMCP from `page.js`, and `tests/mcp.test.ts` fails if they drift. Version and page list come from
+- **Fellow first.** This site is the reference example of Fellow with Astro: what it does for people or agents goes
+  through a Fellow package (`@fellowframework/astro`, `@fellowframework/ask`), never a third-party library or a
+  hand-written copy of what Fellow offers. When Fellow lacks something the site needs, add it to the framework
+  first (with docs), release it, then use it here.
+- Tools for agents: written once in `src/agent/tools.ts` with `defineTool`. The home page registers them through
+  WebMCP (`src/scripts/home-agent.ts`, `registerTools`); the slice planner is declared by its form, and a test
+  checks the form says what the tool says. `/mcp` serves the same list with `createMcpEndpoint` from
+  `@fellowframework/ask/mcp` (`worker/mcp.ts`, official MCP SDK v2, stateless; 2025 clients get one-event SSE
+  answers), rate limited by the `MCP_LIMITER` binding (`wrangler.jsonc`). Version and page list come from
   `/docs.json`, built by `src/pages/docs.json.ts`. Check it after a deploy with the SDK's `StreamableHTTPClientTransport`.
+- Home page: `content/home.html`; Ask and the translation are `<fellow-ask>` (`src/scripts/home-ask.ts`, with
+  `tools="off"`: the search tool comes from the site's list); the agent view, the capability probe and the eyes are
+  `public/assets/landing.js`, which reads `window.fellowAgent` from `home-agent.ts`.
+- 404: `src/pages/404.astro` (in the `Base` layout, `noindex`), behaviour in `src/scripts/lost.js`. Its candidate
+  pages come from the docs collection at build time.
 - `{{version}}` in `content/` becomes the installed core version. When what the framework offers changes, align
-  `home.html`, `page.js` (the `STATUS` object), `llms-full.md` and `index.md`.
+  `home.html`, `src/agent/tools.ts` (status, packages, what is not built yet), `llms-full.md` and `index.md`.
 
 ## Moving to a new framework version
 Raise `@fellowframework/core`, `@fellowframework/astro` and `@fellowframework/ask` in `package.json`, `bun install`, `bun run build`
@@ -41,7 +49,8 @@ record per request, written by `worker/index.ts`.
 - **No trailing slash.** `build.format: 'file'` writes `docs/vue.html`; canonicals, the sitemap and links use
   `/docs/vue`.
 - **Cache.** `/assets/*` was once served as immutable for a year. When a file there must not go stale in
-  browsers, rename it (that is how `app.js` became `home.js`, then `page.js`).
+  browsers, rename it (that is how `app.js` became `home.js`, then `page.js`, then `landing.js`). Scripts bundled
+  from `src/scripts` get hashed names and do not have this problem.
 - `wrangler dev` answers as `localhost` (`dev.host`); without it the Worker redirects every request to
   https://fellow.run, and Chrome remembers that 301 for the port. A leftover `.wrangler/deploy/config.json`
   from another configuration also breaks it: delete `.wrangler`.

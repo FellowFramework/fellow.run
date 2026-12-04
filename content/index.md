@@ -13,7 +13,7 @@ You, and the agent working with you. Both get the same facts:
 - `/index.md` — this page
 - `/mcp` — public, read-only MCP server for the docs (Streamable HTTP)
 - `/mcp.json` — MCP client config for the docs server and for `bun fellow mcp`
-- WebMCP tools on the page: `fellow_search_docs`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status` (read-only)
+- WebMCP tools on the page, the same ones `/mcp` serves: `fellow_search_docs`, `fellow_get_doc`, `fellow_get_quickstart`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status` (read-only)
 
 ## The cycle
 

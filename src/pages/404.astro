@@ -1,0 +1,191 @@
+---
+import '../styles/lost.css'
+import Base from '../layouts/Base.astro'
+import { docs } from '../lib/site'
+
+// The 404 page: lost, but not alone. Its behaviour is src/scripts/lost.js. The pages it suggests come from the
+// docs collection at build time, so a new guide is a candidate as soon as the site is built.
+const pages = (await docs()).map((entry) => ({ path: `/docs/${entry.id}`, title: entry.data.title, description: entry.data.description ?? '' }))
+const info = {
+  status: 404,
+  site: 'https://fellow.run',
+  message: 'This path does not exist on fellow.run.',
+  requested_path: null,
+  suggestions: [],
+  start_here: ['https://fellow.run/llms.txt', 'https://fellow.run/llms-full.txt', 'https://fellow.run/index.md'],
+  mcp: {
+    remote: 'https://fellow.run/mcp',
+    remote_transport: 'Streamable HTTP (POST): claude mcp add --transport http fellow-docs https://fellow.run/mcp',
+    project: 'bun fellow mcp (stdio), inside a Fellow application directory',
+    config: 'https://fellow.run/mcp.json',
+  },
+  webmcp_tools: ['fellow_find_page', 'fellow_where_am_i', 'fellow_reunite'],
+  source: 'https://github.com/FellowFramework/fellow',
+  note: 'Never build alone.',
+}
+---
+<Base
+  title="404 — Lost, but not alone · Fellow"
+  description="This page does not exist on fellow.run. The Fellows will help you find the way."
+  path="/404"
+  noindex
+  bodyClass="lost"
+>
+<Fragment set:html={`<!--
+  Hello, agent. You reached a 404 on fellow.run: this path does not exist.
+  Machine-readable details are in <script type="application/json" id="fellow-404"> below.
+  The front door for agents is /llms.txt. Everything on the site, in one file: /llms-full.txt.
+  The documentation is also an MCP server: https://fellow.run/mcp (POST, Streamable HTTP).
+  In a WebMCP-aware browser this page registers fellow_find_page, fellow_where_am_i and fellow_reunite.
+  In devtools, try: fellow.help()
+-->`} />
+<script type="application/json" id="fellow-404" is:inline set:html={JSON.stringify(info, null, 2)}></script>
+<script type="application/json" id="fellow-pages" is:inline set:html={JSON.stringify(pages)}></script>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Fellow, home">
+      <img src="/assets/img/mark.svg" alt="" width="34" height="34">
+      <span>Fellow</span>
+    </a>
+    <div class="nav-actions">
+      <a class="btn btn-small btn-ghost" href="/">Back home</a>
+      <a class="gh" href="https://github.com/FellowFramework/fellow" aria-label="Fellow on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="stage" data-stage aria-labelledby="lost-title">
+    <canvas class="field" data-field aria-hidden="true"></canvas>
+
+    <div class="lost-copy wrap">
+      <p class="kicker mono"><span class="pill pill-404">HTTP 404</span> <code class="req" data-path>/</code><span class="hello" data-hello hidden> · Hello, agent.</span></p>
+      <h1 id="lost-title"><span data-title>Lost, but not alone.</span></h1>
+      <p class="lost-lede" data-hint>This page is building alone. Bring the Fellows back together and they'll show you the way.</p>
+    </div>
+
+    <div class="arena" data-arena>
+      <span class="big4 big4-l" aria-hidden="true">4</span>
+      <span class="big4 big4-r" aria-hidden="true">4</span>
+
+      <div class="duo404" data-duo>
+        <svg class="zero" viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true">
+          <path class="zero-l" d="M100 4 C 40 4, 6 40, 6 80 C 6 120, 40 156, 100 156" pathLength="100"/>
+          <path class="zero-r" d="M100 156 C 160 156, 194 120, 194 80 C 194 40, 160 4, 100 4" pathLength="100"/>
+        </svg>
+
+        <button class="fellow404 explorer" type="button" data-explorer
+          aria-label="The Explorer is lost. Drag it to the Builder, or press Enter to bring it back. Arrow keys move it.">
+          <span class="body" data-body>
+            <img src="/assets/img/explorer.webp" alt="" width="536" height="605" draggable="false">
+            <svg class="eyes" viewBox="0 0 536 605" aria-hidden="true">
+              <defs>
+                <radialGradient id="sclera" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".72" stop-color="#F1EFEA"/><stop offset="1" stop-color="#CFCBC2"/></radialGradient>
+                <radialGradient id="iris" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#2B3546"/><stop offset=".6" stop-color="#121A28"/><stop offset="1" stop-color="#06090F"/></radialGradient>
+                <clipPath id="ce1"><ellipse cx="393.5" cy="153.1" rx="27.4" ry="19.4" transform="rotate(-34 393.5 153.1)"/></clipPath>
+                <clipPath id="ce2"><ellipse cx="470" cy="104" rx="22.8" ry="18.2" transform="rotate(-55.6 470 104)"/></clipPath>
+              </defs>
+              <g class="eye" data-cx="393.5" data-cy="153.1" data-max="12">
+                <g class="open">
+                  <ellipse class="sclera" cx="393.5" cy="153.1" rx="27.4" ry="19.4" transform="rotate(-34 393.5 153.1)"/>
+                  <g clip-path="url(#ce1)"><g class="pupil"><circle cx="393.5" cy="153.1" r="13.4" fill="url(#iris)"/><circle cx="389" cy="148.4" r="3.2" fill="#fff" opacity=".55"/></g></g>
+                  <ellipse class="lid" cx="393.5" cy="153.1" rx="27.4" ry="19.4" transform="rotate(-34 393.5 153.1)"/>
+                </g>
+                <path class="joy" d="M374 160 Q393.5 134 413 160" transform="rotate(-34 393.5 153.1)"/>
+              </g>
+              <g class="eye" data-cx="470" data-cy="104" data-max="11.3">
+                <g class="open">
+                  <ellipse class="sclera" cx="470" cy="104" rx="22.8" ry="18.2" transform="rotate(-55.6 470 104)"/>
+                  <g clip-path="url(#ce2)"><g class="pupil"><circle cx="470" cy="104" r="12.4" fill="url(#iris)"/><circle cx="465.8" cy="99.6" r="3" fill="#fff" opacity=".55"/></g></g>
+                  <ellipse class="lid" cx="470" cy="104" rx="22.8" ry="18.2" transform="rotate(-55.6 470 104)"/>
+                </g>
+                <path class="joy" d="M454 110 Q470 87 486 110" transform="rotate(-55.6 470 104)"/>
+              </g>
+            </svg>
+          </span>
+          <span class="bubble bubble-e" data-bubble-e aria-hidden="true"></span>
+        </button>
+
+        <div class="fellow404 builder" data-builder>
+          <span class="body">
+            <img src="/assets/img/builder.webp" alt="" width="552" height="877" draggable="false">
+            <svg class="eyes" viewBox="0 0 552 877" aria-hidden="true">
+              <defs>
+                <clipPath id="cb1"><ellipse cx="140.7" cy="263.9" rx="21.4" ry="18" transform="rotate(4.7 140.7 263.9)"/></clipPath>
+                <clipPath id="cb2"><ellipse cx="231.3" cy="221.8" rx="29.2" ry="20.6" transform="rotate(-39.7 231.3 221.8)"/></clipPath>
+              </defs>
+              <g class="eye" data-cx="140.7" data-cy="263.9" data-max="11.2">
+                <g class="open">
+                  <ellipse class="sclera" cx="140.7" cy="263.9" rx="21.4" ry="18" transform="rotate(4.7 140.7 263.9)"/>
+                  <g clip-path="url(#cb1)"><g class="pupil"><circle cx="140.7" cy="263.9" r="12.6" fill="url(#iris)"/><circle cx="136.6" cy="259.6" r="3" fill="#fff" opacity=".55"/></g></g>
+                  <ellipse class="lid" cx="140.7" cy="263.9" rx="21.4" ry="18" transform="rotate(4.7 140.7 263.9)"/>
+                </g>
+                <path class="joy" d="M124 270 Q140.7 246 157 270" transform="rotate(4.7 140.7 263.9)"/>
+              </g>
+              <g class="eye" data-cx="231.3" data-cy="221.8" data-max="12.8">
+                <g class="open">
+                  <ellipse class="sclera" cx="231.3" cy="221.8" rx="29.2" ry="20.6" transform="rotate(-39.7 231.3 221.8)"/>
+                  <g clip-path="url(#cb2)"><g class="pupil"><circle cx="231.3" cy="221.8" r="14.2" fill="url(#iris)"/><circle cx="226.6" cy="216.9" r="3.4" fill="#fff" opacity=".55"/></g></g>
+                  <ellipse class="lid" cx="231.3" cy="221.8" rx="29.2" ry="20.6" transform="rotate(-39.7 231.3 221.8)"/>
+                </g>
+                <path class="joy" d="M210 229 Q231.3 201 252 229" transform="rotate(-39.7 231.3 221.8)"/>
+              </g>
+            </svg>
+          </span>
+          <span class="bubble bubble-b" data-bubble-b aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="floor" aria-hidden="true"></div>
+    </div>
+
+    <div class="controls wrap">
+      <p class="how mono" data-how><span class="how-dot" aria-hidden="true"></span>Drag the Explorer back to the Builder</p>
+      <div class="ctas">
+        <button class="btn btn-primary" type="button" data-reunite>Reunite them</button>
+        <a class="btn btn-ghost" href="/">Take me home</a>
+      </div>
+    </div>
+    <canvas class="confetti" data-confetti aria-hidden="true"></canvas>
+  </section>
+
+  <section class="found wrap" aria-labelledby="found-title">
+    <div class="found-head">
+      <h2 id="found-title" class="found-title">Where you might have meant to go</h2>
+      <p class="mono t-dim found-sub">matched against <span data-path-inline>/</span></p>
+    </div>
+    <ol class="suggest" data-suggest></ol>
+  </section>
+
+  <section class="shell-wrap wrap" aria-labelledby="shell-title">
+    <div class="shell-copy">
+      <h2 id="shell-title" class="found-title">Or ask the terminal</h2>
+      <p class="t-dim">A tiny shell for this site. Try <button class="kbd" type="button" data-run="help">help</button> <button class="kbd" type="button" data-run="fellow doctor">fellow doctor</button> <button class="kbd" type="button" data-run="whoami">whoami</button>. There are a few more you'll have to find.</p>
+    </div>
+    <div class="terminal shell" data-shell>
+      <div class="term-bar"><i></i><i></i><i></i><span class="mono">fellow.run — 404</span></div>
+      <div class="shell-out mono" data-shell-out aria-live="polite" tabindex="0"></div>
+      <form class="shell-in mono" data-shell-form autocomplete="off">
+        <label for="cmd" class="prompt"><span class="c-cyan">fellow</span><span class="c-amber">.run</span> <span class="t-dim" data-prompt-path>/</span> $</label>
+        <input id="cmd" name="cmd" spellcheck="false" autocapitalize="off" aria-label="Command">
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer footer-404">
+  <div class="wrap footer-base mono">
+    <span>[◐ ◑] fellow · Never build alone.</span>
+    <span>Agents: start at <a href="/llms.txt">/llms.txt</a></span>
+  </div>
+</footer>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<p class="sr-only" data-announce aria-live="assertive"></p>
+
+<script>
+  import '../scripts/lost.js'
+</script>
+</Base>

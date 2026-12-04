@@ -8,8 +8,11 @@ interface Props {
   markdown?: string
   type?: 'website' | 'article'
   lens?: boolean
+  /** Pages that must not be indexed (the 404): no canonical, `robots: noindex`. */
+  noindex?: boolean
+  bodyClass?: string
 }
-const { title, description, path, markdown, type = 'article', lens = false } = Astro.props
+const { title, description, path, markdown, type = 'article', lens = false, noindex = false, bodyClass } = Astro.props
 const url = new URL(path, Astro.site).href
 ---
 <!doctype html>
@@ -20,7 +23,7 @@ const url = new URL(path, Astro.site).href
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="theme-color" content="#101827">
-<link rel="canonical" href={url}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
 
 <!-- For agents: the same content as Markdown, plus an index -->
 {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown">}
@@ -45,7 +48,7 @@ const url = new URL(path, Astro.site).href
 <link rel="stylesheet" href="/assets/site.css">
 <slot name="head" />
 </head>
-<body>
+<body class={bodyClass}>
 <slot />
 </body>
 </html>
