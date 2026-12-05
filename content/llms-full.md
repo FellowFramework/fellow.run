@@ -128,7 +128,7 @@ Fellow is on npm under the `@fellowframework` scope:
 {{quickstart}}
 ```
 
-Templates: `web` (Vue 3 applications), `saas` (web plus the `accounts` module and per-tenant module activation), `astro` (Astro site with `@fellowframework/astro`), `react` (React 19 SPA on `Bun.build` over a Fellow typed API, no Vite), `api` (headless typed API without Vue), `module` (for module authors). To choose a stack interactively (or via `--json` for an agent), run `bunx @fellowframework/cli stack` or call `fellow_plan_stack`, then pass `--stack stack.json` to `fellow new`. Lean permanent instruction files (`CLAUDE.md`, `QWEN.md`, `AGENTS.md`, `GEMINI.md`) are generated for the active assistant (`--assistants`). Every server template passes `fellow check` as generated.
+Templates: `web` (Vue 3 applications), `saas` (web plus the `accounts` module and per-tenant module activation), `astro` (Astro site with `@fellowframework/astro`), `react` (React 19.3 SPA on `Bun.build` over a Fellow typed API, no Vite), `api` (headless typed API without Vue), `module` (for module authors). To choose a stack interactively (or via `--json` for an agent), run `bunx @fellowframework/cli stack` or call `fellow_plan_stack`, then pass `--stack stack.json` to `fellow new`. Lean permanent instruction files (`CLAUDE.md`, `QWEN.md`, `AGENTS.md`, `GEMINI.md`) are generated for the active assistant (`--assistants`). Every server template passes `fellow check` as generated.
 
 Add your first vertical slice inside the application:
 

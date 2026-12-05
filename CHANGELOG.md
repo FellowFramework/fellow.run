@@ -3,6 +3,28 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.11 (2026-12-05)
+
+Built with Fellow Framework 1.0.0-alpha.14.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.14` (validated React 19.3 `^19.3.1` support in `fellow dev` and `fellow build`,
+  updated `/docs/react`, `/docs/pages`, `/docs/getting-started`, ADR 0022 and `llms-full.txt`).
+
+## 1.0.0-alpha.10 (2026-12-05)
+
+Built with Fellow Framework 1.0.0-alpha.13.
+
+### Changes
+
+- Added `fellow_plan_stack` to `/mcp` and WebMCP (7 read-only tools total), backed by `@fellowframework/core/stack`.
+- Updated the "Hand it to your agent" prompt so coding agents interview the user with `fellow_plan_stack` / `fellow stack`
+  before scaffolding with `fellow new --stack`.
+- Upgraded default database references across the site and docs to PostgreSQL 19 (from `FELLOW_MANIFEST`) and added
+  `astro`, `react` and `api` template coverage plus assistant-aware instruction files (`CLAUDE.md`, `QWEN.md`, `AGENTS.md`,
+  `GEMINI.md`).
+
 ## 1.0.0-alpha.9 (2026-12-04)
 
 Built with Fellow Framework 1.0.0-alpha.12.
