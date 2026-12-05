@@ -3,6 +3,18 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.12 (2026-12-05)
+
+Built with Fellow Framework 1.0.0-alpha.15.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.15`: first-class `@fellowframework/react` Inertia v3 adapter, native `bun check`
+  type checking, live `fellow dev:status` / `fellow_dev_status`, read-only PostgreSQL 19 `fellow schema` / `fellow_schema`,
+  updated `/docs/react`, `/docs/pages`, `/docs/cli`, `/docs/agents`, `/docs/adr/0023-react-inertia-native-typecheck-and-runtime-mcp`
+  and `llms-full.txt`.
+- Updated the React card on `/docs` to reflect first-class Inertia v3 support.
+
 ## 1.0.0-alpha.11 (2026-12-05)
 
 Built with Fellow Framework 1.0.0-alpha.14.

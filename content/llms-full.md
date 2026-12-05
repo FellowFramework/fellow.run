@@ -6,7 +6,7 @@ This file is the single Markdown source of the fellow.run site. Section titles a
 
 ## What Fellow is
 
-Fellow turns Nitro and Bun into a development platform for applications built with Fellow. It is not a rewrite of either: Nitro still does the routing, Bun runs everything, PostgreSQL stores the data, and the front end is Vue 3 pages, an Astro site or a React app using the API.
+Fellow turns Nitro and Bun into a development platform for applications built with Fellow. It is not a rewrite of either: Nitro still does the routing, Bun runs everything, PostgreSQL stores the data, and the front end is Vue 3 pages (`@fellowframework/vue`), React 19 pages (`@fellowframework/react`) or an Astro site (`@fellowframework/astro`).
 
 Fellow treats an agent as an operator of the engineering cycle: understand, plan, change, verify, report. Every step is a CLI command with JSON output and stable exit codes, and the same operations are offered over MCP. No AI provider is required or assumed.
 
@@ -128,7 +128,7 @@ Fellow is on npm under the `@fellowframework` scope:
 {{quickstart}}
 ```
 
-Templates: `web` (Vue 3 applications), `saas` (web plus the `accounts` module and per-tenant module activation), `astro` (Astro site with `@fellowframework/astro`), `react` (React 19.3 SPA on `Bun.build` over a Fellow typed API, no Vite), `api` (headless typed API without Vue), `module` (for module authors). To choose a stack interactively (or via `--json` for an agent), run `bunx @fellowframework/cli stack` or call `fellow_plan_stack`, then pass `--stack stack.json` to `fellow new`. Lean permanent instruction files (`CLAUDE.md`, `QWEN.md`, `AGENTS.md`, `GEMINI.md`) are generated for the active assistant (`--assistants`). Every server template passes `fellow check` as generated.
+Templates: `web` (Vue 3 Inertia v3 applications), `saas` (web plus the `accounts` module and per-tenant module activation), `astro` (Astro site with `@fellowframework/astro`), `react` (React 19.3 Inertia v3 application with `@fellowframework/react`, Bun.build and Nitro 3, no Vite), `api` (headless typed API without Vue or React), `module` (for module authors). To choose a stack interactively (or via `--json` for an agent), run `bunx @fellowframework/cli stack` or call `fellow_plan_stack`, then pass `--stack stack.json` to `fellow new`. Lean permanent instruction files (`CLAUDE.md`, `QWEN.md`, `AGENTS.md`, `GEMINI.md`) are generated for the active assistant (`--assistants`). Every server template passes `fellow check` (with native `bun check` type checking) as generated.
 
 Add your first vertical slice inside the application:
 
