@@ -118,9 +118,10 @@
   /* Copy helpers                                                         */
   /* ------------------------------------------------------------------ */
   const AGENT_PROMPT = [
-    `Read ${SITE}/llms.txt, then ${SITE}/llms-full.txt. They describe Fellow Framework (${VERSION}), an AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end.`,
-    `Help me start a Fellow app: run \`bunx @fellowframework/cli new my-app --template saas\`, then \`bun install\`, \`bun fellow skills:install\` and \`bun fellow doctor\` inside it. For the docs, connect the MCP server ${SITE}/mcp.`,
-    'Work through the Fellow cycle: `fellow context` to understand, `fellow task:new` and `fellow task:check` to plan, generators with `--dry-run` before writing, `fellow check --tests` to verify and `fellow task:evidence` to report.',
+    `Read ${SITE}/llms.txt, then ${SITE}/llms-full.txt (or connect the MCP server ${SITE}/mcp). They describe Fellow Framework (${VERSION}), an AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end.`,
+    'Before creating any project, help me choose the right Fellow stack: call `fellow_plan_stack` (via MCP) or `bunx @fellowframework/cli stack --json`, interview me in plain language (2–4 questions at a time) about what I am building, explain trade-offs and honest limits, and wait for my confirmation.',
+    'Once I confirm the blueprint, save it (`bunx @fellowframework/cli stack --answers \'...\' --defaults --write stack.json`) and scaffold with `bunx @fellowframework/cli new <name> --stack stack.json`, then run `bun install`, `bun fellow skills:install` and `bun fellow doctor`.',
+    'Work through the Fellow cycle: `fellow intel` and `fellow context` to understand, `fellow task:new` and `fellow task:check` to plan, generators with `--dry-run` before writing, `fellow check --tests` to verify and `fellow task:evidence` to report.',
     'Use `--json` and read exit codes (0 ok, 1 problems, 2 usage, 3 environment, 70 bug). Never run `fellow approve` for me: stop and ask me whenever an approval is needed.',
   ].join('\n\n');
 

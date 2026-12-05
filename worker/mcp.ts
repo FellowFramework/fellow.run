@@ -10,8 +10,9 @@ export interface McpEnv {
 }
 
 const INSTRUCTIONS =
-  'Documentation of Fellow Framework, an AI-first TypeScript framework on Bun, Nitro 3 and PostgreSQL. ' +
-  'Search the docs with fellow_search_docs, read a page with fellow_get_doc, and get the exact commands to start with fellow_get_quickstart. ' +
+  'Documentation and Stack Advisor of Fellow Framework, an AI-first TypeScript framework on Bun, Nitro 3 and PostgreSQL. ' +
+  'When helping someone start a new project, call fellow_plan_stack first to interview them in plain language and assemble a validated StackBlueprint. ' +
+  'Search the docs with fellow_search_docs, read a page with fellow_get_doc, and get quickstart commands with fellow_get_quickstart. ' +
   'Inside a Fellow application, use its own MCP server instead: `bun fellow mcp`, declared in the project .mcp.json.'
 
 // One index per Worker instance: the assets only change with a deploy, which starts new instances.

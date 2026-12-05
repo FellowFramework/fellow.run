@@ -5,6 +5,25 @@
 // shipped inside @fellowframework/core (embedded in /docs.json at build time).
 import { defineTool, searchTool, type AgentTool, type Searchable } from '@fellowframework/ask'
 import { FELLOW_MANIFEST, explainExitCode as explainFromManifest, quickstartCommands, type FrameworkManifest } from '@fellowframework/core/manifest'
+import {
+  STACK_ASSISTANTS,
+  STACK_AUTHS,
+  STACK_CACHES,
+  STACK_DATABASES,
+  STACK_DEPLOYS,
+  STACK_FRONTENDS,
+  STACK_KINDS,
+  STACK_KNOWLEDGE_MODES,
+  STACK_NOTIFICATION_CHANNELS,
+  STACK_OPERATIONS,
+  STACK_SCALES,
+  STACK_STORAGES,
+  STACK_TELEMETRY_MODES,
+  STACK_TENANCIES,
+  parseStackAnswers,
+  planStack,
+  type StackAnswers,
+} from '@fellowframework/core/stack'
 
 export const SITE = 'https://fellow.run'
 export const REPOSITORY = FELLOW_MANIFEST.repository
@@ -119,6 +138,47 @@ export function siteTools(source: DocsSource): AgentTool<any>[] {
       },
       annotations: readOnly,
       run: async ({ template, name }) => quickstart(template, name, manifestOf(await source.index())),
+    }),
+    defineTool<{ answers?: Partial<StackAnswers>; useDefaults?: boolean }>({
+      name: 'fellow_plan_stack',
+      title: 'Plan a Fellow stack',
+      description:
+        'Interactive Fellow Stack Advisor before creating a project. Pass partial answers about what the user is building to get plain-language follow-up questions (nextQuestions), FW-STACK-* compatibility checks, a complete StackBlueprint (packages, env vars, deploy target, commands, honest limits). Nothing is written.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          answers: {
+            type: 'object',
+            description: 'Partial answers collected from the user so far (omit or pass {} on the first turn).',
+            properties: {
+              projectName: { type: 'string', pattern: '^[a-z][a-z0-9-]*$' },
+              kind: { type: 'string', enum: [...STACK_KINDS] },
+              frontend: { type: 'string', enum: [...STACK_FRONTENDS] },
+              database: { type: 'string', enum: [...STACK_DATABASES] },
+              tenancy: { type: 'string', enum: [...STACK_TENANCIES] },
+              auth: { type: 'string', enum: [...STACK_AUTHS] },
+              cache: { type: 'string', enum: [...STACK_CACHES] },
+              storage: { type: 'string', enum: [...STACK_STORAGES] },
+              notifications: { type: 'array', items: { type: 'string', enum: [...STACK_NOTIFICATION_CHANNELS] } },
+              operations: { type: 'array', items: { type: 'string', enum: [...STACK_OPERATIONS] } },
+              knowledge: { type: 'string', enum: [...STACK_KNOWLEDGE_MODES] },
+              ask: { type: 'boolean' },
+              telemetry: { type: 'string', enum: [...STACK_TELEMETRY_MODES] },
+              deploy: { type: 'string', enum: [...STACK_DEPLOYS] },
+              scale: { type: 'string', enum: [...STACK_SCALES] },
+              docker: { type: 'boolean' },
+              assistants: { type: 'array', items: { type: 'string', enum: [...STACK_ASSISTANTS] } },
+            },
+          },
+          useDefaults: { type: 'boolean', description: 'Fill unanswered decisions with sensible defaults and finalize the blueprint immediately.' },
+        },
+      },
+      annotations: readOnly,
+      run({ answers, useDefaults }) {
+        const parsed = parseStackAnswers(answers)
+        if (!parsed.ok) throw new Error(`Invalid stack answers: ${parsed.issues.join(' ')}`)
+        return planStack({ answers: parsed.value, useDefaults: Boolean(useDefaults) })
+      },
     }),
     defineTool<{ module: string; entity: string; fields: string }>({
       name: PLAN_RESOURCE,

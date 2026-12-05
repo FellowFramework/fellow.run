@@ -1,7 +1,7 @@
 {
   "name": "Fellow Framework",
   "short_name": "Fellow",
-  "description": "AI-first engineering platform on Bun, Nitro 3, Vue 3 and PostgreSQL. Never build alone.",
+  "description": "AI-first engineering platform on Bun, Nitro 3 and PostgreSQL 19, with Vue 3, Astro or React on the front end. Never build alone.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#101827",

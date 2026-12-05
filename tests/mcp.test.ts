@@ -47,9 +47,9 @@ test('GET is refused, browsers get CORS, a large body is refused before it is re
   expect((await handleMcp(new Request(url, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': String(65 * 1024) }, body: '{}' }), env)).status).toBe(413)
 })
 
-test('the six tools are listed read-only, in the order of the site module', async () => {
+test('the seven tools are listed read-only, in the order of the site module', async () => {
   const { result } = await rpc('tools/list')
-  const names = ['fellow_search_docs', 'fellow_get_doc', 'fellow_get_quickstart', 'fellow_plan_resource', 'fellow_explain_exit_code', 'fellow_get_status']
+  const names = ['fellow_search_docs', 'fellow_get_doc', 'fellow_get_quickstart', 'fellow_plan_stack', 'fellow_plan_resource', 'fellow_explain_exit_code', 'fellow_get_status']
   expect(result.tools.map((tool: { name: string }) => tool.name)).toEqual(names)
   expect(siteTools({ index: async () => ({ version: '', pages: [] }), page: async () => '', search: { search: () => [] } }).map((tool) => tool.name)).toEqual(names)
   for (const tool of result.tools) expect(tool.annotations.readOnlyHint).toBe(true)
@@ -78,6 +78,37 @@ test('quickstart, slice plan and exit codes, with arguments checked against each
   expect(bad.content[0]!.text).toContain('module must be lower case')
   expect((await call('fellow_explain_exit_code', { code: 3 })).content[0]!.text).toBe(explainExitCode(3))
   expect((await call('fellow_explain_exit_code', { code: 'three' })).isError).toBe(true)
+
+  // Stack Advisor over /mcp: progressive interview, ready blueprint, and invalid combination diagnostics.
+  const start = await call('fellow_plan_stack', {})
+  expect(start.isError).toBeFalsy()
+  expect(start.structuredContent.status).toBe('needs-input')
+  expect(start.structuredContent.nextQuestions[0].id).toBe('kind')
+
+  const astro = await call('fellow_plan_stack', {
+    answers: { projectName: 'docs-site', kind: 'site', frontend: 'astro', database: 'none', ask: true, deploy: 'cloudflare-static', assistants: ['claude', 'codex'] },
+  })
+  expect(astro.structuredContent.status).toBe('ready')
+  expect(astro.structuredContent.blueprint.template).toBe('astro')
+  expect(astro.structuredContent.blueprint.env).toEqual([])
+
+  const react = await call('fellow_plan_stack', {
+    answers: { projectName: 'studio', kind: 'web-app', frontend: 'react', database: 'none', assistants: ['qwen'] },
+    useDefaults: true,
+  })
+  expect(react.structuredContent.status).toBe('ready')
+  expect(react.structuredContent.blueprint.template).toBe('react')
+  expect(react.structuredContent.blueprint.answers.assistants).toEqual(['qwen'])
+
+  const invalid = await call('fellow_plan_stack', {
+    answers: { kind: 'saas', tenancy: 'multi', database: 'none' },
+    useDefaults: true,
+  })
+  expect(invalid.structuredContent.status).toBe('invalid')
+  expect(invalid.structuredContent.diagnostics.map((d: { id: string }) => d.id)).toContain('FW-STACK-001')
+
+  const badEnum = await call('fellow_plan_stack', { answers: { kind: 'mobile' } })
+  expect(badEnum.isError).toBe(true)
 })
 
 // The home page declares the slice planner on its form (declarative WebMCP): it must say what the tool says.
