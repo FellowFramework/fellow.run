@@ -3,6 +3,21 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.13 (2026-12-05)
+
+Built with Fellow Framework 1.0.0-alpha.16.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.16`: opt-in SSR with hydration for both React 19.3 (`@fellowframework/react/ssr`)
+  and Vue 3 (`@fellowframework/vue/ssr`), 11-language + 1-hop AST `fellow context` and `<fellow-ask>`, auth-protected
+  Web Operations Dashboard (`/__fellow/ops`, `/__fellow/ops.json`), compact-JSON `fellow mcp`, automatic TypeScript 7.1
+  `contentMappers` detection in `fellow check`, ADR 0024, and refreshed framework documentation across `/docs/*`.
+- Upgraded site type checking to TypeScript 7.1 RC (`typescript@7.1.1-rc`) with `@astrojs/ts-content-mapper`
+  (`bun run check` runs `astro sync` + Go-native `tsc --noEmit --runExternalCode`).
+- Updated `content/home.html`, `content/llms-full.md`, `src/pages/docs/index.astro` and `README.md` to match
+  `1.0.0-alpha.16` (removing stale pre-SSR parenthetical and obsolete route file references).
+
 ## 1.0.0-alpha.12 (2026-12-05)
 
 Built with Fellow Framework 1.0.0-alpha.15.

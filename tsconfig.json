@@ -1,6 +1,9 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": { "types": ["bun"], "paths": { "~/*": ["./*"] } },
+  "contentMappers": [
+    { "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }
+  ],
   "include": [".astro/types.d.ts", "src", "scripts", "astro.config.ts"],
   "exclude": ["dist"]
 }

@@ -18,13 +18,13 @@ Fellow treats an agent as an operator of the engineering cycle: understand, plan
 - The public launch will be 1.0.0, after validation and once stable Nitro 3 and Bun releases are out.
 - Requirements: Bun {{bunVersion}}, PostgreSQL {{postgresVersion}}, `nitro@{{nitroVersion}}` (pinned), and a PostgreSQL role that is not a superuser.
 
-Not built yet: {{notYetLower}} (pages can declare a server-rendered `document` and be exported as static files).
+Not built yet: {{notYetLower}}.
 
 ## The engineering cycle
 
 | Step | Command | What it guarantees |
 |---|---|---|
-| Understand | `fellow context <terms> --pack` | Minimal context with traceable origin (file, line range, hash) within a token budget |
+| Understand | `fellow context <terms> --pack` | Minimal context across 11 languages with 1-hop AST import expansion and traceable origin (file, line range, hash) within a token budget |
 | Plan | `fellow task:new "<request>"` then `fellow task:check <id>` | A baseline is recorded; the plan is complete, traceable and consistent with the project |
 | Change | `fellow make:*` (with `--dry-run` first), `fellow fix` | Deterministic, idempotent generators; mechanical fixes only |
 | Verify | `fellow check --tests`, `fellow test --affected` | Architecture, types and tests; failures classified as code, environment or infrastructure |
@@ -53,7 +53,7 @@ Actions that need a person: {{approvals}}. Approvals are recorded in `.fellow/ap
 
 Two servers. Public docs & Stack Advisor server: `https://fellow.run/mcp` (MCP over Streamable HTTP, read-only, no sign-in). Add it with `claude mcp add --transport http fellow-docs https://fellow.run/mcp`. Tools: `fellow_search_docs`, `fellow_get_doc`, `fellow_get_quickstart`, `fellow_plan_stack`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status`.
 
-Inside an application, `fellow mcp` starts a Model Context Protocol server on stdio (official SDK). New applications declare it in `.mcp.json`, which Claude Code and other clients read (`fellow upgrade` adds it to older ones); by hand, configure the command `bun fellow mcp` in the project directory. A call past `FELLOW_MCP_TIMEOUT_MS` or cancelled is stopped with what it started (`FW-MCP-001`), and a long result comes back as JSON with a preview (`FELLOW_MCP_MAX_CHARS`).
+Inside an application, `fellow mcp` starts a Model Context Protocol server on stdio (official SDK) returning compact JSON (~45% fewer tokens). New applications declare it in `.mcp.json`, which Claude Code and other clients read (`fellow upgrade` adds it to older ones); by hand, configure the command `bun fellow mcp` in the project directory. A call past `FELLOW_MCP_TIMEOUT_MS` or cancelled is stopped with what it started (`FW-MCP-001`), and a long result comes back as JSON with a preview (`FELLOW_MCP_MAX_CHARS`).
 
 Tools ({{mcpToolCount}}): {{mcpTools}}. The skills are offered as prompts.
 
@@ -110,7 +110,7 @@ Field syntax example: `--fields title:string,summary:text?,status:string` (a tra
 
 ## Front end
 
-Vue 3 without Vite: `Bun.build` builds the client, Nitro v3 serves the server, with state-preserving HMR, all in one Bun process, without Nuxt (ADR 0017). Pages use the Inertia protocol. `@fellowframework/vue` provides a typed client, `useForm`, `useQuery`, `usePagination` and `useAuth`. For Astro sites, `@fellowframework/astro` loads the framework documentation as a content collection and serves Fellow routes from Astro endpoints; https://fellow.run is built with it (source: https://github.com/FellowFramework/fellow.run).
+Vue 3 (`@fellowframework/vue`) and React 19 (`@fellowframework/react`) without Vite: `Bun.build` builds client bundles (Vue SFCs and React 19 `.tsx`), Nitro v3 serves the server, with state-preserving HMR and opt-in SSR with client hydration (`ssr: true` in `app.ts`, `createSSRApp` / `hydrateRoot`), all in one Bun process, without Nuxt, Next.js or Node.js (ADR 0017, ADR 0023, ADR 0024). Pages speak the Inertia v3 protocol; both adapters provide a typed client, `useForm`, `useQuery`, `usePagination`, `useAuth` and SSE channels. For Astro sites, `@fellowframework/astro` loads the framework documentation as a content collection, generates agent routes (`/llms.txt`, `/llms-full.txt`, `.md`, `/docs.json`, `/sitemap.xml`) and serves Fellow routes from Astro endpoints; https://fellow.run is built with it (source: https://github.com/FellowFramework/fellow.run). `<fellow-ask>` from `@fellowframework/ask` works in every front end with built-in UI and tokenization across 11 languages (`en`, `zh`, `de`, `ja`, `hi`, `fr`, `ru`, `it`, `pt`, `ko`, `es`).
 
 ## Modules
 
@@ -118,7 +118,7 @@ Lifecycle (installation recorded by `migrate`, upgrade, deactivation, uninstall 
 
 ## Operations
 
-PostgreSQL queue (SKIP LOCKED, retries, dead letter, idempotency) transactional with the data, durable events through an outbox, durable workflows (replayed steps, sleep, signals, timeouts, compensations, versions), per-tenant cron without duplicates, `fellow work`, Idempotency-Key on routes, Server-Sent Events sent after commit, health and readiness, OpenTelemetry, slow queries, error groups, `fellow diagnose`, and backup, verify and restore with approval.
+PostgreSQL queue (SKIP LOCKED, retries, dead letter, idempotency) transactional with the data, durable events through an outbox, durable workflows (replayed steps, sleep, signals, timeouts, compensations, versions), per-tenant cron without duplicates, `fellow work`, Idempotency-Key on routes, Server-Sent Events sent after commit, health and readiness, OpenTelemetry, slow queries, error groups, `fellow diagnose`, opt-in auth-protected Web Operations Dashboard (`/__fellow/ops` and `/__fellow/ops.json`), and backup, verify and restore with approval.
 
 ## Quickstart
 

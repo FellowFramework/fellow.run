@@ -1,6 +1,6 @@
 {
   "name": "fellow-run",
-  "version": "1.0.0-alpha.12",
+  "version": "1.0.0-alpha.13",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -9,19 +9,19 @@
     "build": "bunx --bun astro build && bun scripts/check-build.ts",
     "preview": "bunx wrangler dev",
     "deploy": "bun run build && bunx wrangler deploy",
-    "check": "bunx --bun astro check"
+    "check": "bunx --bun astro sync && bunx --bun tsc --noEmit --runExternalCode --pretty false"
   },
   "dependencies": {
-    "@fellowframework/ask": "1.0.0-alpha.15",
-    "@fellowframework/astro": "1.0.0-alpha.15",
-    "@fellowframework/core": "1.0.0-alpha.15",
+    "@fellowframework/ask": "1.0.0-alpha.16",
+    "@fellowframework/astro": "1.0.0-alpha.16",
+    "@fellowframework/core": "1.0.0-alpha.16",
     "astro": "latest"
   },
   "devDependencies": {
-    "@astrojs/check": "latest",
-    "@fellowframework/cli": "1.0.0-alpha.15",
+    "@astrojs/ts-content-mapper": "^0.2.0",
+    "@fellowframework/cli": "1.0.0-alpha.16",
     "@types/bun": "latest",
-    "typescript": "^5.9.0",
+    "typescript": "7.1.1-rc",
     "wrangler": "latest"
   },
   "engines": {
