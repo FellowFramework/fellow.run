@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.17 (2026-12-07)
+
+Built with Fellow Framework 1.0.0-alpha.23.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.23`. `/docs` now covers `fellow make:auth --oidc` adding the OIDC variables
+  to `.env.example` (`/docs/auth`), `fellow dev` regenerating `src/fellow.gen.ts` for new page components
+  (`/docs/vue`, `/docs/react`) and the `1.0.0-alpha.23` upgrade notes.
+
 ## 1.0.0-alpha.16 (2026-12-07)
 
 Built with Fellow Framework 1.0.0-alpha.22.
