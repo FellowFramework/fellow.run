@@ -53,6 +53,8 @@ Because the private key never leaves the Secure Element, **no agent — even one
 
 ## From a smartphone in your pocket to an air-gapped workstation
 
+![Midnight Fellow Key plugged straight into the bottom USB-C port of a matte-black smartphone running Fellow CLI with fellow doctor and fellow approve deploy](/assets/img/blog/fellow-key-mobile.webp)
+
 A pocketable USB-C monolith changes how and where developers work with coding agents:
 
 1. **Zero-footprint workstation:** Plug into any trusted laptop, unlock the encrypted vault in memory, run Claude Code, Gemini CLI, Codex or `fellow dev`, and unplug with nothing left behind on the host disk.
