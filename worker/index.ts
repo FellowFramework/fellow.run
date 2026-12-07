@@ -2,11 +2,12 @@
 // (observability in wrangler.jsonc). `_headers` and the 404 page are applied by the assets binding.
 // It also keeps the site on one address for search engines: https://fellow.run, never http or www.
 import { applyAgentHeaders, htmlPathForMarkdown } from '@fellowframework/astro/headers'
+import { handleBlogApi, type BlogApiEnv } from './blog-api'
 import { handleMcp } from './mcp'
 
-interface Env {
+interface Env extends BlogApiEnv {
   ASSETS: { fetch(request: Request | string): Promise<Response> }
-  /** Rate limit of /mcp per client address (wrangler.jsonc, ratelimits). */
+  /** Rate limit of /mcp and write endpoints per client address (wrangler.jsonc, ratelimits). */
   MCP_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> }
 }
 
@@ -37,11 +38,13 @@ export default {
       const allowed = request.method === 'OPTIONS' || !env.MCP_LIMITER || (await env.MCP_LIMITER.limit({ key })).success
       // The request body is never logged: the log line below has only method, path and status.
       response = allowed ? await handleMcp(request, env) : new Response('Too many requests to /mcp; try again in a minute.\n', { status: 429, headers: { 'retry-after': '60' } })
+    } else if (url.pathname === '/api/auth' || url.pathname.startsWith('/api/auth/') || url.pathname === '/api/comments' || url.pathname.startsWith('/api/comments/')) {
+      response = await handleBlogApi(request, env)
     } else {
       const asset = await env.ASSETS.fetch(request)
       response = new Response(asset.body, asset)
       if (url.hostname === HOST) response.headers.set('strict-transport-security', 'max-age=31536000')
-      response = applyAgentHeaders(response, url.pathname, { site: SITE, indexMarkdown: true })
+      response = applyAgentHeaders(response, url.pathname, { site: SITE, indexMarkdown: true, noindexPrefixes: ['/blog'] })
     }
     console.log({
       method: request.method,

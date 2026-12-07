@@ -33,6 +33,8 @@ Bun only: `bunx --bun astro ...`, `bun run`, `bunx wrangler`. The Fellow package
 - Placeholders like `{{version}}`, `{{exitCodes}}`, `{{mcpToolCount}}`, `{{notYet}}` in `content/` expand from the
   installed `@fellowframework/core` manifest via `fill()` from `virtual:fellow`. `scripts/check-build.ts` also runs
   `fellow docs:check` on the built site pages to catch drifted commands, options, diagnostic ids or imports.
+- Agent customizations live in `.agents/` (Antigravity) and `.claude/` (Claude Code): scoped rules, `site-verifier`,
+  and deterministic `fellow hook` gates, verified by `bunx fellow agent:check --strict`.
 
 ## Moving to a new framework version
 Raise `@fellowframework/core`, `@fellowframework/astro` and `@fellowframework/ask` in `package.json`, `bun install`, `bun run build`

@@ -55,8 +55,33 @@ for (const file of ['index.html', 'index.md', 'llms.txt', 'llms-full.txt']) {
 const lost = readFileSync(join(out, '404.html'), 'utf8')
 const listed = JSON.parse(/<script type="application\/json" id="fellow-pages">(.*?)<\/script>/s.exec(lost)?.[1] ?? '[]') as { path: string }[]
 if (listed.length !== topics.length) problems.push(`404.html: it suggests ${listed.length} documentation pages, not the ${topics.length} there are`)
-if (!lost.includes('name="robots" content="noindex"')) problems.push('404.html: it must not be indexed')
+if (!lost.includes('name="robots" content="noindex')) problems.push('404.html: it must not be indexed')
 if (!readFileSync(join(out, 'docs.html'), 'utf8').includes(frameworkVersion(root))) problems.push('docs.html: the framework version is not shown')
+
+// Pre-1.0 blog must stay strictly noindex and excluded from sitemap.xml, while / and /docs remain indexed.
+for (const blogPage of ['blog.html', 'blog/fellow-key-concept.html']) {
+  const file = join(out, blogPage)
+  if (!existsSync(file)) {
+    problems.push(`${blogPage}: missing`)
+    continue
+  }
+  const html = readFileSync(file, 'utf8')
+  if (!html.includes('<h1')) problems.push(`${blogPage}: no <h1> in the HTML`)
+  if (!html.includes('name="robots" content="noindex, nofollow"')) problems.push(`${blogPage}: must carry noindex, nofollow before 1.0`)
+  if (html.includes('rel="canonical"')) problems.push(`${blogPage}: noindex page must not declare rel="canonical"`)
+  if (blogPage.startsWith('blog/') && !html.includes('<fellow-comments')) problems.push(`${blogPage}: missing <fellow-comments> element`)
+  for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
+    const path = href!.replace(/\/$/, '')
+    const candidates = path === '' ? ['index.html'] : [path, `${path}.html`]
+    if (!candidates.some((candidate) => existsSync(join(out, candidate)))) problems.push(`${blogPage}: broken link ${href}`)
+  }
+}
+if (sitemap.includes('/blog')) problems.push('sitemap.xml: pre-1.0 blog URLs must not be listed in sitemap.xml')
+for (const indexed of ['index.html', 'docs.html']) {
+  if (readFileSync(join(out, indexed), 'utf8').includes('name="robots" content="noindex')) {
+    problems.push(`${indexed}: must remain indexable (found noindex)`)
+  }
+}
 
 // Verify commands, options, FW-* diagnostic ids and @fellowframework/* imports in the built site content.
 const docsCheck = Bun.spawnSync(['bunx', 'fellow', 'docs:check', 'dist/index.html', 'dist/index.md', 'dist/llms.txt', 'dist/llms-full.txt'], {

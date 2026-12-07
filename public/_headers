@@ -43,3 +43,10 @@
 
 /
   Link: </index.md>; rel="alternate"; type="text/markdown"
+
+# Pre-1.0 R&D blog stays out of search indexes while / and /docs/* remain indexed.
+/blog
+  X-Robots-Tag: noindex, nofollow
+
+/blog/*
+  X-Robots-Tag: noindex, nofollow

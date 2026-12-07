@@ -31,7 +31,16 @@ Not built yet: {{notYetLower}}.
 | Report | `fellow task:evidence <id>` | Evidence Report built from verifiable facts |
 | Approve | `fellow approve <action> <target>` (a person) | High-risk actions are bound to a human decision |
 
-The workflows are written down as versioned skills: `fellow skills`, `fellow skills <name>`, `fellow skills:install --target .claude/skills`.
+The workflows are written down as versioned skills: `fellow skills`, `fellow skills <name>`, `fellow skills:install --target .claude/skills`, or provisioned together with scoped rules, isolated subagents and deterministic lifecycle hooks via `fellow agent:setup` and `fellow agent:check`.
+
+## Layered agent architecture (Antigravity and Claude Code)
+
+A single `AGENTS.md` or `CLAUDE.md` file dilutes context and cannot deterministically prevent mistakes. `fellow new` and `fellow agent:setup [--claude]` generate a 5-layer customization layout validated by `fellow agent:check` (`FW-AGENT-001`..`FW-AGENT-006`, ADR 0027):
+
+- **Scoped modular rules:** `.agents/rules/*.md` (Antigravity `always_on`/`glob`/`model_decision`) and `.claude/rules/*.md` (Claude Code `paths:`).
+- **Progressive skills:** 8 official workflows (`fellow-architect`, `fellow-feature`, `fellow-fix`, `fellow-migration`, `fellow-page`, `fellow-review`, `fellow-docs`, `fellow-security`) with negative triggers.
+- **Deterministic lifecycle hooks:** `.agents/hooks.json` and `.claude/settings.json` powered by `fellow hook <pre-tool|stop|session-start>` (Bun-only guard, human-approval protection, migration immutability, secret-key guard, and `Stop` verification gate with infinite-loop guards; never exposed over MCP).
+- **Isolated custom subagents:** read-only `fellow-verifier` and `fellow-security-auditor`, plus `fellow-docs-steward` in `.agents/agents/` and `.claude/agents/`.
 
 ## Task plans
 

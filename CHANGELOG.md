@@ -3,6 +3,21 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.14 (2026-12-06)
+
+Built with Fellow Framework 1.0.0-alpha.17.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.17`:
+  - 5-layer AI-agent architecture for Antigravity and Claude Code (`.agents/` + `.claude/` scoped rules, 8 official skills with negative triggers, deterministic `fellow hook` `PreToolUse`/`Stop` gates, isolated verifier/security/docs subagents, `fellow agent:setup`, `fellow agent:check`, and `fellow_agent_check` — 20 MCP tools total, ADR 0027).
+  - Compact 1-line JSON by default across CLI `--json`, stdio `fellow mcp`, `/mcp` (`createMcpEndpoint`), and WebMCP.
+  - `@fellowframework/core/edge` (Google OIDC + GitHub OAuth 2.0 PKCE + CSRF), PostgreSQL 19 `createPostgresCommentStore` + `ensureCommentsSchema`, `<fellow-comments>` (`@fellowframework/ask/comments`), and `noindexPrefixes` in `@fellowframework/astro/headers` (ADR 0026).
+  - Zero-install semantic search roadmap (ADR 0025).
+- Launched the pre-1.0 engineering blog (`/blog`, strictly `noindex, nofollow` and excluded from `sitemap.xml` while `/` and `/docs*` stay indexable) with the first concept article (`/blog/fellow-key-concept`, SEO/AEO/GEO structured with JSON-LD `TechArticle`, `BreadcrumbList`, and `FAQPage`, self-hosted WebP imagery, and `<fellow-comments>`).
+- Added native Bun + `@fellowframework/core` + PostgreSQL 19 blog API backend (`api/server.ts`, `api/Dockerfile`, `migrations/0001_blog_comments.sql`) behind the same-origin Cloudflare Worker proxy (`worker/blog-api.ts`, degrading cleanly when `FELLOW_API_URL` is not configured).
+- Dogfooded layered `.agents/` and `.claude/` rules, `site-verifier`, and deterministic `fellow hook` gates in this repository.
+
 ## 1.0.0-alpha.13 (2026-12-05)
 
 Built with Fellow Framework 1.0.0-alpha.16.

@@ -4,6 +4,6 @@
   "contentMappers": [
     { "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }
   ],
-  "include": [".astro/types.d.ts", "src", "scripts", "astro.config.ts"],
+  "include": [".astro/types.d.ts", "src", "scripts", "api", "worker", "astro.config.ts"],
   "exclude": ["dist"]
 }

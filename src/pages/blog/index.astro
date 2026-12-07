@@ -1,0 +1,72 @@
+---
+import '../../styles/docs.css'
+import '../../styles/blog.css'
+import Base from '../../layouts/Base.astro'
+import { BLOG_INDEXABLE, blogPosts, formatPostDate, readingMinutes } from '../../lib/blog'
+import { REPOSITORY, version } from '../../lib/site'
+
+const posts = await blogPosts()
+const noindex = !BLOG_INDEXABLE
+---
+<Base
+  title="Blog · Fellow Framework"
+  description="Engineering notes, R&D concepts and architecture deep dives from Fellow Framework."
+  path="/blog"
+  type="website"
+  noindex={noindex}
+>
+  <div class="blog-shell">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav docs-top">
+      <div class="docs-row">
+        <a class="brand" href="/" aria-label="Fellow, home"><img src="/assets/img/mark.svg" alt="" width="34" height="34"><span>Fellow</span></a>
+        <a class="docs-crumb" href="/blog" aria-current="page">Blog</a>
+        <span class="pill mono docs-version">{version}</span>
+        <div class="nav-actions">
+          <a class="docs-link" href="/docs">Docs</a>
+          <a class="docs-link" href="/llms.txt">llms.txt</a>
+          <a class="docs-link" href={REPOSITORY} rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="blog-wrap">
+      <header class="blog-header">
+        <p class="blog-kicker">
+          Fellow Engineering Blog
+          {noindex && <span class="blog-badge">Pre-1.0 · noindex</span>}
+        </p>
+        <h1>Notes, concepts &amp; R&amp;D.</h1>
+        <p class="docs-lede">Architecture ideas, hardware explorations and engineering experiments validated directly on fellow.run using Fellow itself.</p>
+      </header>
+
+      <ol class="blog-list">
+        {posts.map((post) => (
+          <li class="blog-card">
+            <a href={`/blog/${post.id}`}>
+              {post.data.image && (
+                <img
+                  class="blog-card-img"
+                  src={post.data.image}
+                  alt={post.data.imageAlt ?? post.data.title}
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                />
+              )}
+              <div class="blog-card-body">
+                <div class="blog-meta" style="margin-bottom: 6px;">
+                  <span class="blog-badge">{post.data.status}</span>
+                  <time datetime={post.data.publishedAt}>{formatPostDate(post.data.publishedAt)}</time>
+                  <span>{readingMinutes(post.body)} min read</span>
+                </div>
+                <h2>{post.data.title}</h2>
+                <p>{post.data.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </main>
+  </div>
+</Base>

@@ -1,0 +1,155 @@
+---
+import '../../styles/docs.css'
+import '../../styles/blog.css'
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import { BLOG_INDEXABLE, blogPosts, formatPostDate, readingMinutes, type BlogEntry } from '../../lib/blog'
+import { REPOSITORY, version } from '../../lib/site'
+
+export async function getStaticPaths() {
+  return (await blogPosts()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }))
+}
+
+interface Props {
+  entry: BlogEntry
+}
+const { entry } = Astro.props
+const { Content } = await render(entry)
+const noindex = !BLOG_INDEXABLE
+const path = `/blog/${entry.id}`
+const minutes = readingMinutes(entry.body)
+const url = new URL(path, Astro.site).href
+const imageUrl = entry.data.image ? new URL(entry.data.image, Astro.site).href : 'https://fellow.run/assets/img/og.png'
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: entry.data.title,
+  description: entry.data.description,
+  image: imageUrl,
+  datePublished: entry.data.publishedAt,
+  dateModified: entry.data.updatedAt ?? entry.data.publishedAt,
+  author: { '@type': 'Organization', name: entry.data.author, url: 'https://fellow.run' },
+  publisher: { '@type': 'Organization', name: 'Fellow Framework', url: 'https://fellow.run' },
+  mainEntityOfPage: url,
+  keywords: entry.data.tags.join(', '),
+}
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Fellow Framework', item: 'https://fellow.run/' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://fellow.run/blog' },
+    { '@type': 'ListItem', position: 3, name: entry.data.title, item: url },
+  ],
+}
+
+const faqLd = entry.data.faq.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: entry.data.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    }
+  : null
+---
+<Base
+  title={`${entry.data.title} · Fellow Blog`}
+  description={entry.data.description}
+  path={path}
+  type="article"
+  image={entry.data.image}
+  noindex={noindex}
+>
+  <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(articleLd)} />
+  <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(breadcrumbLd)} />
+  {faqLd && <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(faqLd)} />}
+
+  <div class="blog-shell">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav docs-top">
+      <div class="docs-row">
+        <a class="brand" href="/" aria-label="Fellow, home"><img src="/assets/img/mark.svg" alt="" width="34" height="34"><span>Fellow</span></a>
+        <a class="docs-crumb" href="/blog">Blog</a>
+        <span class="pill mono docs-version">{version}</span>
+        <div class="nav-actions">
+          <a class="docs-link" href="/docs">Docs</a>
+          <a class="docs-link" href="/llms.txt">llms.txt</a>
+          <a class="docs-link" href={REPOSITORY} rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="blog-wrap">
+      <a class="blog-back" href="/blog">← All blog posts</a>
+
+      <article class="prose blog-prose" data-blog-article>
+        <header class="blog-header">
+          <p class="blog-kicker">
+            <span class="blog-badge">{entry.data.status}</span>
+            {noindex && <span class="blog-badge">Pre-1.0 · noindex</span>}
+          </p>
+          <h1>{entry.data.title}</h1>
+          <div class="blog-meta">
+            <span>{entry.data.author}</span>
+            <time datetime={entry.data.publishedAt}>{formatPostDate(entry.data.publishedAt)}</time>
+            <span>{minutes} min read</span>
+          </div>
+        </header>
+
+        <section class="blog-answer" aria-label="Short answer">
+          <span class="blog-answer-label">TL;DR · Short Answer</span>
+          <p>{entry.data.shortAnswer}</p>
+        </section>
+
+        {entry.data.image && (
+          <figure class="blog-hero">
+            <img
+              src={entry.data.image}
+              alt={entry.data.imageAlt ?? entry.data.title}
+              width="1376"
+              height="768"
+              fetchpriority="high"
+            />
+            {entry.data.imageAlt && <figcaption>{entry.data.imageAlt}</figcaption>}
+          </figure>
+        )}
+
+        <Content />
+
+        {entry.data.faq.length > 0 && (
+          <section class="blog-faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <dl>
+              {entry.data.faq.map((item) => (
+                <div>
+                  <dt>{item.q}</dt>
+                  <dd>{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {entry.data.tags.length > 0 && (
+          <ul class="blog-tags" aria-label="Topics">
+            {entry.data.tags.map((tag) => <li>#{tag}</li>)}
+          </ul>
+        )}
+      </article>
+
+      <fellow-comments
+        slug={entry.id}
+        api="/api/comments"
+        auth="/api/auth"
+        heading="Discussion"
+      ></fellow-comments>
+    </main>
+  </div>
+</Base>
+
+<script src="../../scripts/blog-comments.ts"></script>

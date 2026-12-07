@@ -1,0 +1,25 @@
+{
+  "site-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bunx fellow hook pre-tool",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "site-verify-on-stop": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bunx fellow hook stop",
+        "timeout": 60
+      }
+    ]
+  }
+}

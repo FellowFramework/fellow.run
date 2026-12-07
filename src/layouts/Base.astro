@@ -8,12 +8,15 @@ interface Props {
   markdown?: string
   type?: 'website' | 'article'
   lens?: boolean
-  /** Pages that must not be indexed (the 404): no canonical, `robots: noindex`. */
+  /** Pages that must not be indexed (404, pre-1.0 blog): no canonical, `robots: noindex, nofollow`. */
   noindex?: boolean
+  /** Custom Open Graph / Twitter preview image URL or root-relative path. */
+  image?: string
   bodyClass?: string
 }
-const { title, description, path, markdown, type = 'article', lens = false, noindex = false, bodyClass } = Astro.props
+const { title, description, path, markdown, type = 'article', lens = false, noindex = false, image, bodyClass } = Astro.props
 const url = new URL(path, Astro.site).href
+const ogImage = image ? new URL(image, Astro.site).href : 'https://fellow.run/assets/img/og.png'
 ---
 <!doctype html>
 <html lang="en" data-lens={lens ? 'page' : undefined}>
@@ -23,7 +26,7 @@ const url = new URL(path, Astro.site).href
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="theme-color" content="#101827">
-{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+{noindex ? <meta name="robots" content="noindex, nofollow"> : <link rel="canonical" href={url}>}
 
 <!-- For agents: the same content as Markdown, plus an index -->
 {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown">}
@@ -39,8 +42,9 @@ const url = new URL(path, Astro.site).href
 <meta property="og:url" content={url}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:image" content="https://fellow.run/assets/img/og.png">
+<meta property="og:image" content={ogImage}>
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content={ogImage}>
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
