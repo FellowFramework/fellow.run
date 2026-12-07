@@ -3,6 +3,17 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.16 (2026-12-07)
+
+Built with Fellow Framework 1.0.0-alpha.22.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.22` (through `1.0.0-alpha.19`, `1.0.0-alpha.20` and `1.0.0-alpha.21`). `/docs`
+  now covers `fellow doctor` validating each module's `config.ts`, the HTML 404 page and `errorPage` in `app.ts`
+  (`/docs/pages`, ADR 0028), `config.reset()` in tests (`/docs/testing`), repeated `fellow token` flags,
+  `FW-UPG-003` and the `1.0.0-alpha.22` upgrade notes.
+
 ## 1.0.0-alpha.15 (2026-12-07)
 
 Built with Fellow Framework 1.0.0-alpha.18.
