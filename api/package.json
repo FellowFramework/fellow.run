@@ -1,6 +1,6 @@
 {
   "name": "fellow-run-api",
-  "version": "1.0.0-alpha.14",
+  "version": "1.0.0-alpha.15",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -8,7 +8,7 @@
     "start": "bun run server.ts"
   },
   "dependencies": {
-    "@fellowframework/core": "1.0.0-alpha.17"
+    "@fellowframework/core": "1.0.0-alpha.18"
   },
   "engines": {
     "bun": ">=1.4.4"

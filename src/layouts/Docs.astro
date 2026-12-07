@@ -1,7 +1,7 @@
 ---
 import '../styles/docs.css'
 import Base from './Base.astro'
-import { REPOSITORY, docs, grouped, navLabel, version } from '../lib/site'
+import { REPOSITORY, docSearchText, docs, grouped, navLabel, version } from '../lib/site'
 
 interface Props {
   title: string
@@ -30,6 +30,10 @@ const breadcrumbs = {
         <a class="docs-crumb" href="/docs">Docs</a>
         <span class="pill mono docs-version" title="Version of @fellowframework/core these pages were built from">{version}</span>
         <div class="nav-actions">
+          <button class="docs-ask-btn" type="button" data-docs-ask-open aria-label="Ask the documentation">
+            <span>Ask docs</span>
+            <kbd class="mono">⌘K</kbd>
+          </button>
           <a class="docs-link" href="/llms.txt">llms.txt</a>
           <a class="docs-link" href="https://www.npmjs.com/package/@fellowframework/core" rel="noopener">npm</a>
           <a class="docs-link" href={REPOSITORY} rel="noopener">GitHub</a>
@@ -39,19 +43,20 @@ const breadcrumbs = {
     </header>
     <div class="docs-grid">
       <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
-        <label class="docs-filter"><span class="sr-only">Filter the documentation</span><input type="search" placeholder="Filter…" autocomplete="off" data-docs-filter></label>
+        <label class="docs-filter"><span class="sr-only">Filter the documentation</span><input type="search" placeholder="Filter docs (e.g. postgresql 19, pgvector)…" autocomplete="off" data-docs-filter></label>
+        <button class="docs-ask-inline" type="button" data-docs-ask-open data-docs-ask-from-filter>Ask the Fellows on device…</button>
         <a class="docs-home" href="/docs" aria-current={current ? undefined : 'page'}>Overview</a>
         {groups.map((group) => (
           <section class="docs-group">
             <h2>{group.label}</h2>
             <ul>
-              {group.entries.map((entry) => (
-                <li><a href={`/docs/${entry.id}`} aria-current={entry.id === current ? 'page' : undefined}>{navLabel(entry)}</a></li>
+              {groups && group.entries.map((entry) => (
+                <li data-search={docSearchText(entry)}><a href={`/docs/${entry.id}`} aria-current={entry.id === current ? 'page' : undefined}>{navLabel(entry)}</a></li>
               ))}
             </ul>
           </section>
         ))}
-        <p class="docs-empty" hidden>No page matches.</p>
+        <p class="docs-empty" hidden>No page title or content matches. Try <button class="docs-empty-ask" type="button" data-docs-ask-open data-docs-ask-from-filter>asking the Fellows</button>.</p>
       </nav>
       <main id="main" class="docs-main">
         <slot />
@@ -63,21 +68,40 @@ const breadcrumbs = {
         </aside>
       ) : <div class="docs-toc"></div>}
     </div>
+    <dialog class="docs-ask-dialog" data-docs-ask-dialog aria-label="Ask the Fellow documentation">
+      <div class="docs-ask-head">
+        <div>
+          <strong>Ask the Fellows</strong>
+          <span class="docs-ask-sub">Answered on your device from <code>/llms-full.txt</code> (any language).</span>
+        </div>
+        <button class="docs-ask-close" type="button" data-docs-ask-close aria-label="Close">×</button>
+      </div>
+      <fellow-ask
+        source="/llms-full.txt"
+        subject="Fellow Framework"
+        limit="5"
+        tools="off"
+        suggestions="Which PostgreSQL and pgvector versions are supported?|How does multi-tenant RLS work?|How do .agents/ and .claude/ hooks work?"
+      ></fellow-ask>
+    </dialog>
   </div>
 </Base>
 
+<script src="../scripts/docs-ask.ts"></script>
 <script>
-  // What needs a browser: the filter, the menu, copy buttons and the current section. The pages read fine without it.
+  // What needs a browser: full-content sidebar filter, menu, copy buttons and active TOC heading.
   const nav = document.querySelector<HTMLElement>('.docs-nav')
   const filter = document.querySelector<HTMLInputElement>('[data-docs-filter]')
   const empty = document.querySelector<HTMLElement>('.docs-empty')
+  const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   filter?.addEventListener('input', () => {
-    const terms = filter.value.toLowerCase().split(/\s+/).filter(Boolean)
+    const terms = normalize(filter.value).split(/\s+/).filter(Boolean)
     let shown = 0
     for (const group of nav!.querySelectorAll<HTMLElement>('.docs-group')) {
       let inGroup = 0
       for (const item of group.querySelectorAll<HTMLElement>('li')) {
-        const match = terms.every((term) => item.textContent!.toLowerCase().includes(term))
+        const hay = item.dataset.search || normalize(item.textContent || '')
+        const match = terms.every((term) => hay.includes(term))
         item.hidden = !match
         if (match) inGroup++
       }

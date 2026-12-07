@@ -3,6 +3,18 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.15 (2026-12-07)
+
+Built with Fellow Framework 1.0.0-alpha.18.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.18`:
+  - Built-in cross-lingual query expansion in `@fellowframework/ask` (Portuguese, Spanish, French, German, Italian, Russian, Chinese, Japanese, and Korean → English technical terms) and default retrieval limit of 5 sections so questions like "Qual é a versão suportada do postgresql?" accurately retrieve version, PostgreSQL 19, and `pgvector` sections.
+  - Explicit supported versions and AI-native `pgvector` (`pgvector/pgvector:pg19` + forced RLS + HNSW) documentation in `/docs/database`, `/docs/getting-started`, `/docs/dependencies`, and `/llms-full.txt`.
+- Added on-device `<fellow-ask>` directly inside `/docs` (`Ask docs` / `⌘K` modal + sidebar inline trigger) and upgraded the `/docs` sidebar filter to match titles, descriptions, headings, and body terms (such as `postgresql 19` and `pgvector`).
+- Fixed `src/scripts/home-ask.ts` to use `extraStopWords` instead of overriding `@fellowframework/ask`'s multilingual stop-word list.
+
 ## 1.0.0-alpha.14 (2026-12-06)
 
 Built with Fellow Framework 1.0.0-alpha.17.

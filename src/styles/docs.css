@@ -72,6 +72,21 @@ html{color-scheme:dark}
 .docs-toc a:hover{color:var(--cloud)}
 .docs-toc a.is-active{color:var(--cyan);border-left-color:var(--cyan)}
 
+.docs-ask-btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--cloud);font:600 13.5px var(--sans);cursor:pointer;transition:border-color .15s}
+.docs-ask-btn:hover{border-color:var(--cyan)}
+.docs-ask-btn kbd{font-size:11px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.docs-ask-inline{width:100%;margin-top:8px;padding:8px 12px;border-radius:10px;border:1px dashed rgba(1,185,224,.45);background:rgba(1,185,224,.08);color:var(--cyan);font:600 13px var(--sans);text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.docs-ask-inline:hover{background:rgba(1,185,224,.15);border-color:var(--cyan)}
+.docs-empty-ask{background:none;border:0;padding:0;color:var(--cyan);font:inherit;text-decoration:underline;cursor:pointer}
+.docs-ask-dialog{width:min(680px,calc(100vw - 32px));max-height:85vh;overflow:auto;padding:22px 24px 26px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--cloud);box-shadow:0 24px 64px rgba(0,0,0,.55)}
+.docs-ask-dialog::backdrop{background:rgba(9,14,26,.72);backdrop-filter:blur(4px)}
+.docs-ask-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.docs-ask-head strong{display:block;font:700 17px var(--display);color:var(--cloud)}
+.docs-ask-sub{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.docs-ask-close{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.docs-ask-close:hover{color:var(--cloud);border-color:var(--cyan)}
+.docs-ask-dialog fellow-ask{--fellow-ask-field:var(--deep);--fellow-ask-border:var(--line);--fellow-ask-accent:var(--cyan);--fellow-ask-accent-text:#07131B;--fellow-ask-radius:10px}
+
 @media (max-width:1180px){
   .docs-grid{grid-template-columns:248px minmax(0,1fr);gap:32px}
   .docs-toc{display:none}

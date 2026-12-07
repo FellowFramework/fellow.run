@@ -5,9 +5,10 @@ import { createPageTranslator } from '@fellowframework/ask'
 
 const ask = document.querySelector('fellow-ask')
 if (ask) {
-  // Words people use that the documentation writes differently.
+  // Preserve @fellowframework/ask's built-in 11-language stop words & cross-lingual synonyms while adding site-specific terms.
   ask.options = {
-    stopWords: 'a an and are as at be by can do does for from how i if in is it its of on or so that the this to what when where which who why with you your fellow'.split(' '),
+    extraStopWords: ['fellow'],
+    limit: 5,
     synonyms: {
       tenants: 'tenant', tenancy: 'tenant', isolation: 'tenant rls', apart: 'tenant isolation', separate: 'tenant isolation',
       npm: 'npm published', install: 'install clone quickstart', mcp: 'mcp tools', approve: 'approval', approvals: 'approval',

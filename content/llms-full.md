@@ -16,7 +16,7 @@ Fellow treats an agent as an operator of the engineering cycle: understand, plan
 - Stage: {{stageSummary}}.
 - Published on npm as {{packages}} (dist-tag `alpha`). Packages ship as TypeScript and run on Bun only.
 - The public launch will be 1.0.0, after validation and once stable Nitro 3 and Bun releases are out.
-- Requirements: Bun {{bunVersion}}, PostgreSQL {{postgresVersion}}, `nitro@{{nitroVersion}}` (pinned), and a PostgreSQL role that is not a superuser.
+- Requirements & supported versions: **Bun {{bunVersion}}** (no Node.js, no Vite), **PostgreSQL {{postgresVersion}}** (`postgres:19-alpine` or `pgvector/pgvector:pg19` with **`pgvector` 0.8+** for AI-native vector embeddings and HNSW search under forced RLS), `nitro@{{nitroVersion}}` (pinned), Vue 3 / React 19.3 (Inertia v3, opt-in SSR), Astro 7+ (`@fellowframework/astro`), Zod 4, and a PostgreSQL role that is not a superuser (`NOSUPERUSER NOBYPASSRLS`). Earlier PostgreSQL versions with `FORCE ROW LEVEL SECURITY` also work.
 
 Not built yet: {{notYetLower}}.
 

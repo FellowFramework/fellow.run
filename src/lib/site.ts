@@ -24,3 +24,20 @@ export function grouped(entries: Doc[]): { label: string; entries: Doc[] }[] {
 
 /** Decisions are listed by number and subject: "0017 · Bun and Nitro without Vite". */
 export const navLabel = (entry: Doc) => entry.data.title.replace(/^ADR (\d+)\s*[—-]\s*/, '$1 · ')
+
+/** Compact normalized search keywords per doc (title, slug, description, headings, and key body terms) for the /docs filter. */
+export function docSearchText(entry: Doc): string {
+  const body = entry.body ?? ''
+  const headings = [...body.matchAll(/^#{1,3}\s+(.+)$/gm)].map((m) => m[1]!).join(' ')
+  const plain = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/[`*_#[\]()|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .slice(0, 600)
+  return `${navLabel(entry)} ${entry.id} ${entry.data.description} ${headings} ${plain}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
