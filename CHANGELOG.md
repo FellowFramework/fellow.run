@@ -3,6 +3,18 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.18 (2026-12-07)
+
+Built with Fellow Framework 1.0.0-alpha.24.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.24`. `/docs` now covers the client IP read from the right of
+  `X-Forwarded-For` with `FELLOW_TRUST_PROXY` counting proxies (`/docs/routes`, `/docs/deployment`, ADR 0029), the
+  5-second event stream pulse (`/docs/operations`), root-relative stylesheet URLs for files in `public/`
+  (`/docs/conventions`), `FW-BUILD-001` (`/docs/diagnostics`), task evidence ignoring build output (`/docs/agents`)
+  and the `1.0.0-alpha.24` upgrade notes.
+
 ## 1.0.0-alpha.17 (2026-12-07)
 
 Built with Fellow Framework 1.0.0-alpha.23.
