@@ -3,6 +3,19 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.22 (2026-12-08)
+
+Built with Fellow Framework 1.0.0-alpha.28.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.28`. New and changed documentation: `/docs/services` explains how a stored
+  file reaches the browser with `storage.temporaryUrl` on every disk (headers, caching, limits); `/docs/routes` has
+  public routes (`make:route --public`) and why files are not route responses; `/docs/operations` and
+  `/docs/tenancy` describe the daily retention in `fellow work`; `/docs/cli` lists `--public`, `--tenants`
+  and `--table`; ADRs 0031 and 0032; `/docs/upgrading` has the `1.0.0-alpha.28` notes, starting with the retention
+  warning.
+
 ## 1.0.0-alpha.21 (2026-12-08)
 
 Built with Fellow Framework 1.0.0-alpha.27.
