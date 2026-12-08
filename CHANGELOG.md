@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.19 (2026-12-07)
+
+Built with Fellow Framework 1.0.0-alpha.25.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.25`. `/docs` now covers stylesheet fonts written as hashed files instead
+  of inlined `data:` URLs and what `fellow dev` serves (`/docs/conventions`), the one-year immutable cache for
+  `/_fellow/*` (`/docs/deployment`, ADR 0030) and the `1.0.0-alpha.25` upgrade notes.
+
 ## 1.0.0-alpha.18 (2026-12-07)
 
 Built with Fellow Framework 1.0.0-alpha.24.
