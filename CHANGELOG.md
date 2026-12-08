@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.23 (2026-12-08)
+
+Built with Fellow Framework 1.0.0-alpha.29.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.29`. Changed documentation: `/docs/operations` explains that a schedule's
+  payload is checked against the job's schema when the file loads, and what `make:schedule` refuses; `/docs/cli`
+  says so in the `make:schedule` row; `/docs/upgrading` has the `1.0.0-alpha.29` notes.
+
 ## 1.0.0-alpha.22 (2026-12-08)
 
 Built with Fellow Framework 1.0.0-alpha.28.
