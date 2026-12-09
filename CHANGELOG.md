@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.25 (2026-12-08)
+
+Built with Fellow Framework 1.0.0-alpha.31.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.31`. Changed documentation: `/docs/services` says `smtpChannel` sends to
+  `Name <address>` when the recipient has a name; `/docs/upgrading` has the `1.0.0-alpha.31` notes.
+
 ## 1.0.0-alpha.24 (2026-12-08)
 
 Built with Fellow Framework 1.0.0-alpha.30.
