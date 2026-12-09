@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.29 (2026-12-09)
+
+Built with Fellow Framework 1.0.0-alpha.35.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.35`.
+- Changed documentation: `/docs/agents` and `/docs/upgrading` now document the `[y/N]` interactive confirmation in
+  `fellow approve` and `fellow registry:trust` and canonical task prefix resolution (`0037` / `37`).
+
 ## 1.0.0-alpha.28 (2026-12-09)
 
 Built with Fellow Framework 1.0.0-alpha.34.
