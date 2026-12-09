@@ -3,6 +3,20 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.24 (2026-12-08)
+
+Built with Fellow Framework 1.0.0-alpha.30.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.30`. Changed documentation: `/docs/agents` (small changes with
+  `task:new --module --test`, plans judged against the start of the task, `verifiedBy` files, the compact baseline);
+  `/docs/diagnostics` (FW-TASK-005 reworded, FW-TASK-007); `/docs/cli` (field types table with `strings`, `uuids` and
+  `json`, `make:route --permission`, `make:page` names, `task:new` options); `/docs/services` (`temporaryUrl` with
+  `cache: false`, mail `replyTo`, `from`, `headers` and attachments); `/docs/testing` (`testIdentity` name, tenants
+  left by tests); `/docs/routes`, `/docs/vue`, `/docs/react`; ADR 0031 amended and ADR 0033 added; `/docs/upgrading`
+  has the `1.0.0-alpha.30` notes.
+
 ## 1.0.0-alpha.23 (2026-12-08)
 
 Built with Fellow Framework 1.0.0-alpha.29.
