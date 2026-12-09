@@ -3,6 +3,17 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.30 (2026-12-09)
+
+Built with Fellow Framework 1.0.0-alpha.36.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.36` (55 validator rules including `FW-MIG-006`, 60 Markdown docs including ADR 0037).
+- Updated `llms-full.txt` to list `make:migration`, `defineRoute({ contentType })`, `after-input` middleware and `trailingSlash`.
+- Changed documentation: `/docs/routes`, `/docs/pages`, `/docs/conventions`, `/docs/modules`, `/docs/database`,
+  `/docs/deployment`, `/docs/testing`, `/docs/cli`, `/docs/diagnostics`, `/docs/agents`, `/docs/upgrading` and new ADR 0037.
+
 ## 1.0.0-alpha.29 (2026-12-09)
 
 Built with Fellow Framework 1.0.0-alpha.35.
