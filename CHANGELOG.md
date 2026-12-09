@@ -3,6 +3,19 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.28 (2026-12-09)
+
+Built with Fellow Framework 1.0.0-alpha.34.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.34` and updated `llms-full.txt` to document pre-auth IP rate limiting,
+  hardened `userinfoBearer`, built-in `apiKeyBearer`, `/__fellow/openapi.json` and `SameSite`/`Partitioned` sessions.
+- Changed documentation: `/docs/auth` (`userinfoBearer` negative cache & per-IP `failureLimit`, `apiKeyBearer` /
+  `createApiKey` / `revokeApiKey` / `rotateApiKey`, `session` cookie options), `/docs/routes` (pre-auth `rateLimit`
+  phase, `security.frameAncestors`, production `/__fellow/openapi.json`), `/docs/testing` (`make:isolation` without
+  factories and `checkIsolation({ module })`), `/docs/tenancy`, `/docs/agents`, `/docs/upgrading` and new ADR 0036.
+
 ## 1.0.0-alpha.27 (2026-12-09)
 
 Built with Fellow Framework 1.0.0-alpha.33.

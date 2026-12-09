@@ -82,7 +82,7 @@ Test failures are classified: `code` (exit 1), `environment` (could not run, exi
 
 ## Contracts
 
-Routes are declared with `defineRoute`. Authentication, permission, tenant, input and output validation are enforced by the pipeline; Nitro still does the routing. The typed client, JSON Schema and OpenAPI 3.2.1 are generated from the same contracts, with no second source of truth. Schemas are Zod by default, compiled on the server with `z.compile`; contracts also accept any Standard Schema (ArkType, Valibot). ADR 0019 says why Zod stays the default: performance in the route and in the type checker, and compatibility with AI tooling.
+Routes are declared with `defineRoute`. Authentication (session cookies with configurable `SameSite`/`Partitioned`, HS256 tokens, tenant-scoped `apiKeyBearer` service keys, `jwksBearer`, and hardened `userinfoBearer` with negative caching and per-IP failure caps), pre-auth IP rate limiting, permission, tenant, input and output validation are enforced by the pipeline; Nitro still does the routing. The typed client, JSON Schema and OpenAPI 3.2.1 (`fellow openapi` and opt-in `/__fellow/openapi.json`) are generated from the same contracts, with no second source of truth. Schemas are Zod by default, compiled on the server with `z.compile`; contracts also accept any Standard Schema (ArkType, Valibot). ADR 0019 says why Zod stays the default: performance in the route and in the type checker, and compatibility with AI tooling.
 
 ```ts
 import { defineRoute } from '@fellowframework/core'
