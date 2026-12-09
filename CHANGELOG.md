@@ -3,6 +3,17 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.26 (2026-12-09)
+
+Built with Fellow Framework 1.0.0-alpha.32.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.32`. Changed documentation: `/docs/auth` adds external Bearer
+  authenticators (`bearer` in `app.ts`, `jwksBearer`, `userinfoBearer`); `/docs/routes` clarifies `bearer` vs
+  `signature: 'external'`; `/docs/testing` notes `app.call()` header auth; `/docs/agents` documents code-level
+  `auth.change` approval triggers; ADR 0034 added; `/docs/upgrading` has the `1.0.0-alpha.32` notes.
+
 ## 1.0.0-alpha.25 (2026-12-08)
 
 Built with Fellow Framework 1.0.0-alpha.31.
