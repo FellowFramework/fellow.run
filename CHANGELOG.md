@@ -3,6 +3,20 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.27 (2026-12-09)
+
+Built with Fellow Framework 1.0.0-alpha.33.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.33`.
+- Updated site copy, `llms-full.txt`, `index.md`, and 404 hints from OpenAPI 3.1 to OpenAPI 3.2.1 and from six
+  templates to five canonical templates (`web`, `saas`, `astro`, `api`, `module`) with `--frontend vue|react`.
+- Added optional `frontend` (`vue` | `react`) argument to `fellow_get_quickstart` over `/mcp` and WebMCP.
+- Changed documentation: `/docs/vue`, `/docs/react`, `/docs/astro`, `/docs/getting-started`, `/docs/cli`,
+  `/docs/routes`, `/docs/diagnostics` (`FW-ENV-006`, `FW-ENV-007`, `FW-CLI-070`), `/docs/upgrading`, ADR 0003,
+  ADR 0022, ADR 0023 and new ADR 0035.
+
 ## 1.0.0-alpha.26 (2026-12-09)
 
 Built with Fellow Framework 1.0.0-alpha.32.

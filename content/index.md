@@ -32,11 +32,11 @@ The MCP server of an application (`fellow mcp`) offers {{mcpToolCount}} tools. I
 
 ## Contracts the pipeline enforces
 
-`defineRoute` declares authentication, permission, tenant, input and output; the pipeline enforces them and Nitro routes. OpenAPI 3.1, JSON Schema and the typed client come from the same contract. Tenants are isolated twice: scoped queries and forced row-level security. The Architecture Validator checks {{validatorRuleCount}} rules with stable ids and suggested fixes.
+`defineRoute` declares authentication, permission, tenant, input and output; the pipeline enforces them and Nitro routes. OpenAPI 3.2.1, JSON Schema and the typed client come from the same contract. Tenants are isolated twice: scoped queries and forced row-level security. The Architecture Validator checks {{validatorRuleCount}} rules with stable ids and suggested fixes.
 
 ## Status, honestly
 
-Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, templates ({{templates}}). Not yet: {{notYetLower}}.
+Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, templates ({{templates}}) with `--frontend vue|react`. Not yet: {{notYetLower}}.
 
 ## Start
 

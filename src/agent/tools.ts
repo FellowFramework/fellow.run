@@ -60,9 +60,19 @@ export function status(index: DocsIndex | string) {
   }
 }
 
-export function quickstart(template: unknown = FELLOW_MANIFEST.quickstart.defaultTemplate, name: unknown = FELLOW_MANIFEST.quickstart.defaultName, manifest: FrameworkManifest = FELLOW_MANIFEST) {
-  const result = quickstartCommands(manifest, template, name)
-  return { template: result.template, requirements: manifest.requirements.list, commands: result.commands }
+export function quickstart(
+  template: unknown = FELLOW_MANIFEST.quickstart.defaultTemplate,
+  name: unknown = FELLOW_MANIFEST.quickstart.defaultName,
+  manifest: FrameworkManifest = FELLOW_MANIFEST,
+  frontend?: unknown,
+) {
+  const result = quickstartCommands(manifest, template, name, frontend)
+  return {
+    template: result.template,
+    ...(result.frontend ? { frontend: result.frontend } : {}),
+    requirements: manifest.requirements.list,
+    commands: result.commands,
+  }
 }
 
 export function explainExitCode(code: unknown, manifest: FrameworkManifest = FELLOW_MANIFEST): string {
@@ -125,19 +135,20 @@ export function siteTools(source: DocsSource): AgentTool<any>[] {
         return source.page(page.id)
       },
     }),
-    defineTool<{ template?: string; name?: string }>({
+    defineTool<{ template?: string; name?: string; frontend?: string }>({
       name: 'fellow_get_quickstart',
       title: 'Get the Fellow quickstart',
-      description: 'Returns the exact shell commands to create a new Fellow application from npm (@fellowframework/cli), for the chosen template.',
+      description: 'Returns the exact shell commands to create a new Fellow application from npm (@fellowframework/cli), for the chosen template and optional front end.',
       inputSchema: {
         type: 'object',
         properties: {
           template: { type: 'string', enum: templateNames, description: templateDescription },
+          frontend: { type: 'string', enum: ['vue', 'react'], description: 'Front-end adapter for web, saas and module templates: vue (default) or react.' },
           name: { type: 'string', pattern: '^[a-z][a-z0-9-]*$', description: `Application directory name, lower case. Default ${FELLOW_MANIFEST.quickstart.defaultName}.` },
         },
       },
       annotations: readOnly,
-      run: async ({ template, name }) => quickstart(template, name, manifestOf(await source.index())),
+      run: async ({ template, name, frontend }) => quickstart(template, name, manifestOf(await source.index()), frontend),
     }),
     defineTool<{ answers?: Partial<StackAnswers>; useDefaults?: boolean }>({
       name: 'fellow_plan_stack',

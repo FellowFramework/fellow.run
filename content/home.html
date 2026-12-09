@@ -266,7 +266,7 @@
   <div class="wrap">
     <p class="eyebrow mono">04 — Contracts</p>
     <h2 id="contracts-title">One contract. No second source of truth.</h2>
-    <p class="section-lede">A route declares who may call it, for which tenant, with what input and output. The pipeline enforces it, Nitro routes it, and OpenAPI 3.1, JSON Schema and the typed client come from the same file.</p>
+    <p class="section-lede">A route declares who may call it, for which tenant, with what input and output. The pipeline enforces it, Nitro routes it, and OpenAPI 3.2.1, JSON Schema and the typed client come from the same file.</p>
 
     <div class="contract-grid">
       <figure class="code">
@@ -290,7 +290,7 @@
       </figure>
 
       <ul class="notes">
-        <li class="n1"><strong>input · output</strong> Zod schemas (or any Standard Schema), validated both ways, compiled on the server. The same schemas become OpenAPI 3.1 and the typed client.</li>
+        <li class="n1"><strong>input · output</strong> Zod schemas (or any Standard Schema), validated both ways, compiled on the server. The same schemas become OpenAPI 3.2.1 and the typed client.</li>
         <li class="n2"><strong>access</strong> The permission is checked by the pipeline before the handler runs.</li>
         <li class="n3"><strong>tenant</strong> Comes only from the verified identity. Queries are scoped, and row-level security is forced in PostgreSQL. Two layers.</li>
       </ul>
@@ -357,12 +357,12 @@
       <div class="status-col">
         <h3><span class="sdot sdot-on" aria-hidden="true"></span>Works today</h3>
         <ul>
-          <li>Contract routes and pages (Vue 3 &amp; React 19 over Inertia v3 + SSR), typed client, OpenAPI 3.1</li>
+          <li>Contract routes and pages (Vue 3 &amp; React 19 over Inertia v3 + SSR), typed client, OpenAPI 3.2.1</li>
           <li>Two-layer multi-tenancy, audit hash chain, quotas, flags</li>
           <li>Modules: lifecycle, per-tenant activation, signed packages</li>
           <li>Queues, durable workflows, outbox events, cron, SSE, Web Ops Dashboard</li>
           <li>Task plans, Evidence Reports, approvals, 11-language context, MCP, skills</li>
-          <li>{{templatesHtml}} templates, upgrade codemods</li>
+          <li>{{templatesHtml}} templates (<code>--frontend vue|react</code>), upgrade codemods</li>
         </ul>
       </div>
       <div class="status-col">

@@ -82,7 +82,7 @@ Test failures are classified: `code` (exit 1), `environment` (could not run, exi
 
 ## Contracts
 
-Routes are declared with `defineRoute`. Authentication, permission, tenant, input and output validation are enforced by the pipeline; Nitro still does the routing. The typed client, JSON Schema and OpenAPI 3.1 are generated from the same contracts, with no second source of truth. Schemas are Zod by default, compiled on the server with `z.compile`; contracts also accept any Standard Schema (ArkType, Valibot). ADR 0019 says why Zod stays the default: performance in the route and in the type checker, and compatibility with AI tooling.
+Routes are declared with `defineRoute`. Authentication, permission, tenant, input and output validation are enforced by the pipeline; Nitro still does the routing. The typed client, JSON Schema and OpenAPI 3.2.1 are generated from the same contracts, with no second source of truth. Schemas are Zod by default, compiled on the server with `z.compile`; contracts also accept any Standard Schema (ArkType, Valibot). ADR 0019 says why Zod stays the default: performance in the route and in the type checker, and compatibility with AI tooling.
 
 ```ts
 import { defineRoute } from '@fellowframework/core'
@@ -137,7 +137,7 @@ Fellow is on npm under the `@fellowframework` scope:
 {{quickstart}}
 ```
 
-Templates: `web` (Vue 3 Inertia v3 applications), `saas` (web plus the `accounts` module and per-tenant module activation), `astro` (Astro site with `@fellowframework/astro`), `react` (React 19.3 Inertia v3 application with `@fellowframework/react`, Bun.build and Nitro 3, no Vite), `api` (headless typed API without Vue or React), `module` (for module authors). To choose a stack interactively (or via `--json` for an agent), run `bunx @fellowframework/cli stack` or call `fellow_plan_stack`, then pass `--stack stack.json` to `fellow new`. Lean permanent instruction files (`CLAUDE.md`, `QWEN.md`, `AGENTS.md`, `GEMINI.md`) are generated for the active assistant (`--assistants`). Every server template passes `fellow check` (with native `bun check` type checking) as generated.
+Templates (`--template`): `web` (Inertia v3 web application), `saas` (multi-tenant app plus the `accounts` module and per-tenant module activation), `astro` (Astro site with `@fellowframework/astro`), `api` (headless typed API with OpenAPI 3.2.1, without Vue or React), and `module` (for module authors). For `web`, `saas` and `module`, pass `--frontend vue` (default, Vue 3) or `--frontend react` (React 19.3 with `@fellowframework/react`, Bun.build and Nitro 3, no Vite); `--template vue` and `--template react` also work as shorthands for `--template web --frontend vue|react` (ADR 0035). To choose a stack interactively (or via `--json` for an agent), run `bunx @fellowframework/cli stack` or call `fellow_plan_stack`, then pass `--stack stack.json` to `fellow new`. Lean permanent instruction files (`CLAUDE.md`, `QWEN.md`, `AGENTS.md`, `GEMINI.md`) are generated for the active assistant (`--assistants`). Every server template passes `fellow check` (with native `bun check` type checking) as generated.
 
 Add your first vertical slice inside the application:
 
