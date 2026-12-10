@@ -8,11 +8,14 @@
 
 <p align="center">
   <a href="https://fellow.run"><img src="https://img.shields.io/website?url=https%3A%2F%2Ffellow.run&style=flat-square&label=fellow.run&up_color=01B9E0" alt="fellow.run status"></a>
+  <a href="https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md"><img src="https://img.shields.io/badge/1.0.0%20stable-March%2013%2C%202027-FEA800?style=flat-square" alt="1.0.0 stable — March 13, 2027"></a>
   <a href="https://github.com/FellowFramework/fellow.run/releases"><img src="https://img.shields.io/github/v/release/FellowFramework/fellow.run?include_prereleases&style=flat-square&color=FEA800" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/built%20with-Astro%20%2B%20%40fellowframework%2Fastro-00A3D7?style=flat-square" alt="Built with Astro and @fellowframework/astro">
   <img src="https://img.shields.io/badge/hosted%20on-Cloudflare%20Workers-FE682D?style=flat-square" alt="Cloudflare Workers">
   <img src="https://img.shields.io/badge/runtime-Bun-101827?style=flat-square&logo=bun&logoColor=F5F7FA" alt="Bun">
 </p>
+
+> **Save the date — Fellow Framework 1.0.0 Stable launches on March 13, 2027!** Follow the countdown in the [Roadmap](https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md).
 
 The website of [Fellow Framework](https://fellow.run), and the reference example of **Fellow with Astro**: an
 [Astro](https://astro.build) site that uses [`@fellowframework/astro`](https://www.npmjs.com/package/@fellowframework/astro)

@@ -2,7 +2,7 @@
 
 The AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end. Every command speaks JSON, every change carries evidence, and the risky ones wait for a person.
 
-Version {{version}} · MIT · Bun only · npm: `@fellowframework/*` · Docs: https://fellow.run/docs · https://github.com/FellowFramework/fellow
+Version {{version}} · **1.0.0 Stable launches March 13, 2027** (https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md) · MIT · Bun only · npm: `@fellowframework/*` · Docs: https://fellow.run/docs · https://github.com/FellowFramework/fellow
 
 ## This page has two readers
 
@@ -34,7 +34,9 @@ The MCP server of an application (`fellow mcp`) offers {{mcpToolCount}} tools. I
 
 `defineRoute` declares authentication, permission, tenant, input and output; the pipeline enforces them and Nitro routes. OpenAPI 3.2.1, JSON Schema and the typed client come from the same contract. Tenants are isolated twice: scoped queries and forced row-level security. The Architecture Validator checks {{validatorRuleCount}} rules with stable ids and suggested fixes.
 
-## Status, honestly
+## Status & Roadmap — 1.0.0 Stable on March 13, 2027
+
+**Save the date: Fellow Framework 1.0.0 Stable launches on March 13, 2027!** Every release from {{version}} onward sharpens the contracts, diagnostics and agent workflow for launch day — follow the full countdown in the [Roadmap](https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md).
 
 Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, templates ({{templates}}) with `--frontend vue|react`. Not yet: {{notYetLower}}.
 

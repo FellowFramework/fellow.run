@@ -47,9 +47,12 @@ const manifestOf = (index?: DocsIndex): FrameworkManifest => index?.manifest ?? 
 
 export function status(index: DocsIndex | string) {
   const resolved = typeof index === 'string' ? { ...FELLOW_MANIFEST, version: index } : manifestOf(index)
+  const stableReleaseDate = (resolved as FrameworkManifest & { stableReleaseDate?: string }).stableReleaseDate ?? '2027-03-13'
   return {
     version: resolved.version,
     stage: resolved.stageSummary,
+    stableReleaseDate,
+    roadmap: `${resolved.repository}/blob/main/ROADMAP.md`,
     onNpm: resolved.onNpm,
     packages: resolved.packages.map((entry) => entry.name),
     docs: `${SITE}/docs`,

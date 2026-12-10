@@ -65,7 +65,12 @@ test('search and pages come from the published assets, with typo tolerance', asy
   const outside = await call('fellow_get_doc', { topic: '../../etc/passwd' })
   expect(outside.isError).toBe(true)
   expect(outside.content[0]!.text).toContain('Unknown topic')
-  expect((await call('fellow_get_status')).structuredContent).toMatchObject({ version: '9.9.9-test', mcp: { remote: 'https://fellow.run/mcp' } })
+  expect((await call('fellow_get_status')).structuredContent).toMatchObject({
+    version: '9.9.9-test',
+    stableReleaseDate: '2027-03-13',
+    roadmap: 'https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md',
+    mcp: { remote: 'https://fellow.run/mcp' },
+  })
 })
 
 test('quickstart, slice plan and exit codes, with arguments checked against each schema', async () => {

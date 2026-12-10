@@ -62,7 +62,7 @@ import { REPOSITORY, SITE } from '../agent/tools';
     { href: '/mcp.json', label: '/mcp.json', title: 'MCP client config', why: 'The docs server at fellow.run/mcp, and bun fellow mcp inside a project.', kw: 'mcp json config client server remote http claude cursor setup model context protocol' },
     { href: '/#contracts', label: '/#contracts', title: 'Contracts', why: 'defineRoute, OpenAPI 3.2.1, two-layer tenant isolation.', kw: 'contracts contract routes route api openapi defineroute tenant tenants tenancy rls schema zod security' },
     { href: '/#ask', label: '/#ask', title: 'Ask the Fellows', why: 'On-device answers from llms-full.txt.', kw: 'ask question questions help chat search ai prompt faq' },
-    { href: '/#status', label: '/#status', title: 'Status', why: 'Alpha, and honest about what isn\'t built yet.', kw: 'status roadmap version alpha release ssr missing todo' },
+    { href: '/#status', label: '/#status', title: 'Status & Roadmap', why: 'Countdown to Fellow 1.0.0 Stable on March 13, 2027 — what works today and what comes next.', kw: 'status roadmap version alpha release launch 2027 march stable ssr missing todo' },
     { href: '/#start', label: '/#start', title: 'Start', why: 'Create your first app.', kw: 'start install quickstart setup new template bun download get' },
     { href: '/llms.txt', label: '/llms.txt', title: 'llms.txt', why: 'The front door for agents.', kw: 'llms llm txt agents agent ai index robots bot' },
     { href: '/llms-full.txt', label: '/llms-full.txt', title: 'llms-full.txt', why: 'Everything on the site, in one Markdown file.', kw: 'llms full docs documentation markdown context everything all' },
@@ -70,6 +70,7 @@ import { REPOSITORY, SITE } from '../agent/tools';
     { href: '/docs', label: '/docs', title: 'Documentation', why: 'Every guide, rendered from the framework itself.', kw: 'docs doc documentation guide guides reference manual learn' },
     { href: '/docs/getting-started', label: '/docs/getting-started', title: 'Getting started', why: 'bunx @fellowframework/cli new, then migrate and dev.', kw: 'getting started start install quickstart setup new template first' },
     { href: 'https://www.npmjs.com/org/fellowframework', label: 'npm › @fellowframework', title: 'Packages on npm', why: 'Every @fellowframework package, in alpha.', kw: 'npm package packages install registry bun add' },
+    { href: `${REPO}/blob/main/ROADMAP.md`, label: 'github › roadmap', title: 'Roadmap to 1.0.0', why: 'Countdown to Fellow 1.0.0 Stable on March 13, 2027.', kw: 'roadmap launch 1.0.0 stable march 2027 milestones release schedule' },
     { href: `${REPO}/blob/main/CHANGELOG.md`, label: 'github › changelog', title: 'Changelog', why: 'Release notes for every version.', kw: 'changelog release releases notes news blog version updates' },
     { href: REPO, label: 'github', title: 'Source on GitHub', why: 'MIT. Bun only.', kw: 'github source code repo repository git clone contribute license issues' },
   ];
