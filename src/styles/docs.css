@@ -86,6 +86,9 @@ html{color-scheme:dark}
 .docs-ask-close{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
 .docs-ask-close:hover{color:var(--cloud);border-color:var(--cyan)}
 .docs-ask-dialog fellow-ask{--fellow-ask-field:var(--deep);--fellow-ask-border:var(--line);--fellow-ask-accent:var(--cyan);--fellow-ask-accent-text:#07131B;--fellow-ask-radius:10px}
+.docs-ask-dialog fellow-ask::part(source){color:var(--cyan)}
+.docs-ask-dialog fellow-ask::part(source-link){color:var(--cyan)}
+.docs-ask-dialog fellow-ask::part(source-link):hover{color:var(--cloud)}
 
 @media (max-width:1180px){
   .docs-grid{grid-template-columns:248px minmax(0,1fr);gap:32px}

@@ -3,6 +3,23 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.31 (2026-12-10)
+
+Built with Fellow Framework 1.0.0-alpha.37.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.37`.
+- **Clickable documentation links in Ask docs (`<fellow-ask>`):** search results in both the `/docs` modal and the home
+  page now link directly to the matching `/docs/<topic>#<section>` page and anchor (both in fallback passages and in
+  on-device model citations), closing the docs dialog automatically on navigation.
+- Added `Source:` links to every overview section in `llms-full.md` and verified in `scripts/check-build.ts` that every
+  section in `/llms-full.txt` carries a valid documentation URL.
+- **Complete CLI command & option reference:** `/docs/cli` now documents all 105 CLI commands (plus `help` and
+  `version`) with full usage signatures and every option, alongside `/docs/agents`, `/docs/knowledge` and
+  `/docs/upgrading` updates for `fellow approve` (zero-arg batch review, `<task>` shorthand, `approve list`) and
+  `fellow approvals --pending` / `--all`.
+
 ## 1.0.0-alpha.30 (2026-12-09)
 
 Built with Fellow Framework 1.0.0-alpha.36.

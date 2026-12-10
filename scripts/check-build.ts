@@ -5,6 +5,7 @@
 // verified by `fellow docs:check`.
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { parseSections } from '@fellowframework/ask'
 import { docsTopics, frameworkManifest, frameworkVersion } from '@fellowframework/astro/docs'
 
 const root = join(import.meta.dir, '..')
@@ -81,6 +82,13 @@ for (const indexed of ['index.html', 'docs.html']) {
   if (readFileSync(join(out, indexed), 'utf8').includes('name="robots" content="noindex')) {
     problems.push(`${indexed}: must remain indexable (found noindex)`)
   }
+}
+
+// Verify every section in llms-full.txt has a clickable fellow.run documentation URL.
+const llmsSections = parseSections(readFileSync(join(out, 'llms-full.txt'), 'utf8'))
+const unlinked = llmsSections.filter((section) => !section.url?.startsWith('https://fellow.run/docs'))
+if (unlinked.length > 0) {
+  problems.push(`llms-full.txt: ${unlinked.length} section(s) missing a documentation link (e.g. ${unlinked.slice(0, 3).map((s) => s.title).join(', ')})`)
 }
 
 // Verify commands, options, FW-* diagnostic ids and @fellowframework/* imports in the built site content.

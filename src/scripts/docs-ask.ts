@@ -24,6 +24,19 @@ if (ask) {
     },
   }
   ask.labels = { nothing: "That isn't covered in llms-full.txt, so the Fellows won't guess. Try other words." }
+  ask.addEventListener('fellow-ask-navigate', (event) => {
+    const { url } = (event as CustomEvent<{ url: string; title: string }>).detail
+    dialog?.close()
+    try {
+      const target = new URL(url, location.href)
+      if (target.origin === 'https://fellow.run' && location.origin !== 'https://fellow.run') {
+        event.preventDefault()
+        location.assign(`${target.pathname}${target.search}${target.hash}`)
+      }
+    } catch {
+      // Fall back to default link navigation.
+    }
+  })
 }
 
 function openAsk(prefill?: string) {

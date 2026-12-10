@@ -6,11 +6,15 @@ This file is the single Markdown source of the fellow.run site. Section titles a
 
 ## What Fellow is
 
+Source: https://fellow.run/docs
+
 Fellow turns Nitro and Bun into a development platform for applications built with Fellow. It is not a rewrite of either: Nitro still does the routing, Bun runs everything, PostgreSQL stores the data, and the front end is Vue 3 pages (`@fellowframework/vue`), React 19 pages (`@fellowframework/react`) or an Astro site (`@fellowframework/astro`).
 
 Fellow treats an agent as an operator of the engineering cycle: understand, plan, change, verify, report. Every step is a CLI command with JSON output and stable exit codes, and the same operations are offered over MCP. No AI provider is required or assumed.
 
 ## Version and status
+
+Source: https://fellow.run/docs/versioning
 
 - Current version: {{version}}, a pre-release of Fellow 1.0.
 - Stage: {{stageSummary}}.
@@ -21,6 +25,8 @@ Fellow treats an agent as an operator of the engineering cycle: understand, plan
 Not built yet: {{notYetLower}}.
 
 ## The engineering cycle
+
+Source: https://fellow.run/docs/agents#the-cycle
 
 | Step | Command | What it guarantees |
 |---|---|---|
@@ -35,6 +41,8 @@ The workflows are written down as versioned skills: `fellow skills`, `fellow ski
 
 ## Layered agent architecture (Antigravity and Claude Code)
 
+Source: https://fellow.run/docs/agents#layered-agent-architecture-why-one-agentsmd-is-not-enough
+
 A single `AGENTS.md` or `CLAUDE.md` file dilutes context and cannot deterministically prevent mistakes. `fellow new` and `fellow agent:setup [--claude]` generate a 5-layer customization layout validated by `fellow agent:check` (`FW-AGENT-001`..`FW-AGENT-006`, ADR 0027):
 
 - **Scoped modular rules:** `.agents/rules/*.md` (Antigravity `always_on`/`glob`/`model_decision`) and `.claude/rules/*.md` (Claude Code `paths:`).
@@ -44,9 +52,13 @@ A single `AGENTS.md` or `CLAUDE.md` file dilutes context and cannot deterministi
 
 ## Task plans
 
+Source: https://fellow.run/docs/agents#task-plan
+
 After `fellow task:new`, the agent writes `.fellow/tasks/<id>/plan.json` with requirements, ambiguities and their resolutions, scope, steps, risks and acceptance criteria. `fellow task:check` rejects plans with empty requirements (FW-TASK-001), unresolved ambiguities (FW-TASK-002), requirements without acceptance criteria (FW-TASK-003), criteria without tests (FW-TASK-004), references to elements that do not exist (FW-TASK-005) or to unknown modules (FW-TASK-006). It also predicts the approvals the change will need.
 
 ## Evidence Report
+
+Source: https://fellow.run/docs/agents#evidence-report
 
 `fellow task:evidence <id>` writes `.fellow/tasks/<id>/evidence.json` and `evidence.md`. It never relies on what the agent says. It lists files created, modified and deleted since the baseline (and those outside the planned scope), contracts added, changed or removed, migrations and whether they are destructive, verification results (plan, Architecture Validator, type checker, tests), acceptance (a criterion is verified only when every test it names exists and passes), risks, required approvals and what was not verified.
 
@@ -54,11 +66,15 @@ Status is `complete` only when everything passes, every criterion is verified an
 
 ## Human approval
 
+Source: https://fellow.run/docs/agents#human-approval
+
 Actions that need a person: {{approvals}}. Approvals are recorded in `.fellow/approvals.json` with the approver, the time, the reason and a digest of what was approved; editing an approved migration invalidates the approval.
 
-`fellow approve` only works interactively, in a terminal, and never through MCP or `--json`. It is a process control and an audit trail, not a security boundary against someone with shell access.
+`fellow approve` records approvals interactively in a terminal and never through MCP or `--json` (zero arguments walks through all pending approvals with `[y/N]`; `fellow approve <task>` resolves a task prefix and infers its pending approvals; `fellow approve <action> <target>` approves explicitly). List pending or recorded approvals with `fellow approvals --pending`, `fellow approvals --all` or `fellow approve list [--pending]`. It is a process control and an audit trail, not a security boundary against someone with shell access.
 
 ## MCP server
+
+Source: https://fellow.run/docs/agents#mcp
 
 Two servers. Public docs & Stack Advisor server: `https://fellow.run/mcp` (MCP over Streamable HTTP, read-only, no sign-in). Add it with `claude mcp add --transport http fellow-docs https://fellow.run/mcp`. Tools: `fellow_search_docs`, `fellow_get_doc`, `fellow_get_quickstart`, `fellow_plan_stack`, `fellow_plan_resource`, `fellow_explain_exit_code`, `fellow_get_status`.
 
@@ -69,6 +85,8 @@ Tools ({{mcpToolCount}}): {{mcpTools}}. The skills are offered as prompts.
 Not exposed over MCP: {{mcpNeverExposed}}. Every MCP call is logged to `{{mcpLogFile}}`; every CLI command to `.fellow/logs/cli.jsonl` (`FELLOW_NO_LOG=1` disables it).
 
 ## CLI for people and agents
+
+Source: https://fellow.run/docs/cli
 
 - `--json` on every command, `--dry-run` where it changes files, idempotent generators that show the plan before writing.
 - `fellow help [command] --json` lists commands, arguments and options in machine-readable form.
@@ -81,6 +99,8 @@ Exit codes:
 Test failures are classified: `code` (exit 1), `environment` (could not run, exit 3), `infrastructure` (a service failed during the run, exit 3).
 
 ## Contracts
+
+Source: https://fellow.run/docs/routes
 
 Routes are declared with `defineRoute` (JSON by default, or raw XML/text/binary via `contentType`) and `defineApp({ trailingSlash })`. Authentication (session cookies with configurable `SameSite`/`Partitioned`, HS256 tokens, tenant-scoped `apiKeyBearer` service keys, `jwksBearer`, and hardened `userinfoBearer` with negative caching and per-IP failure caps), pre-auth IP rate limiting, post-input middleware (`phase: 'after-input'`), permission, tenant, input and output validation are enforced by the pipeline; Nitro still does the routing. The typed client, JSON Schema and OpenAPI 3.2.1 (`fellow openapi` and opt-in `/__fellow/openapi.json`) are generated from the same contracts, with no second source of truth. Schemas are Zod by default, compiled on the server with `z.compile`; contracts also accept any Standard Schema (ArkType, Valibot). ADR 0019 says why Zod stays the default: performance in the route and in the type checker, and compatibility with AI tooling.
 
@@ -105,13 +125,19 @@ export default defineRoute({
 
 ## Multi-tenancy
 
+Source: https://fellow.run/docs/tenancy
+
 Two-layer isolation: explicit scoping in queries and row-level security forced in PostgreSQL. The tenant comes only from the verified identity. Also included: tenant registry (status, domain), RLS verified against the catalog by `fellow doctor`, a cross-tenant isolation suite (`fellow make:isolation`), an append-only hash-chained audit log, contextual authorization, atomic quotas, feature flags with rollout, retention, per-tenant export with approval, `safeFetch` against SSRF, secret rotation and structured logs with redaction.
 
 ## Architecture Validator
 
+Source: https://fellow.run/docs/diagnostics
+
 {{validatorRuleCount}} rules with stable ids, file, line and a suggested fix, including agent-first code shape rules (`fellow docs principles`). Static SQL rules read text, so dynamically built SQL can slip through; row-level security is the final guarantee.
 
 ## Generators
+
+Source: https://fellow.run/docs/cli#generators
 
 `fellow make:resource <module>.<entity> --fields ...` creates a vertical slice: the entity, a migration with RLS, a service, routes, permissions and tests, including negative authorization and cross-tenant tests. Other generators: `make:module`, `make:migration`, `make:route`, `make:page`, `make:job`, `make:auth`, `make:isolation`. Run with `--dry-run` first to see the plan.
 
@@ -119,17 +145,25 @@ Field syntax example: `--fields title:string,summary:text?,status:string` (a tra
 
 ## Front end
 
+Source: https://fellow.run/docs/pages
+
 Vue 3 (`@fellowframework/vue`) and React 19 (`@fellowframework/react`) without Vite: `Bun.build` builds client bundles (Vue SFCs and React 19 `.tsx`), Nitro v3 serves the server, with state-preserving HMR and opt-in SSR with client hydration (`ssr: true` in `app.ts`, `createSSRApp` / `hydrateRoot`), all in one Bun process, without Nuxt, Next.js or Node.js (ADR 0017, ADR 0023, ADR 0024). Pages speak the Inertia v3 protocol; both adapters provide a typed client, `useForm`, `useQuery`, `usePagination`, `useAuth` and SSE channels. For Astro sites, `@fellowframework/astro` loads the framework documentation as a content collection, generates agent routes (`/llms.txt`, `/llms-full.txt`, `.md`, `/docs.json`, `/sitemap.xml`) and serves Fellow routes from Astro endpoints; https://fellow.run is built with it (source: https://github.com/FellowFramework/fellow.run). `<fellow-ask>` from `@fellowframework/ask` works in every front end with built-in UI and tokenization across 11 languages (`en`, `zh`, `de`, `ja`, `hi`, `fr`, `ru`, `it`, `pt`, `ko`, `es`).
 
 ## Modules
+
+Source: https://fellow.run/docs/modules
 
 Lifecycle (installation recorded by `migrate`, upgrade, deactivation, uninstall with approval), per-module migrations in dependency order with checksums (immutable once applied, destructive ones blocked without approval), per-tenant activation without rebuild, an Entitlement Engine with expiry, events that respect activation, and signed packages (Ed25519) with per-file integrity and contract versioning. Registry: static directory or HTTPS, `module:install` with compatibility resolution, local key trust, `fellow.lock.json` and signed provenance.
 
 ## Operations
 
+Source: https://fellow.run/docs/operations
+
 PostgreSQL queue (SKIP LOCKED, retries, dead letter, idempotency) transactional with the data, durable events through an outbox, durable workflows (replayed steps, sleep, signals, timeouts, compensations, versions), per-tenant cron without duplicates, `fellow work`, Idempotency-Key on routes, Server-Sent Events sent after commit, health and readiness, OpenTelemetry, slow queries, error groups, `fellow diagnose`, opt-in auth-protected Web Operations Dashboard (`/__fellow/ops` and `/__fellow/ops.json`), and backup, verify and restore with approval.
 
 ## Quickstart
+
+Source: https://fellow.run/docs/getting-started
 
 Fellow is on npm under the `@fellowframework` scope:
 
@@ -148,6 +182,8 @@ fellow migrate && fellow check --tests
 ```
 
 ## Using this site as an agent
+
+Source: https://fellow.run/docs/astro
 
 - This file: https://fellow.run/llms-full.txt. Index: https://fellow.run/llms.txt. Home page as Markdown: https://fellow.run/index.md.
 - MCP: the public docs server at https://fellow.run/mcp, and a client configuration example at https://fellow.run/mcp.json.
