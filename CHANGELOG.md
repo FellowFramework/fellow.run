@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.36 (2026-12-13)
+
+Built with Fellow Framework 1.0.0-alpha.42.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.42`: `/docs/agents` ("Context budget") and ADR 0038 qualify the MCP
+  context cost with a first real-agent benchmark run (Claude Code defers MCP tool definitions).
+
 ## 1.0.0-alpha.35 (2026-12-13)
 
 Built with Fellow Framework 1.0.0-alpha.41.
