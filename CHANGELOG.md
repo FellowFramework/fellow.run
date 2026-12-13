@@ -3,6 +3,17 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.33 (2026-12-13)
+
+Built with Fellow Framework 1.0.0-alpha.39.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.39`: `/docs/agents` gains "Context budget" (`fellow agent:budget`) and the
+  shell-only harness note on approvals, `/docs/cli` lists `fellow agent:budget`, `/docs/diagnostics` adds
+  `FW-RUNTIME-001`, and ADR 0038 (harness-independent guarantees and measured agent context) is published under
+  `/docs/adr`. `/docs.json`, `/llms-full.txt` and `/mcp` follow.
+
 ## 1.0.0-alpha.32 (2026-12-12)
 
 Built with Fellow Framework 1.0.0-alpha.38.
