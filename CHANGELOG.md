@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.34 (2026-12-13)
+
+Built with Fellow Framework 1.0.0-alpha.40.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.40`: `/docs/agents` says the `PreToolUse` hook also catches the shell
+  forms of the actions it gates and that hooks are defense in depth, not a boundary; ADR 0038 gains its amendment;
+  `/docs/upgrading` has the 1.0.0-alpha.40 notes.
+
 ## 1.0.0-alpha.33 (2026-12-13)
 
 Built with Fellow Framework 1.0.0-alpha.39.
