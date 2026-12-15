@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.37 (2026-12-15)
+
+Built with Fellow Framework 1.0.0-alpha.42.
+
+### Changes
+
+- Added "The case for Fellow", a 19-slide presentation, as a crawlable PDF at
+  `/presentations/fellow-framework-case-for-fellow.pdf` (served inline), linked from the home page footer and
+  from `llms.txt`, together with its SlideShare copy.
+
 ## 1.0.0-alpha.36 (2026-12-13)
 
 Built with Fellow Framework 1.0.0-alpha.42.
