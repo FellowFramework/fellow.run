@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.39 (2026-12-17)
+
+Built with Fellow Framework 1.0.0-alpha.44.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.44`: `/docs/services`, `/docs/operations` and `/docs/deployment` explain the
+  cache, the rate limits and the real-time channels that several processes share through PostgreSQL, with Redis, Valkey
+  or KiviDB as options, and ADR 0041 records why.
+
 ## 1.0.0-alpha.38 (2026-12-17)
 
 Built with Fellow Framework 1.0.0-alpha.43.
