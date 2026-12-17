@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.38 (2026-12-17)
+
+Built with Fellow Framework 1.0.0-alpha.43.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.43`: `/docs/deployment` explains the shutdown of the web process and
+  `server.idleTimeout`, `/docs/operations` says that idempotency keys belong to a tenant, and ADR 0039 records why.
+
 ## 1.0.0-alpha.37 (2026-12-15)
 
 Built with Fellow Framework 1.0.0-alpha.42.
