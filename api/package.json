@@ -11,6 +11,6 @@
     "@fellowframework/core": "1.0.0-alpha.18"
   },
   "engines": {
-    "bun": ">=1.4.4"
+    "bun": ">=1.5.0"
   }
 }

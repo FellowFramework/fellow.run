@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.42 (2026-12-18)
+
+Built with Fellow Framework 1.0.0-alpha.47, on Bun 1.5.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.47`, which requires Bun 1.5: `/docs/upgrading`, `/docs/getting-started`,
+  `/docs/deployment`, `/docs/diagnostics` (`FW-ENV-009`) and the new `/docs/adr/0043-bun-1-5-minimum`.
+- The site itself now requires Bun 1.5 (`engines.bun`) and is built and checked on Bun 1.5.0 in CI.
+
 ## 1.0.0-alpha.41 (2026-12-18)
 
 Built with Fellow Framework 1.0.0-alpha.46.
