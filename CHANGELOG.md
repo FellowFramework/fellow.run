@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.41 (2026-12-18)
+
+Built with Fellow Framework 1.0.0-alpha.46.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.46`: `/docs/upgrading`, `/docs/database`, `/docs/operations`, `/docs/pages`
+  and `/docs/diagnostics` describe the fixes to migration analysis, approvals, the typed client and page errors.
+
 ## 1.0.0-alpha.40 (2026-12-17)
 
 Built with Fellow Framework 1.0.0-alpha.45.
