@@ -3,6 +3,17 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.40 (2026-12-17)
+
+Built with Fellow Framework 1.0.0-alpha.45.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.45`: `/docs/agents` describes `fellow inspect` and the MCP tool
+  `fellow_types`, `/docs/astro` and `/docs/vue` say what TypeScript 7.1 checks in each front-end, and ADR 0042 records
+  the decision and the measurements.
+- The site is type checked with the stable TypeScript 7.1.2 (it was the release candidate).
+
 ## 1.0.0-alpha.39 (2026-12-17)
 
 Built with Fellow Framework 1.0.0-alpha.44.
