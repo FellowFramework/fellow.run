@@ -3,6 +3,21 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.48 (2026-12-18)
+
+Built with Fellow Framework 1.0.0-alpha.56.
+
+### Changes
+
+- Redesigned `/docs` overview to state the obvious up front: what Fellow is, the 4 concrete pillars of why it is
+  AI-agent-first (fewer tokens, fewer retries, security enforced mechanically, AI inside your product), 4 project-type
+  scenarios (`saas`, `api`, `web` Vue/React, `astro`), a 2-minute quickstart, and a 5-step reading path for newcomers.
+- Updated to Fellow Framework `1.0.0-alpha.56`: `ai` moved out of **More** into **Build**, identifier underscores are
+  preserved in doc cards and `/llms.txt` (`FELLOW_CACHE`, `fellow_jobs`), `getting-started` and `auth` open with
+  plain-language intros, `ai.md` / `ADR 0045` use `fellow_audit_log`, and `vue` / `react` / `agents` link to
+  `useAiStream`, `fellow simulate`, `db:explain`, `db:query`, and `context --semantic`.
+- Added a beginner-friendly suggestion (`Why is Fellow AI-agent-first?`) to the Ask docs modal.
+
 ## 1.0.0-alpha.47 (2026-12-18)
 
 Built with Fellow Framework 1.0.0-alpha.55 (includes 1.0.0-alpha.53, 1.0.0-alpha.54, and 1.0.0-alpha.55).

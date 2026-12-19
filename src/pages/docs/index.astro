@@ -4,18 +4,105 @@ import { docs, fill, grouped, manifest, navLabel, version } from '../../lib/site
 
 const groups = grouped(await docs())
 ---
-<Docs title="Documentation · Fellow Framework" description="Guides, references and architecture decisions of Fellow Framework, built from the docs shipped inside @fellowframework/core.">
+<Docs
+  title="Documentation · Fellow Framework"
+  description="Learn what Fellow Framework is, why it is AI-agent-first, how it fits your project, and read the version-locked guides shipped inside @fellowframework/core."
+>
   <article class="prose docs-overview" data-docs-article>
     <h1>Fellow Framework documentation</h1>
-    <p class="docs-lede">The guides, references and architecture decisions that ship inside <code>@fellowframework/core@{version}</code>. The same text is read by <code>fellow docs</code> and by coding agents through <code>fellow context</code>, so these pages cannot drift from the release they describe.</p>
-    <pre><code class="language-bash">{fill('{{quickstartShort}}')}</code></pre>
-    <p>Requirements: Bun {manifest.requirements.bun.replace(/^>=\s*/, '')} or newer and PostgreSQL {manifest.requirements.postgresql} with a role that is not a superuser. <strong>Countdown to 1.0.0:</strong> Fellow Framework 1.0.0 Stable launches on <strong>March 13, 2027</strong> — follow the <a href="https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md">Roadmap</a>. Until 1.0.0, APIs may still evolve.</p>
-    <ul class="docs-fronts">
-      <li><a href="/docs/vue"><strong>Vue</strong><span>Pages over Inertia v3, SSR hydration, typed client, forms</span></a></li>
-      <li><a href="/docs/react"><strong>React</strong><span>Pages over Inertia v3, SSR hydration, typed client, hooks</span></a></li>
-      <li><a href="/docs/astro"><strong>Astro</strong><span>Docs as a collection, routes as endpoints. This site is the example</span></a></li>
+    <p class="docs-lede">
+      Fellow is a full-stack TypeScript framework on <strong>Bun 1.5</strong>, <strong>Nitro 3</strong>,
+      <strong>TypeScript 7.1</strong>, and <strong>PostgreSQL 19</strong> built so <strong>people and AI coding agents
+      ship production software together</strong> — with fewer tokens, fewer correction loops, and security enforced by
+      the runtime and database instead of by hope.
+    </p>
+
+    <div class="docs-callout">
+      <strong>The obvious part, stated plainly:</strong> most frameworks bolt AI docs or MCP onto a codebase designed
+      for humans improvising across dozens of files. Fellow gives every concept <em>one</em> explicit shape, speaks
+      compact JSON from every command and MCP tool, blocks dangerous actions deterministically, and bundles the parts
+      real products always rebuild (auth, multi-tenant RLS, queues, workflows, live ops, OpenAPI, and an audited AI SDK).
+    </div>
+
+    <h2>Why Fellow is AI-agent-first</h2>
+    <ul class="docs-fronts docs-pillars">
+      <li>
+        <a href="/docs/principles">
+          <strong>Fewer tokens</strong>
+          <span>Short root instructions (under 35 lines), one file shape per concept, and <code>fellow context --pack</code> so agents stop reading whole repos to make one edit.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/docs/agents">
+          <strong>Fewer correction loops</strong>
+          <span>Every command speaks JSON with stable exit codes — simulate edits (<code>fellow simulate</code>), inspect SQL (<code>db:explain</code> / <code>db:query</code>), and fix exact <code>FW-*</code> rules.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/docs/tenancy">
+          <strong>Security enforced mechanically</strong>
+          <span>PostgreSQL 19 <code>FORCE ROW LEVEL SECURITY</code> (non-superuser role), fail-closed <code>PreToolUse</code> hooks, and human approvals bound to SHA-256 digests.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/docs/ai">
+          <strong>AI inside your product too</strong>
+          <span><code>@fellowframework/core/ai</code> includes failover, streaming SSE (<code>useAiStream</code>), per-tenant token budgets, secret redaction, hash-chained audit logs, and RLS-safe <code>pgvector</code> search.</span>
+        </a>
+      </li>
     </ul>
+
+    <h2>How Fellow fits your project</h2>
+    <ul class="docs-fronts">
+      <li>
+        <a href="/docs/tenancy">
+          <strong>Multi-tenant SaaS</strong>
+          <span><code>--template saas</code> — auth, sessions/CSRF, roles, isolated tenants, queues, workflows, audit logs, and live ops dashboard ready on day one.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/docs/routes">
+          <strong>Typed Headless API</strong>
+          <span><code>--template api</code> — Nitro 3 + Zod 4 contracts, OpenAPI 3.2.1, API keys, rate limits, and browser-safe types for mobile or external front ends.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/docs/vue">
+          <strong>Full-stack Web App</strong>
+          <span><code>--template web</code> — <strong class="docs-inline-em">Vue 3</strong> or <strong class="docs-inline-em">React 19</strong> over Inertia v3 with opt-in SSR hydration, forms, and typed clients.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/docs/astro">
+          <strong>Content &amp; Docs Site</strong>
+          <span><code>--template astro</code> — version-locked Markdown docs, <code>/llms.txt</code>, <code>/docs.json</code>, and an optional <code>/mcp</code> server (this site is the live example).</span>
+        </a>
+      </li>
+    </ul>
+
+    <h2>Start in 2 minutes</h2>
+    <pre><code class="language-bash">{fill('{{quickstartShort}}')}</code></pre>
+    <p>
+      Not sure which stack fits? Run <code>bunx @fellowframework/cli stack --write stack.json</code> for an interactive
+      recommendation (or <code>--json</code> for agents). Requirements: Bun {manifest.requirements.bun.replace(/^>=\s*/, '')}+
+      and PostgreSQL {manifest.requirements.postgresql} with a non-superuser role.
+    </p>
+    <p class="docs-meta-note">
+      Built directly from <code>@fellowframework/core@{version}</code> — the exact same text served by
+      <code>fellow docs</code> and <code>fellow context</code>, so these pages cannot drift from the release.
+      <strong>1.0.0 Stable target:</strong> March 13, 2027 (<a href="https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md">Roadmap</a>).
+    </p>
+
+    <h2>New here? Read in this order</h2>
+    <ol class="docs-path">
+      <li><a href="/docs/getting-started"><strong>Getting started</strong></a> — templates, Stack Advisor, and your first running app.</li>
+      <li><a href="/docs/principles"><strong>Agent-first code principles</strong></a> — why there is no ORM, no decorators, and no DI container.</li>
+      <li><a href="/docs/modules"><strong>Modules</strong></a> &amp; <a href="/docs/routes"><strong>Routes</strong></a> — how features stay local, typed, and testable.</li>
+      <li><a href="/docs/ai"><strong>AI agents in your app</strong></a> — failover, streaming SSE, tenant token budgets, approvals, and <code>pgvector</code>.</li>
+      <li><a href="/docs/operations"><strong>Operations &amp; durable work</strong></a> — PostgreSQL queues, workflows, live SSE ops dashboard, and backups.</li>
+    </ol>
   </article>
+
   {groups.map((group) => (
     <section class="docs-section">
       <h2 id={group.label.toLowerCase().replace(/[^a-z]+/g, '-')}>{group.label}</h2>
@@ -24,7 +111,8 @@ const groups = grouped(await docs())
       </ul>
     </section>
   ))}
+
   <footer class="docs-foot">
-    <p>For agents: <a href="/llms.txt">llms.txt</a> lists every page as Markdown, and <a href="/llms-full.txt">llms-full.txt</a> is the site in one file.</p>
+    <p>For agents: <a href="/llms.txt">llms.txt</a> lists every page as Markdown, and <a href="/llms-full.txt">llms-full.txt</a> is the site in one file. Public read-only docs MCP: <code>https://fellow.run/mcp</code>.</p>
   </footer>
 </Docs>
