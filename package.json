@@ -1,7 +1,7 @@
 {
   "name": "fellow-run",
   "description": "fellow.run — official site and documentation of Fellow Framework. Countdown to Fellow 1.0.0 Stable: March 13, 2027!",
-  "version": "1.0.0-alpha.42",
+  "version": "1.0.0-alpha.43",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -13,14 +13,14 @@
     "check": "bunx --bun astro sync && bunx --bun tsc --noEmit --runExternalCode --pretty false"
   },
   "dependencies": {
-    "@fellowframework/ask": "1.0.0-alpha.47",
-    "@fellowframework/astro": "1.0.0-alpha.47",
-    "@fellowframework/core": "1.0.0-alpha.47",
+    "@fellowframework/ask": "1.0.0-alpha.48",
+    "@fellowframework/astro": "1.0.0-alpha.48",
+    "@fellowframework/core": "1.0.0-alpha.48",
     "astro": "latest"
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
-    "@fellowframework/cli": "1.0.0-alpha.47",
+    "@fellowframework/cli": "1.0.0-alpha.48",
     "@types/bun": "latest",
     "typescript": "^7.1.2",
     "wrangler": "latest"

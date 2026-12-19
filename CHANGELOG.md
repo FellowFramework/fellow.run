@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.43 (2026-12-18)
+
+Built with Fellow Framework 1.0.0-alpha.48.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.48`: `/docs/deployment` describes the ahead-of-time build profile and
+  `--trim`, `/docs/upgrading` and `/docs/astro` say `fellow check` runs `bun check`, and
+  `/docs/adr/0044-bun-check-default-and-aot-profile` records both decisions.
+
 ## 1.0.0-alpha.42 (2026-12-18)
 
 Built with Fellow Framework 1.0.0-alpha.47, on Bun 1.5.
