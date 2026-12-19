@@ -3,6 +3,23 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.47 (2026-12-18)
+
+Built with Fellow Framework 1.0.0-alpha.55 (includes 1.0.0-alpha.53, 1.0.0-alpha.54, and 1.0.0-alpha.55).
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.55`:
+  - **Phase 1 (`alpha.53`)**: `/docs/ai` covers streaming AI (`agent.stream()`, `toSseResponse()`, Vue/React
+    `useAiStream`), `/docs/cli` covers `fellow db:query` (112 commands + 24 MCP tools with `fellow_db_query`), and
+    `ADR 0043` reflects `oven-sh/bun#51179` intentional typed-array wire behavior.
+  - **Phase 2 (`alpha.54`)**: contract-graph expansion in `fellow context --pack`, optional `bun:sqlite` RRF hybrid
+    embeddings (`fellow context --semantic`), and RLS-safe `vectorSearch()` / `buildVectorSearchSql()` (`pgvector#1089`).
+  - **Phase 3 (`alpha.55`)**: `/docs/operations` documents the live interactive Operations Dashboard with bounded
+    in-process metrics ring buffers (`node:diagnostics_channel`), inline SVG sparklines, `GET /__fellow/ops/stream`
+    SSE, CSRF-protected `POST /__fellow/ops/action`, CSP script nonces, and tenant-scoped `ai.run` token aggregation
+    from `fellow_audit_log`.
+
 ## 1.0.0-alpha.46 (2026-12-18)
 
 Built with Fellow Framework 1.0.0-alpha.52.
