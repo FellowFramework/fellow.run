@@ -3,6 +3,17 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.44 (2026-12-18)
+
+Built with Fellow Framework 1.0.0-alpha.49.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.49`: `/docs/conventions` documents `FELLOW_DB_QUERY_TIMEOUT_MS` and
+  `query.cancel()` 503 timeouts, `/docs/services` covers atomic Redis `increx` with Lua fallback, `/docs/auth` notes
+  that `make:auth --oidc` never derives `tenantId` directly from a token claim, `/docs/cli` includes
+  `fellow check --tests --parallel`, and `/docs/upgrading` records the release.
+
 ## 1.0.0-alpha.43 (2026-12-18)
 
 Built with Fellow Framework 1.0.0-alpha.48.
