@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.46 (2026-12-18)
+
+Built with Fellow Framework 1.0.0-alpha.52.
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.52`: `/docs/ai` and `/docs/upgrading` document tool JSON Schema
+  forwarding, atomic approval replay locks (`409 ai.approval_already_used`), `404` model failover, `usage.cost` /
+  `usage.raw` + `AiRunError` partial usage, and structured `output` validation.
+
 ## 1.0.0-alpha.45 (2026-12-18)
 
 Built with Fellow Framework 1.0.0-alpha.51 (includes 1.0.0-alpha.50 changes).
