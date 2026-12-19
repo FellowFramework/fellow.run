@@ -3,6 +3,18 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.45 (2026-12-18)
+
+Built with Fellow Framework 1.0.0-alpha.51 (includes 1.0.0-alpha.50 changes).
+
+### Changes
+
+- Updated to Fellow Framework `1.0.0-alpha.51`: publishes `/docs/ai` (`@fellowframework/core/ai`),
+  `/docs/adr/0045-five-bets-to-surpass-laravel-ai-first`, `/docs/cli` (111 commands including `simulate`, `db:explain`,
+  `ops:queries`, `ops:cancel`), `/docs/routes` (`openapi.include`/`exclude`), `/docs/vue` & `/docs/react`
+  (`form.errorCode`), and `/docs/upgrading` (`alpha.50` and `alpha.51`).
+- Manifest updated to 23 MCP tools (`fellow_simulate`, `fellow_db_explain`).
+
 ## 1.0.0-alpha.44 (2026-12-18)
 
 Built with Fellow Framework 1.0.0-alpha.49.
