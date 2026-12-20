@@ -3,6 +3,14 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.50 (2026-12-19)
+
+Built with Fellow Framework 1.0.0-alpha.56.
+
+### Changes
+
+- Restored the Explorer and Builder companions (`.duo`) in the hero back to their previous full size (`50/50` grid, `max-width: 600px` desktop / `440px` mobile, original hero padding and bottom alignment) with balanced headline sizing and bumped the `site.css` cache-buster (`?v=1.0.0-alpha.50`).
+
 ## 1.0.0-alpha.49 (2026-12-19)
 
 Built with Fellow Framework 1.0.0-alpha.56.
