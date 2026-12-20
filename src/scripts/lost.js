@@ -56,12 +56,14 @@ import { REPOSITORY, SITE } from '../agent/tools';
 
   /* ---------------- suggestions ---------------- */
   const PAGES = [
-    { href: '/', label: '/', title: 'Home', why: 'Never build alone. The whole story on one page.', kw: 'home index start fellow framework main landing site' },
+    { href: '/', label: '/', title: 'Home', why: 'Your AI writes code fast. Fellow keeps it safe.', kw: 'home index start fellow framework main landing site' },
+    { href: '/#compare', label: '/#compare', title: 'Before vs. After & comparison', why: 'Why teams stop bolting AI onto ad-hoc stacks, plus honest trade-offs.', kw: 'compare comparison vs before after alternative nextjs nuxt nestjs saas api web astro' },
     { href: '/#cycle', label: '/#cycle', title: 'The cycle', why: 'Understand, plan, change, verify, report, approve.', kw: 'cycle workflow understand plan change verify report approve task tasks evidence context' },
     { href: '/#protocol', label: '/#protocol', title: 'Protocol and MCP', why: 'Exit codes, and the MCP server inside every project.', kw: 'protocol mcp exit codes code tools server json agent model context' },
     { href: '/mcp.json', label: '/mcp.json', title: 'MCP client config', why: 'The docs server at fellow.run/mcp, and bun fellow mcp inside a project.', kw: 'mcp json config client server remote http claude cursor setup model context protocol' },
     { href: '/#contracts', label: '/#contracts', title: 'Contracts', why: 'defineRoute, OpenAPI 3.2.1, two-layer tenant isolation.', kw: 'contracts contract routes route api openapi defineroute tenant tenants tenancy rls schema zod security' },
-    { href: '/#ask', label: '/#ask', title: 'Ask the Fellows', why: 'On-device answers from llms-full.txt.', kw: 'ask question questions help chat search ai prompt faq' },
+    { href: '/#ask', label: '/#ask', title: 'Ask the Fellows', why: 'On-device answers from llms-full.txt.', kw: 'ask question questions help chat search ai prompt' },
+    { href: '/#faq', label: '/#faq', title: 'Frequently asked questions', why: 'Safety limits, alpha status, Bun lock-in, AI requirements, and cost.', kw: 'faq questions objections safe approve delete alpha bun node cost free mit lock-in' },
     { href: '/#status', label: '/#status', title: 'Status & Roadmap', why: 'Countdown to Fellow 1.0.0 Stable on March 13, 2027 — what works today and what comes next.', kw: 'status roadmap version alpha release launch 2027 march stable ssr missing todo' },
     { href: '/#start', label: '/#start', title: 'Start', why: 'Create your first app.', kw: 'start install quickstart setup new template bun download get' },
     { href: '/llms.txt', label: '/llms.txt', title: 'llms.txt', why: 'The front door for agents.', kw: 'llms llm txt agents agent ai index robots bot' },

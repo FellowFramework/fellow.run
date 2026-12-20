@@ -181,6 +181,17 @@ fellow make:resource records.document --fields title:string,summary:text?,status
 fellow migrate && fellow check --tests
 ```
 
+## Frequently asked questions
+
+Source: https://fellow.run/docs/agents#human-approval
+
+- **Can an AI agent delete my data, run destructive migrations, or deploy without me?** Not through Fellow's agent protocol. Destructive migrations, auth changes, entitlement changes, module publishing/uninstall, production deploys, cross-tenant operations, secrets, and backup restores require `fellow approve`, which is never exposed over MCP or `--json` and binds each decision to a content digest. Honest limit: in software alone, `fellow approve` is a process control and audit trail, not a cryptographic barrier against an agent with unrestricted shell access.
+- **Fellow is in alpha ({{version}}). Can I use it today?** Yes for greenfield pilots, internal tools, and early products willing to follow upgrade notes. 1.0.0 Stable targets March 13, 2027; `fellow upgrade` ships codemods, and not-yet items are listed openly.
+- **Bun only—no Node.js and no Vite. What's the catch and lock-in?** Requires Bun {{bunVersion}} and PostgreSQL {{postgresVersion}} with a non-superuser role. Most standard JS/TS npm packages work on Bun; Node-only native addons may not. MIT license, plain PostgreSQL, Nitro 3, Zod 4 / Standard Schema, and Vue 3, React 19, or Astro.
+- **Am I forced to use AI, or does Fellow send my code to your servers?** No AI provider is required or assumed, and your code stays on your machine.
+- **Why not just use Next.js, Nuxt, or NestJS with a good CLAUDE.md?** Those ecosystems are much larger today—if yours works well, keep it. Fellow is for teams tired of repeating rules in prose that agents still skip.
+- **What does Fellow cost?** Free, open source, MIT-licensed, self-hosted with no per-seat fees or usage meters.
+
 ## Using this site as an agent
 
 Source: https://fellow.run/docs/astro

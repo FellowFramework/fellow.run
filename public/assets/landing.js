@@ -115,15 +115,60 @@
   })();
 
   /* ------------------------------------------------------------------ */
-  /* Copy helpers                                                         */
+  /* Copy helpers & setup prompt menu                                    */
   /* ------------------------------------------------------------------ */
-  const AGENT_PROMPT = [
-    `Read ${SITE}/llms.txt, then ${SITE}/llms-full.txt (or connect the MCP server ${SITE}/mcp). They describe Fellow Framework (${VERSION}), an AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end.`,
+  const BASE_PROMPT_TAIL = [
     'Before creating any project, help me choose the right Fellow stack: call `fellow_plan_stack` (via MCP) or `bunx @fellowframework/cli stack --json`, interview me in plain language (2–4 questions at a time) about what I am building, explain trade-offs and honest limits, and wait for my confirmation.',
     'Once I confirm the blueprint, save it (`bunx @fellowframework/cli stack --answers \'...\' --defaults --write stack.json`) and scaffold with `bunx @fellowframework/cli new <name> --stack stack.json`, then run `bun install`, `bun fellow skills:install` and `bun fellow doctor`.',
     'Work through the Fellow cycle: `fellow intel` and `fellow context` to understand, `fellow task:new` and `fellow task:check` to plan, generators with `--dry-run` before writing, `fellow check --tests` to verify and `fellow task:evidence` to report.',
     'Use `--json` and read exit codes (0 ok, 1 problems, 2 usage, 3 environment, 70 bug). Never run `fellow approve` for me: stop and ask me whenever an approval is needed.',
-  ].join('\n\n');
+  ];
+
+  const PROMPTS = {
+    universal: {
+      label: 'Any coding agent',
+      text: [
+        `Read ${SITE}/llms.txt, then ${SITE}/llms-full.txt (or connect the MCP server ${SITE}/mcp). They describe Fellow Framework (${VERSION}), an AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end.`,
+        ...BASE_PROMPT_TAIL,
+      ].join('\n\n'),
+    },
+    claude: {
+      label: 'Claude Code',
+      text: [
+        `Add the public Fellow docs MCP server with \`claude mcp add --transport http fellow-docs ${SITE}/mcp\` (or read ${SITE}/llms.txt and ${SITE}/llms-full.txt). They describe Fellow Framework (${VERSION}) on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end.`,
+        ...BASE_PROMPT_TAIL,
+      ].join('\n\n'),
+    },
+    cursor: {
+      label: 'Cursor / Codex',
+      text: [
+        `Read ${SITE}/llms.txt and ${SITE}/llms-full.txt (or add ${SITE}/mcp in your MCP settings). They describe Fellow Framework (${VERSION}) on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end.`,
+        ...BASE_PROMPT_TAIL,
+      ].join('\n\n'),
+    },
+    gemini: {
+      label: 'Gemini CLI / Antigravity',
+      text: [
+        `Read ${SITE}/llms.txt and ${SITE}/llms-full.txt (or connect MCP at ${SITE}/mcp). They describe Fellow Framework (${VERSION}) on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end. After scaffolding, run \`bun fellow agent:setup\` so rules, skills, subagents and hooks are configured in \`.agents/\`.`,
+        ...BASE_PROMPT_TAIL,
+      ].join('\n\n'),
+    },
+    chatgpt: {
+      label: 'ChatGPT / Web agent',
+      text: [
+        `Read ${SITE}/llms.txt and ${SITE}/llms-full.txt. They describe Fellow Framework (${VERSION}), an AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end.`,
+        'Before recommending code or commands, interview me in plain language (2–4 questions at a time) about what I am building, whether I need multi-tenancy or a front end (Vue 3, React 19, Astro, or API only), explain trade-offs and honest pre-1.0 limits, and wait for my confirmation.',
+        `Then give me the exact \`bunx @fellowframework/cli\` commands from ${SITE}/docs/getting-started, keeping me in charge of \`fellow approve\` for any destructive migration, auth change, secret, or deploy.`,
+      ].join('\n\n'),
+    },
+  };
+
+  let activePromptKey = 'universal';
+  const promptTextEl = $('[data-prompt-text]');
+  const renderPromptPreview = () => {
+    if (promptTextEl) promptTextEl.textContent = PROMPTS[activePromptKey].text;
+  };
+  renderPromptPreview();
 
   async function copyText(text) {
     try { await navigator.clipboard.writeText(text); return true; }
@@ -136,9 +181,51 @@
     }
   }
 
+  const menuRoot = $('[data-prompt-menu]');
+  const menuToggle = $('[data-menu-toggle]', menuRoot || document);
+  const dropdown = $('#prompt-dropdown');
+  function setMenu(open) {
+    if (!menuToggle || !dropdown) return;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    dropdown.hidden = !open;
+  }
+  menuToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenu(Boolean(dropdown?.hidden));
+  });
+  document.addEventListener('click', (e) => {
+    if (menuRoot && !menuRoot.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dropdown && !dropdown.hidden) {
+      setMenu(false);
+      menuToggle?.focus();
+    }
+  });
+
   $$('[data-copy-prompt]').forEach((b) => b.addEventListener('click', async () => {
-    const ok = await copyText(AGENT_PROMPT);
-    toast(ok ? 'Prompt copied. Paste it into your agent — it starts at <span class="mono">llms.txt</span> and stops for your approvals.' : 'Could not reach the clipboard. The prompt is in <span class="mono">/llms.txt</span> terms: point your agent there.', 4600);
+    const entry = PROMPTS[activePromptKey];
+    const ok = await copyText(entry.text);
+    setMenu(false);
+    toast(ok ? `Setup prompt copied (${esc(entry.label)}). Paste it into your agent — it starts at <span class="mono">llms.txt</span> and stops for your approvals.` : 'Could not reach the clipboard. Open “Inspect the exact prompt” below to copy it manually.', 4800);
+  }));
+
+  $$('[data-prompt-target]').forEach((b) => b.addEventListener('click', async () => {
+    const key = b.dataset.promptTarget;
+    if (!PROMPTS[key]) return;
+    activePromptKey = key;
+    renderPromptPreview();
+    setMenu(false);
+    const ok = await copyText(PROMPTS[key].text);
+    toast(ok ? `Prompt copied for <strong>${esc(PROMPTS[key].label)}</strong>. Paste it in your chat — it keeps you in the approval loop.` : `Selected <strong>${esc(PROMPTS[key].label)}</strong>. Open “Inspect the exact prompt” below to copy.`, 4800);
+  }));
+
+  $$('[data-copy-url]').forEach((b) => b.addEventListener('click', async () => {
+    const url = b.dataset.copyUrl;
+    if (!url) return;
+    setMenu(false);
+    const ok = await copyText(url);
+    toast(ok ? `Copied <span class="mono">${esc(url)}</span>.` : `URL: <span class="mono">${esc(url)}</span>`, 3600);
   }));
 
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {

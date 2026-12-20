@@ -13,11 +13,10 @@
       <span>Fellow</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#readers">Two readers</a>
-      <a href="#cycle">Cycle</a>
-      <a href="#protocol">Protocol</a>
-      <a href="#contracts">Contracts</a>
-      <a href="#ask">Ask</a>
+      <a href="#start-steps">3 steps</a>
+      <a href="#compare">Why Fellow</a>
+      <a href="#hood">Under the hood</a>
+      <a href="#faq">FAQ</a>
       <a href="/docs">Docs</a>
     </nav>
     <div class="nav-actions">
@@ -37,20 +36,74 @@
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
-    <div class="hero-head">
-      <p class="kicker mono"><span class="pill" data-fellow-version="{{version}}">{{version}}</span> <a class="pill pill-launch" href="#status">1.0.0 Stable · March 13, 2027</a> MIT · Bun · Nitro 3 · PostgreSQL {{postgresVersion}}</p>
-      <h1 id="hero-title"><span>Never build</span> <span>alone<span class="dot">.</span></span></h1>
-    </div>
     <div class="hero-copy">
-      <p class="lede">Fellow is the AI-first engineering platform for modular, multi-tenant applications. Every command speaks JSON, every change carries evidence, and the risky ones wait for a person.</p>
-      <div class="ctas">
-        <button class="btn btn-primary" type="button" data-copy-prompt data-look>
-          Hand it to your agent
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4h9v9M16 4 4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <a class="btn btn-ghost" href="/docs" data-look>Read the docs</a>
+      <p class="kicker mono">
+        <span class="pill" data-fellow-version="{{version}}">{{version}}</span>
+        <a class="pill pill-launch" href="#status">1.0.0 · March 13, 2027</a>
+        <span>MIT · Free &amp; open source</span>
+      </p>
+      <h1 id="hero-title" class="hero-headline">Your AI writes code fast. <span>Fellow keeps it safe<span class="dot">.</span></span></h1>
+      <p class="lede">AI coding agents drift into messy patterns, burn tokens scanning whole repos, and take shortcuts with your database. Fellow gives you and your agent one clear structure—so you ship real apps without losing control.</p>
+
+      <ul class="hero-benefits" aria-label="Key benefits">
+        <li><span class="b-dot b-cyan" aria-hidden="true"></span><span><strong>Fewer tokens &amp; retries.</strong> One file shape per concept and compact context packs instead of guesswork.</span></li>
+        <li><span class="b-dot b-amber" aria-hidden="true"></span><span><strong>Safe by construction.</strong> Automated checks and database-enforced tenant isolation catch bugs before review.</span></li>
+        <li><span class="b-dot b-coral" aria-hidden="true"></span><span><strong>You approve risky changes.</strong> Destructive migrations, auth edits, secrets, and deploys stop for a person.</span></li>
+      </ul>
+
+      <div class="cta-bar">
+        <div class="split-cta" data-prompt-menu>
+          <button class="btn btn-primary split-main" type="button" data-copy-prompt data-look>
+            Copy setup prompt
+          </button>
+          <button class="btn btn-primary split-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="prompt-dropdown" aria-label="Choose agent or link to copy" data-menu-toggle data-look>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="prompt-dropdown" id="prompt-dropdown" role="menu" aria-label="Setup prompt targets" hidden>
+            <button role="menuitem" type="button" data-prompt-target="universal">
+              <strong>Any coding agent</strong>
+              <span>Universal prompt with llms.txt &amp; approval rules</span>
+            </button>
+            <button role="menuitem" type="button" data-prompt-target="claude">
+              <strong>Claude Code</strong>
+              <span>Adds fellow-docs MCP and runs bun fellow skills:install</span>
+            </button>
+            <button role="menuitem" type="button" data-prompt-target="cursor">
+              <strong>Cursor / Codex</strong>
+              <span>Uses JSON CLI commands and --dry-run planning</span>
+            </button>
+            <button role="menuitem" type="button" data-prompt-target="gemini">
+              <strong>Gemini CLI / Antigravity</strong>
+              <span>Scaffolds rules, skills &amp; hooks via stack advisor</span>
+            </button>
+            <button role="menuitem" type="button" data-prompt-target="chatgpt">
+              <strong>ChatGPT / Web agent</strong>
+              <span>Starts from /llms.txt and interviews you first</span>
+            </button>
+            <div class="menu-sep" role="separator"></div>
+            <button role="menuitem" type="button" data-copy-url="https://fellow.run/llms.txt">
+              <strong>Copy llms.txt URL</strong>
+              <span class="mono">https://fellow.run/llms.txt</span>
+            </button>
+            <button role="menuitem" type="button" data-copy-url="https://fellow.run/mcp">
+              <strong>Copy public MCP URL</strong>
+              <span class="mono">https://fellow.run/mcp</span>
+            </button>
+          </div>
+        </div>
+        <a class="hero-doc-link" href="/docs" data-look>Read the docs →</a>
       </div>
-      <p class="cta-note">Copies a ready prompt that points your agent at <a href="/llms.txt">llms.txt</a> and keeps you in the approval loop.</p>
+
+      <details class="prompt-preview" data-prompt-preview>
+        <summary>Inspect the exact prompt before copying</summary>
+        <pre class="mono" data-prompt-text></pre>
+      </details>
+
+      <div class="hero-cmd mono" aria-label="Quick CLI command">
+        <span class="hs-prompt" aria-hidden="true">$</span>
+        <code id="hero-cli-code">bunx @fellowframework/cli new my-app --template saas</code>
+        <button class="copy" type="button" data-copy="#hero-cli-code" aria-label="Copy command">Copy</button>
+      </div>
     </div>
 
     <figure class="duo" aria-label="The Explorer and the Builder, Fellow's two companions, looking at each other">
@@ -97,83 +150,166 @@
       <figcaption class="sr-only">The Explorer (cyan) and the Builder (amber) stand side by side, separated by a curved channel of negative space.</figcaption>
     </figure>
   </div>
+</section>
 
+<!-- ============ 3-STEP QUICK PATH ============ -->
+<section id="start-steps" class="section section-light section-compact" aria-labelledby="steps-title">
   <div class="wrap">
-    <div class="handshake">
-      <div class="hs-cmd mono">
-        <span class="hs-prompt" aria-hidden="true">$</span>
-        <code id="hs-code">curl -s https://fellow.run/llms.txt</code>
-        <button class="copy" type="button" data-copy="#hs-code" aria-label="Copy command">Copy</button>
+    <p class="eyebrow mono">01 — Up and running in 3 steps</p>
+    <h2 id="steps-title">No sprawling setup.<br>Start with a conversation.</h2>
+    <p class="section-lede">Whether you are a founder testing an idea or a lead engineer evaluating architecture, the path in is the same.</p>
+    <ol class="three-steps">
+      <li>
+        <span class="ts-num mono">1</span>
+        <h3>Copy the setup prompt</h3>
+        <p>Click <strong>Copy setup prompt</strong> above and paste it into Claude Code, Cursor, Codex, Gemini CLI, or ChatGPT. No signup, no API key required on our site.</p>
+      </li>
+      <li>
+        <span class="ts-num mono">2</span>
+        <h3>Answer 2–4 plain questions</h3>
+        <p>Your agent interviews you via <code>fellow_plan_stack</code> (or <code>bunx @fellowframework/cli stack</code>), explains trade-offs and limits, and waits for your OK before creating files.</p>
+      </li>
+      <li>
+        <span class="ts-num mono">3</span>
+        <h3>Review proof, approve risk</h3>
+        <p>Fellow checks architecture, types, and tests after every change and writes an Evidence Report. Destructive migrations, auth edits, and deploys stop for a person.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ BEFORE VS AFTER + COMPARISON + USE CASES ============ -->
+<section id="compare" class="section" aria-labelledby="compare-title">
+  <div class="wrap">
+    <p class="eyebrow mono">02 — Before vs. After</p>
+    <h2 id="compare-title">Why teams stop bolting AI<br>onto ad-hoc stacks.</h2>
+    <p class="section-lede">Most frameworks were designed for humans improvising across dozens of files. Here is what changes when the framework itself speaks to both people and agents.</p>
+
+    <div class="bva-grid">
+      <article class="bva-card">
+        <h3>Context &amp; token bills</h3>
+        <p class="bva-before"><span class="bva-tag">Before</span> One bloated <code>AGENTS.md</code> and agents scanning dozens of files to make a single edit.</p>
+        <p class="bva-after"><span class="bva-tag">After</span> Short scoped rules, one shape per concept, and <code>fellow context &lt;terms&gt; --pack</code> (plus compact MCP JSON, ~45% fewer tokens).</p>
+      </article>
+      <article class="bva-card">
+        <h3>Correction loops &amp; drift</h3>
+        <p class="bva-before"><span class="bva-tag">Before</span> Agents invent competing patterns—mixing ORMs, decorators, DI containers, and half-wired routes.</p>
+        <p class="bva-after"><span class="bva-tag">After</span> <code>{{validatorRuleCount}}</code> architecture rules pinpoint file, line, and fix; <code>fellow check --tests</code> classifies code vs. environment failures.</p>
+      </article>
+      <article class="bva-card">
+        <h3>Multi-tenant leaks</h3>
+        <p class="bva-before"><span class="bva-tag">Before</span> One forgotten <code>WHERE tenant_id</code> clause silently exposes another customer's records.</p>
+        <p class="bva-after"><span class="bva-tag">After</span> Two enforced layers: explicit query scoping <strong>plus</strong> PostgreSQL <code>FORCE ROW LEVEL SECURITY</code> on a non-superuser role, with cross-tenant tests.</p>
+      </article>
+      <article class="bva-card">
+        <h3>Heavy glue &amp; sprawl</h3>
+        <p class="bva-before"><span class="bva-tag">Before</span> Node, Vite, meta-framework, Redis queue, cron daemon, and custom auth glued together by hand.</p>
+        <p class="bva-after"><span class="bva-tag">After</span> One Bun process (<code>Bun.build</code> + Nitro 3 + HMR) with PostgreSQL queues, durable workflows, auth, OpenAPI 3.2.1, and live ops built in.</p>
+      </article>
+    </div>
+
+    <div class="cmp-wrap">
+      <h3 class="sub-h3">Honest comparison</h3>
+      <p class="sub-note">If you already know a mature stack and have custom standards dialed in, keep using it. Fellow wins when you want guardrails built in—and we are transparent about where older ecosystems still lead.</p>
+      <div class="cmp-scroll">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th scope="col">Criteria</th>
+              <th scope="col" class="cmp-fellow">Fellow Framework</th>
+              <th scope="col">DIY stack + AI agents</th>
+              <th scope="col">Traditional meta-framework</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Agent tooling</th>
+              <td class="cmp-fellow">Built-in JSON CLI, stable exit codes, Evidence Reports, {{mcpToolCount}} MCP tools</td>
+              <td>Custom prompts &amp; scripts maintained by hand</td>
+              <td>Third-party plugins or bolt-on docs MCP</td>
+            </tr>
+            <tr>
+              <th scope="row">Tenant isolation</th>
+              <td class="cmp-fellow">Scoped queries + forced PostgreSQL RLS verified by <code>fellow doctor</code></td>
+              <td>Manual checks per query</td>
+              <td>Manual or external SaaS add-on</td>
+            </tr>
+            <tr>
+              <th scope="row">High-risk approvals</th>
+              <td class="cmp-fellow"><code>fellow approve</code> blocked from MCP &amp; <code>--json</code></td>
+              <td>Up to shell permissions &amp; hope</td>
+              <td>None built in</td>
+            </tr>
+            <tr>
+              <th scope="row">Runtime &amp; bundler</th>
+              <td class="cmp-fellow">1 Bun process (no Node.js, no Vite)</td>
+              <td>Multiple tools &amp; configs</td>
+              <td>Node.js + bundler + separate workers</td>
+            </tr>
+            <tr>
+              <th scope="row">Ecosystem maturity</th>
+              <td class="cmp-fellow">Pre-1.0 alpha (<code>{{version}}</code>); small community</td>
+              <td>Huge npm ecosystem</td>
+              <td>Mature plugins, courses &amp; hiring pool</td>
+            </tr>
+            <tr>
+              <th scope="row">License &amp; lock-in</th>
+              <td class="cmp-fellow">MIT; plain PostgreSQL, Nitro 3 &amp; Zod 4</td>
+              <td>MIT; owned glue code</td>
+              <td>Mostly MIT; tighter framework conventions</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <ul class="hs-links mono" aria-label="Machine-readable endpoints">
-        <li><a href="/llms.txt">llms.txt</a></li>
-        <li><a href="/llms-full.txt">llms-full.txt</a></li>
-        <li><a href="/index.md">index.md</a></li>
-        <li><a href="/mcp.json">mcp.json</a></li>
-        <li><span class="webmcp-flag" data-webmcp-flag>WebMCP</span></li>
-      </ul>
+    </div>
+
+    <div class="usecases">
+      <h3 class="sub-h3">Four concrete starting points</h3>
+      <div class="uc-grid">
+        <a class="uc-card" href="/docs/tenancy">
+          <span class="uc-pill mono">--template saas</span>
+          <h4>Multi-tenant B2B SaaS</h4>
+          <p>Auth, roles, isolated tenants, queues, durable workflows, audit hash chain, and live ops dashboard ready on day one.</p>
+        </a>
+        <a class="uc-card" href="/docs/routes">
+          <span class="uc-pill mono">--template api</span>
+          <h4>Typed Headless API</h4>
+          <p>Nitro 3 + Zod 4 contracts, OpenAPI 3.2.1, API keys, and rate limits for mobile apps, partners, or external SPAs.</p>
+        </a>
+        <a class="uc-card" href="/docs/vue">
+          <span class="uc-pill mono">--template web</span>
+          <h4>Full-stack Web App</h4>
+          <p>Vue 3 or React 19 over Inertia v3 with opt-in SSR hydration, forms, and typed clients in one Bun process.</p>
+        </a>
+        <a class="uc-card" href="/docs/astro">
+          <span class="uc-pill mono">--template astro</span>
+          <h4>Version-locked Docs Site</h4>
+          <p>Docs generated straight from your package, plus <code>/llms.txt</code>, <code>/docs.json</code>, and optional <code>/mcp</code>. This site is the live reference.</p>
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ TWO READERS ============ -->
-<section id="readers" class="section" aria-labelledby="readers-title">
+<!-- ============ UNDER THE HOOD DIVIDER ============ -->
+<section id="hood" class="hood-banner" aria-labelledby="hood-title">
   <div class="wrap">
-    <p class="eyebrow mono">01 — Two readers</p>
-    <h2 id="readers-title">This page has two readers.</h2>
-    <p class="section-lede">You, and the agent working with you. Both get the same facts, each in the shape it reads best. Nothing here is hidden from either of you.</p>
-
-    <div class="readers-grid">
-      <ol class="endpoints">
-        <li>
-          <a href="/llms.txt" class="ep-path mono">/llms.txt</a>
-          <p>The index. Where an agent starts.</p>
-        </li>
-        <li>
-          <a href="/llms-full.txt" class="ep-path mono">/llms-full.txt</a>
-          <p>The whole site as one Markdown file, with stable section titles to cite.</p>
-        </li>
-        <li>
-          <a href="/index.md" class="ep-path mono">/index.md</a>
-          <p>This page without the HTML. Advertised in the <span class="mono">Link</span> header and <span class="mono">&lt;link rel="alternate"&gt;</span>.</p>
-        </li>
-        <li>
-          <span class="ep-path mono">/mcp</span>
-          <p>A public, read-only MCP server for these docs (Streamable HTTP): <span class="mono">claude mcp add --transport http fellow-docs https://fellow.run/mcp</span></p>
-        </li>
-        <li>
-          <a href="/mcp.json" class="ep-path mono">/mcp.json</a>
-          <p>Client config for the docs server and for <span class="mono">bun fellow mcp</span>, the server inside every Fellow project (new projects ship it as <span class="mono">.mcp.json</span>).</p>
-        </li>
-        <li>
-          <span class="ep-path mono">document.modelContext</span>
-          <p>Seven read-only tools for browser agents, registered by this page with <span class="mono">@fellowframework/ask</span>: the same ones <span class="mono">/mcp</span> serves.</p>
-        </li>
-      </ol>
-
-      <div class="probe" aria-labelledby="probe-title">
-        <div class="probe-head">
-          <h3 id="probe-title">Your browser, right now</h3>
-          <span class="mono probe-sub">checked on this device</span>
-        </div>
-        <ul class="probe-list" data-probe>
-          <li data-cap="webmcp"><span class="cap-name">WebMCP</span><span class="mono cap-api">document.modelContext</span><span class="chip" data-state="checking">checking</span></li>
-          <li data-cap="prompt"><span class="cap-name">Prompt API</span><span class="mono cap-api">LanguageModel</span><span class="chip" data-state="checking">checking</span></li>
-          <li data-cap="translator"><span class="cap-name">Translator</span><span class="mono cap-api">Translator</span><span class="chip" data-state="checking">checking</span></li>
-          <li data-cap="summarizer"><span class="cap-name">Summarizer</span><span class="mono cap-api">Summarizer</span><span class="chip" data-state="checking">checking</span></li>
-          <li data-cap="detector"><span class="cap-name">Language Detector</span><span class="mono cap-api">LanguageDetector</span><span class="chip" data-state="checking">checking</span></li>
-        </ul>
-        <p class="probe-note">Where your browser has these built-in AI features, this page uses them on your device. Where it doesn't, everything still works without them.</p>
-        <button class="btn btn-small" type="button" data-lens-toggle aria-pressed="false" data-look>See what your agent sees</button>
-      </div>
-    </div>
+    <p class="eyebrow mono">Under the hood — for engineers &amp; skeptics</p>
+    <h2 id="hood-title">Every number, contract, and endpoint—open to inspect.</h2>
+    <p class="hood-lede">No hand-waving. Below is the exact engineering cycle, exit-code API, MCP server, route contract, live browser capability probe, and current pre-1.0 limitations.</p>
+    <ul class="facts facts-top">
+      <li><span class="fact-n">{{validatorRuleCount}}</span><span>architecture rules with stable ids, file, line and a suggested fix</span></li>
+      <li><span class="fact-n">{{mcpToolCount}}</span><span>project MCP tools, and none of them can approve anything</span></li>
+      <li><span class="fact-n">2</span><span>layers of tenant isolation: scoped queries and forced RLS</span></li>
+      <li><span class="fact-n">1</span><span>Bun process for client build, Nitro server and HMR. No Vite, no Node</span></li>
+    </ul>
   </div>
 </section>
 
 <!-- ============ CYCLE ============ -->
 <section id="cycle" class="section section-light" aria-labelledby="cycle-title">
   <div class="wrap">
-    <p class="eyebrow mono">02 — The cycle</p>
+    <p class="eyebrow mono">03 — The cycle</p>
     <h2 id="cycle-title">One cycle. Six commands.<br>No guesswork.</h2>
     <p class="section-lede">An agent operates the same engineering cycle a careful person would. Each step is a command with JSON output and a stable exit code, and the same steps are offered over MCP.</p>
 
@@ -234,7 +370,7 @@
 <section id="protocol" class="section" aria-labelledby="protocol-title">
   <div class="wrap protocol-grid">
     <div>
-      <p class="eyebrow mono">03 — Protocol</p>
+      <p class="eyebrow mono">04 — Protocol</p>
       <h2 id="protocol-title">Agents propose.<br>People approve.</h2>
       <p class="section-lede">Exit codes and diagnostic ids are public API. They are never renumbered, so an agent can branch on them today and next year.</p>
 
@@ -264,7 +400,7 @@
 <!-- ============ CONTRACTS ============ -->
 <section id="contracts" class="section section-deep" aria-labelledby="contracts-title">
   <div class="wrap">
-    <p class="eyebrow mono">04 — Contracts</p>
+    <p class="eyebrow mono">05 — Contracts</p>
     <h2 id="contracts-title">One contract. No second source of truth.</h2>
     <p class="section-lede">A route declares who may call it, for which tenant, with what input and output. The pipeline enforces it, Nitro routes it, and OpenAPI 3.2.1, JSON Schema and the typed client come from the same file.</p>
 
@@ -296,13 +432,6 @@
       </ul>
     </div>
 
-    <ul class="facts">
-      <li><span class="fact-n">{{validatorRuleCount}}</span><span>architecture rules with stable ids, file, line and a suggested fix</span></li>
-      <li><span class="fact-n">{{mcpToolCount}}</span><span>MCP tools, and none of them can approve anything</span></li>
-      <li><span class="fact-n">2</span><span>layers of tenant isolation: scoped queries and forced RLS</span></li>
-      <li><span class="fact-n">1</span><span>Bun process for client build, Nitro server and HMR. No Vite, no Node</span></li>
-    </ul>
-
     <form class="slice" id="slice" toolname="fellow_plan_resource" tooldescription="Plans a Fellow vertical slice. Returns the exact fellow make:resource commands (dry run first) and the files it generates. Nothing is written." data-look>
       <div class="slice-head">
         <h3>Plan a vertical slice</h3>
@@ -324,11 +453,80 @@
   </div>
 </section>
 
+<!-- ============ TWO READERS ============ -->
+<section id="readers" class="section" aria-labelledby="readers-title">
+  <div class="wrap">
+    <p class="eyebrow mono">06 — Two readers</p>
+    <h2 id="readers-title">This page has two readers.</h2>
+    <p class="section-lede">You, and the agent working with you. Both get the same facts, each in the shape it reads best. Nothing here is hidden from either of you.</p>
+
+    <div class="handshake">
+      <div class="hs-cmd mono">
+        <span class="hs-prompt" aria-hidden="true">$</span>
+        <code id="hs-code">curl -s https://fellow.run/llms.txt</code>
+        <button class="copy" type="button" data-copy="#hs-code" aria-label="Copy command">Copy</button>
+      </div>
+      <ul class="hs-links mono" aria-label="Machine-readable endpoints">
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/llms-full.txt">llms-full.txt</a></li>
+        <li><a href="/index.md">index.md</a></li>
+        <li><a href="/mcp.json">mcp.json</a></li>
+        <li><span class="webmcp-flag" data-webmcp-flag>WebMCP</span></li>
+      </ul>
+    </div>
+
+    <div class="readers-grid">
+      <ol class="endpoints">
+        <li>
+          <a href="/llms.txt" class="ep-path mono">/llms.txt</a>
+          <p>The index. Where an agent starts.</p>
+        </li>
+        <li>
+          <a href="/llms-full.txt" class="ep-path mono">/llms-full.txt</a>
+          <p>The whole site as one Markdown file, with stable section titles to cite.</p>
+        </li>
+        <li>
+          <a href="/index.md" class="ep-path mono">/index.md</a>
+          <p>This page without the HTML. Advertised in the <span class="mono">Link</span> header and <span class="mono">&lt;link rel="alternate"&gt;</span>.</p>
+        </li>
+        <li>
+          <span class="ep-path mono">/mcp</span>
+          <p>A public, read-only MCP server for these docs (Streamable HTTP): <span class="mono">claude mcp add --transport http fellow-docs https://fellow.run/mcp</span></p>
+        </li>
+        <li>
+          <a href="/mcp.json" class="ep-path mono">/mcp.json</a>
+          <p>Client config for the docs server and for <span class="mono">bun fellow mcp</span>, the server inside every Fellow project (new projects ship it as <span class="mono">.mcp.json</span>).</p>
+        </li>
+        <li>
+          <span class="ep-path mono">document.modelContext</span>
+          <p>Seven read-only tools for browser agents, registered by this page with <span class="mono">@fellowframework/ask</span>: the same ones <span class="mono">/mcp</span> serves.</p>
+        </li>
+      </ol>
+
+      <div class="probe" aria-labelledby="probe-title">
+        <div class="probe-head">
+          <h3 id="probe-title">Your browser, right now</h3>
+          <span class="mono probe-sub">checked on this device</span>
+        </div>
+        <ul class="probe-list" data-probe>
+          <li data-cap="webmcp"><span class="cap-name">WebMCP</span><span class="mono cap-api">document.modelContext</span><span class="chip" data-state="checking">checking</span></li>
+          <li data-cap="prompt"><span class="cap-name">Prompt API</span><span class="mono cap-api">LanguageModel</span><span class="chip" data-state="checking">checking</span></li>
+          <li data-cap="translator"><span class="cap-name">Translator</span><span class="mono cap-api">Translator</span><span class="chip" data-state="checking">checking</span></li>
+          <li data-cap="summarizer"><span class="cap-name">Summarizer</span><span class="mono cap-api">Summarizer</span><span class="chip" data-state="checking">checking</span></li>
+          <li data-cap="detector"><span class="cap-name">Language Detector</span><span class="mono cap-api">LanguageDetector</span><span class="chip" data-state="checking">checking</span></li>
+        </ul>
+        <p class="probe-note">Where your browser has these built-in AI features, this page uses them on your device. Where it doesn't, everything still works without them.</p>
+        <button class="btn btn-small" type="button" data-lens-toggle aria-pressed="false" data-look>See what your agent sees</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ASK ============ -->
-<section id="ask" class="section" aria-labelledby="ask-title">
+<section id="ask" class="section section-deep" aria-labelledby="ask-title">
   <div class="wrap ask-grid">
     <div>
-      <p class="eyebrow mono">05 — Ask</p>
+      <p class="eyebrow mono">07 — Ask</p>
       <h2 id="ask-title">Ask the Fellows.<br>On your device.</h2>
       <p class="section-lede">In browsers with a built-in model, your question is answered right here, from <a href="/llms-full.txt">llms-full.txt</a>, without leaving your machine. Elsewhere you get the matching sections, word for word.</p>
       <div class="translate" data-translate hidden>
@@ -348,16 +546,16 @@
 </section>
 
 <!-- ============ STATUS ============ -->
-<section id="status" class="section section-deep" aria-labelledby="status-title">
+<section id="status" class="section" aria-labelledby="status-title">
   <div class="wrap">
-    <p class="eyebrow mono">06 — Status &amp; Roadmap</p>
+    <p class="eyebrow mono">08 — Status &amp; Roadmap</p>
     <h2 id="status-title">Countdown to 1.0.0 — March 13, 2027.</h2>
     <p class="section-lede">Save the date: <strong>Fellow Framework 1.0.0 Stable launches on March 13, 2027</strong>. Every pre-release from <code>{{version}}</code> onward sharpens the contracts, diagnostics, and agent workflow for launch day — follow the full countdown on the <a href="https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md">Roadmap</a>. Until 1.0.0, APIs, diagnostics and CLI output may still evolve.</p>
     <div class="status-grid">
       <div class="status-col">
         <h3><span class="sdot sdot-on" aria-hidden="true"></span>Works today</h3>
         <ul>
-          <li>Contract routes and pages (Vue 3 &amp; React 19 over Inertia v3 + SSR), typed client, OpenAPI 3.2.1</li>
+          <li>Contract routes and pages (Vue 3 &amp; React 19 over Inertia v3 + SSR, plus Astro via <code>@fellowframework/astro</code>), typed client, OpenAPI 3.2.1</li>
           <li>Two-layer multi-tenancy, audit hash chain, quotas, flags</li>
           <li>Modules: lifecycle, per-tenant activation, signed packages</li>
           <li>Queues, durable workflows, outbox events, cron, SSE, Web Ops Dashboard</li>
@@ -375,15 +573,71 @@
   </div>
 </section>
 
+<!-- ============ FAQ ============ -->
+<section id="faq" class="section section-deep" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow mono">09 — Frequently asked questions</p>
+      <h2 id="faq-title">Hard questions,<br>plain answers.</h2>
+      <p class="section-lede">No promises of magic autonomous coding. Here is where Fellow draws the line—and where the real trade-offs are.</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Can an AI agent delete my data, run destructive migrations, or deploy without me?</summary>
+        <div class="faq-a">
+          <p><strong>Not through Fellow's agent protocol.</strong> Destructive migrations, auth changes, entitlement changes, module publishing/uninstall, production deploys, cross-tenant operations, secrets, and backup restores all wait for <code>fellow approve</code>—which is never exposed over MCP or <code>--json</code> and binds each decision to a content digest.</p>
+          <p><strong>The honest limit:</strong> in software alone, <code>fellow approve</code> is a process control and audit trail, not a cryptographic barrier against an agent given unrestricted shell access. Keep production credentials off developer laptops and run untrusted agents in scoped containers or with terminal confirmation enabled.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Fellow is in alpha ({{version}}). Can I use it today, and what is missing?</summary>
+        <div class="faq-a">
+          <p>Yes for greenfield pilots, internal tools, and early products willing to follow upgrade notes. Fellow <strong>1.0.0 Stable targets March 13, 2027</strong>. Until then, APIs, diagnostics, and CLI output may evolve—we ship <code>fellow upgrade</code> codemods and list every item that is <a href="#status">not built yet</a> right on this page.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Bun only—no Node.js and no Vite. What's the catch and lock-in?</summary>
+        <div class="faq-a">
+          <p>Fellow requires Bun {{bunMinVersion}} or newer and PostgreSQL {{postgresVersion}} with a non-superuser role. Most standard TypeScript and JavaScript packages from npm work on Bun; Node-specific native addons may not. There is zero vendor lock-in: Fellow is MIT-licensed and builds on plain PostgreSQL, standard Nitro 3 routing, Zod 4 / Standard Schema, and Vue 3, React 19, or Astro.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Am I forced to use AI, or does Fellow send my code to your servers?</summary>
+        <div class="faq-a">
+          <p>No. Fellow requires no AI provider and assumes none—you can build with it purely by hand as a TypeScript framework, or pair it with whichever coding agent you already use. Your code stays on your machine. Even the Ask box on this page uses your browser's built-in on-device APIs against the static <code>/llms-full.txt</code> file.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Why not just use Next.js, Nuxt, or NestJS with a good CLAUDE.md?</summary>
+        <div class="faq-a">
+          <p>If your team already has a mature stack and custom lint rules working well, stay on it—those ecosystems are much larger today. Fellow is for teams tired of repeating rules in prose that agents still skip: architecture checks, compact JSON CLI output, forced PostgreSQL RLS, queues, workflows, and Evidence Reports ship wired together from day one.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What does Fellow cost?</summary>
+        <div class="faq-a">
+          <p>Nothing. Fellow Framework is free, open source, and MIT-licensed. You self-host on your own infrastructure with no per-seat fees, no usage meters, and no required cloud service.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ============ START ============ -->
 <section id="start" class="section start" aria-labelledby="start-title">
   <div class="wrap start-grid">
     <div>
-      <p class="eyebrow mono">07 — Start</p>
+      <p class="eyebrow mono">10 — Start</p>
       <h2 id="start-title">Start with a companion.</h2>
       <p class="section-lede">Fellow is on npm as <code>@fellowframework/*</code>. Bun {{bunMinVersion}} or newer and PostgreSQL {{postgresVersion}}, with a role that is not a superuser.</p>
       <div class="ctas">
-        <button class="btn btn-primary" type="button" data-copy-prompt data-look>Hand it to your agent</button>
+        <button class="btn btn-primary" type="button" data-copy-prompt data-look>Copy setup prompt</button>
         <a class="btn btn-ghost" href="/docs/getting-started">Getting started</a>
       </div>
     </div>

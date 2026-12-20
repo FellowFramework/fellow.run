@@ -3,6 +3,21 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.49 (2026-12-19)
+
+Built with Fellow Framework 1.0.0-alpha.56.
+
+### Changes
+
+- Refactored the `fellow.run` home page around two audiences and clearer conversion for undecided visitors:
+  - **Pain-first hero above the fold:** replaced the abstract slogan and tech-heavy kicker with *"Your AI writes code fast. Fellow keeps it safe."* and 3 concise human-readable benefits, plus a 1-line copyable CLI command for immediate syntax proof.
+  - **Single primary dropdown CTA (`Copy setup prompt ▾`)** with tailored prompts for Any agent, Claude Code, Cursor / Codex, Gemini CLI / Antigravity, ChatGPT / Web agent, and direct `/llms.txt` / `/mcp` URLs, plus a **collapsed-by-default prompt preview** (`<details>`) so visitors can inspect what they copy.
+  - **Progressive disclosure:** added a 3-step quick path (`#start-steps`) and moved `Two readers` / browser AI probe, protocol details, route contracts, and metrics below a clear **Under the hood** divider (`#hood`).
+  - **Before vs. After + honest comparison + 4 starting points (`#compare`):** contrasts bloated context, correction loops, tenant leaks, and toolchain sprawl, names pre-1.0 ecosystem trade-offs honestly, and links `saas`, `api`, `web`, and `astro`.
+  - **Objection-first FAQ (`#faq`) + `FAQPage` JSON-LD:** opens with `fellow approve` and its honest software-only shell limit, alpha maturity, Bun lock-in, AI/privacy stance, framework comparison, and MIT cost.
+  - Added Astro explicitly to the `Works today` bullet in Status & Roadmap and synced `content/index.md`, `content/llms-full.md`, and `src/scripts/lost.js`.
+  - Added cache-busting query strings (`?v=1.0.0-alpha.49`) to `site.css` and `landing.js`.
+
 ## 1.0.0-alpha.48 (2026-12-18)
 
 Built with Fellow Framework 1.0.0-alpha.56.

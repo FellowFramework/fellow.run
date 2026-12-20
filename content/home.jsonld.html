@@ -7,7 +7,7 @@
       "@id": "https://fellow.run/#site",
       "url": "https://fellow.run/",
       "name": "Fellow Framework",
-      "description": "AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end."
+      "description": "Your AI writes code fast. Fellow keeps it safe. Free, open-source TypeScript engineering platform on Bun, Nitro 3 and PostgreSQL with forced RLS, JSON CLI, MCP tools and human approvals."
     },
     {
       "@type": "SoftwareSourceCode",
@@ -18,9 +18,63 @@
       "programmingLanguage": "TypeScript",
       "runtimePlatform": "Bun",
       "version": "{{version}}",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-19",
       "license": "https://opensource.org/licenses/MIT",
       "author": { "@type": "Organization", "name": "Softagon Sistemas" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fellow.run/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can an AI agent delete my data, run destructive migrations, or deploy without me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not through Fellow's agent protocol. Destructive migrations, auth changes, entitlement changes, module publishing/uninstall, production deploys, cross-tenant operations, secrets, and backup restores all wait for fellow approve, which is never exposed over MCP or --json and binds each decision to a content digest. In software alone, fellow approve is a process control and audit trail, not a cryptographic barrier against an agent given unrestricted shell access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Fellow is in alpha ({{version}}). Can I use it today, and what is missing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for greenfield pilots, internal tools, and early products willing to follow upgrade notes. Fellow 1.0.0 Stable targets March 13, 2027. Until then, APIs, diagnostics, and CLI output may evolve; fellow upgrade ships codemods and the Not yet list is published openly on fellow.run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bun only—no Node.js and no Vite. What's the catch and lock-in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fellow requires Bun {{bunMinVersion}} or newer and PostgreSQL {{postgresVersion}} with a non-superuser role. Most standard TypeScript and JavaScript npm packages work on Bun, though Node-specific native addons may not. There is zero vendor lock-in: MIT license, plain PostgreSQL, standard Nitro 3 routing, Zod 4 / Standard Schema, and Vue 3, React 19, or Astro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Am I forced to use AI, or does Fellow send my code to your servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Fellow requires no AI provider and assumes none—you can build with it purely by hand as a TypeScript framework, or pair it with whichever coding agent you already use. Your code stays on your machine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why not just use Next.js, Nuxt, or NestJS with a good CLAUDE.md?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If your team already has a mature stack and custom lint rules working well, stay on it—those ecosystems are much larger today. Fellow is for teams tired of repeating rules in prose that agents still skip: architecture checks, compact JSON CLI output, forced PostgreSQL RLS, queues, workflows, and Evidence Reports ship wired together from day one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Fellow cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing. Fellow Framework is free, open source, and MIT-licensed. You self-host on your own infrastructure with no per-seat fees, no usage meters, and no required cloud service."
+          }
+        }
+      ]
     }
   ]
 }

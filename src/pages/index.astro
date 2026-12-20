@@ -10,15 +10,15 @@ import { fill } from '../lib/site'
 // The rest of its behaviour (agent view, capability probe, the characters' eyes) is public/assets/landing.js.
 ---
 <Base
-  title="Fellow Framework — Never build alone."
-  description="Fellow is the AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end. Every command speaks JSON, every change carries evidence, and the risky ones wait for a person."
+  title="Fellow Framework — Your AI writes code fast. Fellow keeps it safe."
+  description="Stop AI coding agents from drifting into broken patterns, bloated token bills, and risky database shortcuts. Free, MIT-licensed TypeScript platform on Bun, Nitro 3 and PostgreSQL with forced RLS, JSON CLI, MCP tools and human approvals."
   path="/"
   markdown="/index.md"
   type="website"
   lens
 >
   <Fragment slot="head" set:html={fill(jsonld)} />
-  <script slot="head" is:inline src="/assets/landing.js" defer></script>
+  <script slot="head" is:inline src="/assets/landing.js?v=1.0.0-alpha.49" defer></script>
   <Fragment set:html={fill(home)} />
   <script>
     import '../scripts/home-agent'
