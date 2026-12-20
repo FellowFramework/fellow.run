@@ -3,6 +3,31 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.53 (2026-12-20)
+
+Built with Fellow Framework 1.0.0-alpha.57.
+
+### Changes
+
+- Upgraded `@fellowframework/core`, `@fellowframework/astro`, `@fellowframework/ask`, and `@fellowframework/cli` to `1.0.0-alpha.57`: docs now reflect Bun AoT as the default delivery profile (`fellow build`, Stack Advisor `aot-binary`, updated `deployment.md`, `operations.md`, `services.md`, `cli.md`, `upgrading.md`, and new [ADR 0046](/docs/adr/0046-bun-aot-default-delivery)).
+
+## 1.0.0-alpha.52 (2026-12-20)
+
+Built with Fellow Framework 1.0.0-alpha.56.
+
+### Changes
+
+- Registered the official X account (`https://x.com/FellowFramework`) across the footer (`rel="me noopener"`), `content/index.md`, `content/llms.md`, and structured data (`sameAs` on `Organization` and `SoftwareSourceCode`).
+- Added full X/Open Graph metadata (`og:site_name`, `twitter:site`, `twitter:creator`, `twitter:title`, `twitter:description`, `twitter:image:alt`) and sharpened the home page title, meta description, and JSON-LD `keywords` for AI-agent-first framework search intent.
+
+## 1.0.0-alpha.51 (2026-12-19)
+
+Built with Fellow Framework 1.0.0-alpha.56.
+
+### Changes
+
+- Moved the hero kicker and `<h1>` back across the full top row (`grid-column: 1 / -1`) so the Fellows rise right up beside the body copy with no empty void above them, and fixed the split CTA button (`Copy setup prompt ▾`) CSS specificity so it renders as one seamless pill (`?v=1.0.0-alpha.51`).
+
 ## 1.0.0-alpha.50 (2026-12-19)
 
 Built with Fellow Framework 1.0.0-alpha.56.
