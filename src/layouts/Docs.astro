@@ -12,6 +12,13 @@ interface Props {
 }
 const { title, description, current, headings = [] } = Astro.props
 const groups = grouped(await docs())
+// In the top bar on wide screens, inside the Menu on narrow ones.
+const siteLinks = [
+  { label: 'Blog', href: '/blog' },
+  { label: 'llms.txt', href: '/llms.txt' },
+  { label: 'npm', href: 'https://www.npmjs.com/package/@fellowframework/core', rel: 'noopener' },
+  { label: 'GitHub', href: REPOSITORY, rel: 'noopener' },
+]
 const path = current ? `/docs/${current}` : '/docs'
 const crumb = (position: number, name: string, item: string) => ({ '@type': 'ListItem', position, name, item: new URL(item, Astro.site).href })
 const breadcrumbs = {
@@ -34,10 +41,7 @@ const breadcrumbs = {
             <span>Ask docs</span>
             <kbd class="mono">⌘K</kbd>
           </button>
-          <a class="docs-link" href="/blog">Blog</a>
-          <a class="docs-link" href="/llms.txt">llms.txt</a>
-          <a class="docs-link" href="https://www.npmjs.com/package/@fellowframework/core" rel="noopener">npm</a>
-          <a class="docs-link" href={REPOSITORY} rel="noopener">GitHub</a>
+          {siteLinks.map((link) => <a class="docs-link" href={link.href} rel={link.rel}>{link.label}</a>)}
           <button class="docs-menu" type="button" aria-controls="docs-nav" aria-expanded="false" data-docs-menu>Menu</button>
         </div>
       </div>
@@ -46,6 +50,7 @@ const breadcrumbs = {
       <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
         <label class="docs-filter"><span class="sr-only">Filter the documentation</span><input type="search" placeholder="Filter docs (e.g. postgresql 19, pgvector)…" autocomplete="off" data-docs-filter></label>
         <button class="docs-ask-inline" type="button" data-docs-ask-open data-docs-ask-from-filter>Ask the Fellows on device…</button>
+        <p class="docs-site">{siteLinks.map((link) => <a href={link.href} rel={link.rel}>{link.label}</a>)}</p>
         <a class="docs-home" href="/docs" aria-current={current ? undefined : 'page'}>Overview</a>
         {groups.map((group) => (
           <section class="docs-group">

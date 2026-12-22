@@ -14,6 +14,7 @@ html{color-scheme:dark}
 .docs-nav{border-right:1px solid rgba(37,49,74,.6);padding-right:20px}
 .docs-filter input{width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--cloud);font:14px var(--sans)}
 .docs-filter input::placeholder{color:var(--slate)}
+.docs-site{display:none}
 .docs-home{display:block;margin:18px 0 4px;padding:6px 10px;border-radius:8px;color:var(--cloud);text-decoration:none;font-weight:600;font-size:14px}
 .docs-group h2{margin:22px 0 6px;padding:0 10px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
 .docs-group ul{list-style:none;margin:0;padding:0}
@@ -108,12 +109,19 @@ html{color-scheme:dark}
   .docs-top .brand span{display:none}
   .docs-link{display:none}
   .docs-menu{display:inline-flex;align-items:center}
+  .docs-ask-btn kbd{display:none}
   .docs-grid{display:block;padding:0 16px}
   .docs-nav{display:none;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:16px 0 20px}
   .docs-nav.is-open{display:block}
+  .docs-site{display:flex;flex-wrap:wrap;gap:0 20px;margin:12px 0 0;padding:0 10px}
+  .docs-site a{padding:10px 0;color:var(--cloud);text-decoration:none;font-size:15px}
   .docs-main{padding-top:24px}
   .docs-pager{grid-template-columns:1fr}
   .docs-pager-link.is-next{text-align:left}
+}
+/* The version, Ask docs and Menu do not fit side by side on a phone; the blog, without Ask docs, keeps it. */
+@media (max-width:440px){
+  .docs .docs-version{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .docs-copy,.docs-fronts a,.docs-cards a{transition:none}

@@ -41,3 +41,12 @@
 @media (max-width: 680px) {
   .blog-wrap { padding: 28px 16px 64px; }
 }
+
+/* Same width as the documentation's own Menu button (docs.css). */
+@media (max-width: 820px) {
+  .blog-menu { margin-left: auto; }
+  .docs-row .blog-links { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 8px 16px 16px; gap: 0; flex-direction: column; align-items: stretch; background: var(--midnight); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .6); }
+  .docs-row .blog-links.is-open { display: flex; }
+  .blog-links .docs-link { display: block; padding: 12px 0; font-size: 16px; color: var(--cloud); }
+  .blog-links .docs-link + .docs-link { border-top: 1px solid rgba(37, 49, 74, .6); }
+}

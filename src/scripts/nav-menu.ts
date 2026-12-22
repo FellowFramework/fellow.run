@@ -1,4 +1,5 @@
-// The home page's section links on narrow screens: the same <nav> as on wide ones, opened by the Menu button.
+// The top links of the home page and the blog on narrow screens: the same <nav> as on wide ones, opened by the
+// Menu button.
 // It closes when a link is followed, on Escape and on a press outside it.
 const menu = document.querySelector<HTMLButtonElement>('[data-nav-menu]')
 const links = document.querySelector<HTMLElement>('#nav-links')

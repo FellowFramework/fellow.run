@@ -2,9 +2,9 @@
 import '../../styles/docs.css'
 import '../../styles/blog.css'
 import { render } from 'astro:content'
+import BlogTop from '../../components/BlogTop.astro'
 import Base from '../../layouts/Base.astro'
 import { blogPosts, formatPostDate, readingMinutes, type BlogEntry } from '../../lib/blog'
-import { REPOSITORY, version } from '../../lib/site'
 
 export async function getStaticPaths() {
   return (await blogPosts()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }))
@@ -69,18 +69,7 @@ const faqLd = entry.data.faq.length
 
   <div class="blog-shell">
     <a class="skip" href="#main">Skip to content</a>
-    <header class="nav docs-top">
-      <div class="docs-row">
-        <a class="brand" href="/" aria-label="Fellow, home"><img src="/assets/img/mark.svg" alt="" width="34" height="34"><span>Fellow</span></a>
-        <a class="docs-crumb" href="/blog">Blog</a>
-        <span class="pill mono docs-version">{version}</span>
-        <div class="nav-actions">
-          <a class="docs-link" href="/docs">Docs</a>
-          <a class="docs-link" href="/llms.txt">llms.txt</a>
-          <a class="docs-link" href={REPOSITORY} rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </header>
+    <BlogTop />
 
     <main id="main" class="blog-wrap">
       <a class="blog-back" href="/blog">← All blog posts</a>

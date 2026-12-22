@@ -3,6 +3,17 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.59 (2026-12-22)
+
+Built with Fellow Framework 1.0.0-alpha.58.
+
+### Fixed
+
+- The blog has a Menu button on narrow screens (up to 820px wide), where its links to the documentation, `llms.txt` and GitHub were hidden.
+- The Menu of the documentation on narrow screens includes the links of its top bar: Blog, `llms.txt`, npm and GitHub.
+- The top bar of the documentation fits phones: it was wider than the screen and cut the Menu button off.
+- The closed agent view no longer casts a shadow on the right edge of the home page.
+
 ## 1.0.0-alpha.58 (2026-12-22)
 
 Built with Fellow Framework 1.0.0-alpha.58.

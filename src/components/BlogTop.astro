@@ -1,0 +1,26 @@
+---
+import { REPOSITORY, version } from '../lib/site'
+
+interface Props {
+  /** The blog index itself, not one of its posts. */
+  index?: boolean
+}
+const { index = false } = Astro.props
+---
+<header class="nav docs-top">
+  <div class="docs-row">
+    <a class="brand" href="/" aria-label="Fellow, home"><img src="/assets/img/mark.svg" alt="" width="34" height="34"><span>Fellow</span></a>
+    <a class="docs-crumb" href="/blog" aria-current={index ? 'page' : undefined}>Blog</a>
+    <span class="pill mono docs-version">{version}</span>
+    <button class="docs-menu blog-menu" type="button" aria-controls="nav-links" aria-expanded="false" data-nav-menu>Menu</button>
+    <nav class="nav-actions blog-links" id="nav-links" aria-label="Site">
+      <a class="docs-link" href="/docs">Docs</a>
+      <a class="docs-link" href="/llms.txt">llms.txt</a>
+      <a class="docs-link" href={REPOSITORY} rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import '../scripts/nav-menu'
+</script>
