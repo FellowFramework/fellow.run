@@ -31,6 +31,8 @@ a:hover{color:#5BD6F0}
 .nav-links{display:flex;gap:24px;margin-left:12px}
 .nav-links a{color:var(--muted);text-decoration:none;font-size:15px}
 .nav-links a:hover{color:var(--cloud)}
+.nav-menu{display:none;order:1;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--cloud);font:600 14px var(--sans);cursor:pointer}
+.nav-menu:hover,.nav-menu[aria-expanded="true"]{background:var(--surface)}
 .nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
 .gh{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--cloud)}
 .gh:hover{background:var(--surface);color:var(--cloud)}
@@ -342,7 +344,12 @@ html[data-lens="agent"] main{filter:saturate(.6) brightness(.72);transition:filt
 
 /* ---------- responsive ---------- */
 @media (max-width:1060px){
-  .nav-links{display:none}
+  .nav-row{gap:10px}
+  .nav-menu{display:inline-flex;align-items:center}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:8px 28px 16px;gap:0;flex-direction:column;max-height:calc(100dvh - 68px);overflow-y:auto;background:var(--midnight);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(0,0,0,.6)}
+  .nav-links.is-open{display:flex}
+  .nav-links a{padding:12px 0;font-size:16px;color:var(--cloud)}
+  .nav-links a+a{border-top:1px solid rgba(37,49,74,.6)}
   .readers-grid,.protocol-grid,.contract-grid,.ask-grid,.start-grid,.faq-grid{grid-template-columns:1fr}
   .three-steps{grid-template-columns:1fr}
   .bva-grid{grid-template-columns:1fr}
@@ -357,6 +364,7 @@ html[data-lens="agent"] main{filter:saturate(.6) brightness(.72);transition:filt
 }
 @media (max-width:760px){
   .wrap{padding:0 18px}
+  .nav-links{padding:8px 18px 16px}
   .hero{padding:32px 0 40px}
   .hero-grid{grid-template-columns:1fr;grid-template-rows:auto}
   .hero-head,.hero-copy,.duo{grid-column:1;grid-row:auto}
@@ -378,6 +386,9 @@ html[data-lens="agent"] main{filter:saturate(.6) brightness(.72);transition:filt
   .footer-links{gap:40px}
   .probe-list li{grid-template-columns:1fr auto}
   .cap-api{display:none}
+}
+@media (max-width:340px){
+  .brand:has(+ .nav-menu) span{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important}
