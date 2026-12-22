@@ -30,7 +30,7 @@
 .blog-card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); transition: border-color .15s ease; }
 .blog-card:hover { border-color: var(--cyan); }
 .blog-card a { display: block; text-decoration: none; color: inherit; }
-.blog-card-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+.blog-card-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
 .blog-card-body { padding: 20px 22px 22px; }
 .blog-card h2 { font: 700 22px/1.25 var(--display); color: var(--cloud); margin: 10px 0 8px; }
 .blog-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }

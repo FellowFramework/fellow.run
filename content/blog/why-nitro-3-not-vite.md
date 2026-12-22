@@ -6,6 +6,10 @@ shortAnswer: "Fellow is a full-stack TypeScript framework on Bun 1.5, Nitro 3, T
 publishedAt: "2026-12-22"
 author: "Hermes Alves"
 status: "engineering"
+image: "/assets/img/blog/nitro-vs-vite-one-process.webp"
+imageAlt: "A tangle of gray machines joined by knotted hoses on the left; on the right, a single solid block labeled One Process, with the Builder resting an arm on it and the Explorer between them."
+imageCaption: "Many processes to reconcile, or one to understand."
+socialImage: "/assets/img/blog/nitro-vs-vite-social.jpg"
 tags: ["bun", "nitro", "vite", "typescript", "postgresql", "ai-agents", "architecture"]
 faq:
   - q: "Does Fellow really run without Node.js?"
@@ -46,6 +50,11 @@ Nitro 3 is still a release candidate, and we say so plainly in the [dependencies
 
 ## So how do Vue and React build without Vite?
 
+<figure>
+<img src="/assets/img/blog/nitro-vs-vite-inside-bun.webp" alt="Cutaway of a single block with four chambers labeled Build, Serve, Render and Ship, joined by one continuous ribbon, with the two Fellow characters on either side." width="1600" height="900" loading="lazy" decoding="async">
+<figcaption>Build, serve, render and ship happen inside the same Bun process. Nothing is handed over to another runtime.</figcaption>
+</figure>
+
 With Bun itself. The package `@fellowframework/build` owns the toolchain, and everything runs inside the one Bun process:
 
 - **Client bundles** come from a single `Bun.build`, with code splitting and hashed names. Vue single-file components compile through `@vue/compiler-sfc` in a Bun plugin. React `.tsx` just works.
@@ -56,6 +65,11 @@ With Bun itself. The package `@fellowframework/build` owns the toolchain, and ev
 Nothing here is a reimplementation of Vite for sport. Bun and Nitro already covered everything Vite did for Fellow: the SFC pipeline, CSS, the client build, server rendering, HMR and the dev server. Keeping Vite after that would have meant keeping Node, a second config surface and a second mental model, in exchange for nothing.
 
 ## The payoff: Bun 1.5 AoT as the default delivery
+
+<figure>
+<img src="/assets/img/blog/nitro-vs-vite-aot-size.webp" alt="The Explorer strains to push a large gray block marked 155 MB while the Builder holds up an amber block marked 80 MB, about half its volume." width="1600" height="900" loading="lazy" decoding="async">
+<figcaption>The same example application: a 155 MB JIT executable and an 80 MB ahead-of-time one.</figcaption>
+</figure>
 
 This is where the stack stops being a preference and becomes a measurable advantage.
 
@@ -73,6 +87,11 @@ We publish the throughput number too, because honesty is part of the product. Ao
 Try doing that with a Node plus Vite stack. You would ship a runtime, a `node_modules` tree, a build output directory and a process manager, and call it deployment. Fellow ships one executable and a folder of static assets.
 
 ## Why PostgreSQL 19 completes the picture
+
+<figure>
+<img src="/assets/img/blog/nitro-vs-vite-one-database.webp" alt="One database tower with rings labeled Queues, Cache, Workflows and Vectors, and in front of it cyan, amber and coral spheres kept in separate compartments." width="1600" height="900" loading="lazy" decoding="async">
+<figcaption>One database does the work of four services, and row-level security keeps each tenant in its own compartment.</figcaption>
+</figure>
 
 One process is only half the simplification. The other half is one database doing the work that usually needs four services.
 
@@ -92,6 +111,11 @@ A stack decision with no costs is marketing. Here are ours:
 We accept those costs because the alternative cost is worse for our reader: a stack so wide that neither the person nor their agent can see all of it at once.
 
 ## The real reason: agents read stacks, not features
+
+<figure>
+<img src="/assets/img/blog/nitro-vs-vite-agent-stack.webp" alt="A gray maze on the left; on the right, a stack of four slabs labeled PostgreSQL 19, TypeScript 7.1, Nitro 3 and Bun 1.5, which the Explorer takes in at a glance." width="1600" height="900" loading="lazy" decoding="async">
+<figcaption>A maze has to be explored on every task. A short stack fits in the context window, and in your head.</figcaption>
+</figure>
 
 Here is the argument underneath all the others.
 

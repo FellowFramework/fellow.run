@@ -25,6 +25,10 @@ export const collections = {
       tags: z.array(z.string()).default([]),
       image: z.string().optional(),
       imageAlt: z.string().optional(),
+      /** Visible caption of the main image. Default: `imageAlt`. */
+      imageCaption: z.string().optional(),
+      /** JPEG or PNG for link previews, which do not all read WebP. Default: `image`. */
+      socialImage: z.string().optional(),
       faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     }),
   }),

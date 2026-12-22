@@ -61,7 +61,7 @@ const faqLd = entry.data.faq.length
   description={entry.data.description}
   path={path}
   type="article"
-  image={entry.data.image}
+  image={entry.data.socialImage ?? entry.data.image}
 >
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(articleLd)} />
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(breadcrumbLd)} />
@@ -108,11 +108,11 @@ const faqLd = entry.data.faq.length
             <img
               src={entry.data.image}
               alt={entry.data.imageAlt ?? entry.data.title}
-              width="1376"
-              height="768"
+              width="1600"
+              height="900"
               fetchpriority="high"
             />
-            {entry.data.imageAlt && <figcaption>{entry.data.imageAlt}</figcaption>}
+            {(entry.data.imageCaption ?? entry.data.imageAlt) && <figcaption>{entry.data.imageCaption ?? entry.data.imageAlt}</figcaption>}
           </figure>
         )}
 

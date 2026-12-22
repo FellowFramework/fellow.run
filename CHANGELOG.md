@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.56 (2026-12-22)
+
+Built with Fellow Framework 1.0.0-alpha.58.
+
+### Changes
+
+- Illustrated [Why Fellow Chose Nitro 3 and Not Vite](https://fellow.run/blog/why-nitro-3-not-vite) with five scenes of the Explorer and the Builder: one process, what happens inside it, AoT size, one database and a stack an agent can read. The first is also the card and the link preview.
+- Fixed the blog card image, which was stretched and cropped.
+- Posts accept `imageCaption` and `socialImage`, and the build check fails on a missing blog image.
+
 ## 1.0.0-alpha.55 (2026-12-22)
 
 Built with Fellow Framework 1.0.0-alpha.58.

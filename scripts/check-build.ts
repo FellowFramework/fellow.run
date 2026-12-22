@@ -74,6 +74,7 @@ for (const page of ['blog', ...posts.map((slug) => `blog/${slug}`)]) {
   if (!html.includes(`<link rel="canonical" href="https://fellow.run/${page}">`)) problems.push(`${page}.html: missing its own rel="canonical"`)
   if (!sitemap.includes(`<loc>https://fellow.run/${page}</loc>`)) problems.push(`sitemap.xml: /${page} is not listed`)
   if (page !== 'blog' && !html.includes('<fellow-comments')) problems.push(`${page}.html: missing <fellow-comments> element`)
+  for (const [, src] of html.matchAll(/<img[^>]*\ssrc="(\/[^"?]*)/g)) if (!existsSync(join(out, src!))) problems.push(`${page}.html: missing image ${src}`)
   for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
     const path = href!.replace(/\/$/, '')
     const candidates = path === '' ? ['index.html'] : [path, `${path}.html`]
