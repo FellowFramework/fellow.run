@@ -38,16 +38,22 @@ const ogImage = image ? new URL(image, Astro.site).href : 'https://fellow.run/as
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
+<meta property="og:site_name" content="Fellow Framework">
 <meta property="og:type" content={type}>
 <meta property="og:url" content={url}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:image" content={ogImage}>
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FellowFramework">
+<meta name="twitter:creator" content="@FellowFramework">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={ogImage}>
+<meta name="twitter:image:alt" content="Fellow Framework — AI-agent-first TypeScript framework on Bun, Nitro 3 and PostgreSQL">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=1.0.0-alpha.50">
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0-alpha.51">
 <slot name="head" />
 </head>
 <body class={bodyClass}>

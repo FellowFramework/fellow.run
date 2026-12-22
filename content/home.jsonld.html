@@ -7,20 +7,46 @@
       "@id": "https://fellow.run/#site",
       "url": "https://fellow.run/",
       "name": "Fellow Framework",
-      "description": "Your AI writes code fast. Fellow keeps it safe. Free, open-source TypeScript engineering platform on Bun, Nitro 3 and PostgreSQL with forced RLS, JSON CLI, MCP tools and human approvals."
+      "description": "AI-agent-first TypeScript framework on Bun, Nitro 3 and PostgreSQL with contracts, forced RLS, JSON CLI, MCP tools, WebMCP and human approvals.",
+      "publisher": { "@id": "https://fellow.run/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fellow.run/#org",
+      "name": "Fellow Framework",
+      "url": "https://fellow.run/",
+      "logo": "https://fellow.run/assets/img/favicon-512.png",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Softagon Sistemas",
+        "url": "https://softagon.com.br"
+      },
+      "sameAs": [
+        "https://x.com/FellowFramework",
+        "https://github.com/FellowFramework",
+        "https://github.com/FellowFramework/fellow",
+        "https://www.npmjs.com/org/fellowframework"
+      ]
     },
     {
       "@type": "SoftwareSourceCode",
       "@id": "https://fellow.run/#code",
       "name": "Fellow Framework",
-      "description": "AI-first engineering platform for modular, secure, multi-tenant applications. CLI with JSON output and stable exit codes, MCP server, Evidence Reports and human approvals.",
+      "alternateName": "Fellow",
+      "description": "AI-agent-first TypeScript framework for modular, secure, multi-tenant applications. Contracts, forced PostgreSQL RLS, CLI with JSON output and stable exit codes, MCP server, WebMCP, Evidence Reports and human approvals.",
+      "keywords": "AI-agent-first framework, AI agent framework, TypeScript framework, Bun, Nitro 3, PostgreSQL RLS, MCP server, WebMCP, multi-tenant SaaS, coding agents",
       "codeRepository": "https://github.com/FellowFramework/fellow",
+      "sameAs": [
+        "https://x.com/FellowFramework",
+        "https://github.com/FellowFramework/fellow",
+        "https://www.npmjs.com/org/fellowframework"
+      ],
       "programmingLanguage": "TypeScript",
       "runtimePlatform": "Bun",
       "version": "{{version}}",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "license": "https://opensource.org/licenses/MIT",
-      "author": { "@type": "Organization", "name": "Softagon Sistemas" }
+      "author": { "@id": "https://fellow.run/#org" }
     },
     {
       "@type": "FAQPage",

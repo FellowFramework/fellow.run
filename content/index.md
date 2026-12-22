@@ -6,7 +6,7 @@ AI coding agents drift into messy patterns, burn tokens scanning whole repos, an
 - **Safe by construction:** automated checks and database-enforced tenant isolation catch bugs before review.
 - **You approve risky changes:** destructive migrations, auth edits, secrets, and deploys stop for a person.
 
-Version {{version}} · **1.0.0 Stable launches March 13, 2027** (https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md) · MIT · Bun only · npm: `@fellowframework/*` · Docs: https://fellow.run/docs · https://github.com/FellowFramework/fellow
+Version {{version}} · **1.0.0 Stable launches March 13, 2027** (https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md) · MIT · Bun only · npm: `@fellowframework/*` · Docs: https://fellow.run/docs · GitHub: https://github.com/FellowFramework/fellow · X: https://x.com/FellowFramework
 
 ## Up and running in 3 steps
 
