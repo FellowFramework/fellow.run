@@ -22,6 +22,8 @@ Source: https://fellow.run/docs/versioning
 - **Save the date — Fellow Framework 1.0.0 Stable launches on March 13, 2027 (2027-03-13)!** Every pre-release on the countdown sharpens the contracts, diagnostics, and agent workflow for launch day. Follow the full roadmap: https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md
 - Requirements & supported versions: **Bun {{bunVersion}}** (no Node.js, no Vite), **PostgreSQL {{postgresVersion}}** (`postgres:19-alpine` or `pgvector/pgvector:pg19` with **`pgvector` 0.8+** for AI-native vector embeddings and HNSW search under forced RLS), `nitro@{{nitroVersion}}` (pinned), Vue 3 / React 19.3 (Inertia v3, opt-in SSR), Astro 7+ (`@fellowframework/astro`), Zod 4, and a PostgreSQL role that is not a superuser (`NOSUPERUSER NOBYPASSRLS`). Earlier PostgreSQL versions with `FORCE ROW LEVEL SECURITY` also work.
 
+Works today: optional hybrid semantic context search (`fellow context --semantic`, opt-in embeddings with lexical fallback) and pgvector `vectorSearch()` under forced RLS.
+
 Not built yet: {{notYetLower}}.
 
 ## The engineering cycle

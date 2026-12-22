@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.54 (2026-12-22)
+
+Built with Fellow Framework 1.0.0-alpha.58.
+
+### Fixed
+
+- The home page, `/index.md` and `/llms-full.txt` listed semantic search as not built, although it has shipped since Fellow 1.0.0-alpha.54. They now list it as working today: optional hybrid semantic context search (`fellow context --semantic`, opt-in embeddings with lexical fallback) and pgvector `vectorSearch()` under forced RLS. The "Not yet" list comes from the framework manifest, corrected in 1.0.0-alpha.58.
+- Upgraded `@fellowframework/core`, `@fellowframework/astro`, `@fellowframework/ask`, and `@fellowframework/cli` to `1.0.0-alpha.58`.
+
 ## 1.0.0-alpha.53 (2026-12-20)
 
 Built with Fellow Framework 1.0.0-alpha.57.

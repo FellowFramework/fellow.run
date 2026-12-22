@@ -60,7 +60,7 @@ The MCP server of an application (`fellow mcp`) offers {{mcpToolCount}} tools. I
 
 **Save the date: Fellow Framework 1.0.0 Stable launches on March 13, 2027!** Every release from {{version}} onward sharpens the contracts, diagnostics and agent workflow for launch day — follow the full countdown in the [Roadmap](https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md).
 
-Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, Vue 3, React 19 and Astro (`@fellowframework/astro`), templates ({{templates}}) with `--frontend vue|react`. Not yet: {{notYetLower}}.
+Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, Vue 3, React 19 and Astro (`@fellowframework/astro`), templates ({{templates}}) with `--frontend vue|react`, and optional hybrid semantic context search (`fellow context --semantic`, opt-in embeddings with lexical fallback) and pgvector `vectorSearch()` under forced RLS. Not yet: {{notYetLower}}.
 
 ## Frequently asked questions
 
