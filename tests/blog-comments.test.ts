@@ -26,15 +26,15 @@ afterAll(async () => {
   await closeDb()
 })
 
-test('Worker marks /blog and /blog/* as X-Robots-Tag: noindex, nofollow while keeping / and /docs/* indexable', async () => {
+test('Worker keeps /blog, /blog/*, / and /docs/* indexable', async () => {
   const assetsEnv = {
     ASSETS: { fetch: async () => new Response('<html><body>ok</body></html>', { headers: { 'content-type': 'text/html' } }) },
   }
   const blogIndex = await worker.fetch(new Request('https://fellow.run/blog'), assetsEnv)
-  expect(blogIndex.headers.get('x-robots-tag')).toBe('noindex, nofollow')
+  expect(blogIndex.headers.get('x-robots-tag')).toBeNull()
 
-  const blogPost = await worker.fetch(new Request('https://fellow.run/blog/fellow-key-concept'), assetsEnv)
-  expect(blogPost.headers.get('x-robots-tag')).toBe('noindex, nofollow')
+  const blogPost = await worker.fetch(new Request('https://fellow.run/blog/why-nitro-3-not-vite'), assetsEnv)
+  expect(blogPost.headers.get('x-robots-tag')).toBeNull()
 
   const home = await worker.fetch(new Request('https://fellow.run/'), assetsEnv)
   expect(home.headers.get('x-robots-tag')).toBeNull()
@@ -49,9 +49,9 @@ test('Worker proxy degrades cleanly before FELLOW_API_URL is configured', async 
   expect(sessionRes.headers.get('x-robots-tag')).toBe('noindex, nofollow')
   expect(await sessionRes.json()).toEqual({ authenticated: false, user: null, csrfToken: null, providers: [] })
 
-  const listRes = await handleBlogApi(new Request('https://fellow.run/api/comments?slug=fellow-key-concept'), {})
+  const listRes = await handleBlogApi(new Request('https://fellow.run/api/comments?slug=why-nitro-3-not-vite'), {})
   expect(listRes.status).toBe(200)
-  expect(await listRes.json()).toEqual({ slug: 'fellow-key-concept', comments: [] })
+  expect(await listRes.json()).toEqual({ slug: 'why-nitro-3-not-vite', comments: [] })
 
   const postRes = await handleBlogApi(new Request('https://fellow.run/api/comments', { method: 'POST' }), {})
   expect(postRes.status).toBe(503)
@@ -61,7 +61,7 @@ test('Worker proxy degrades cleanly before FELLOW_API_URL is configured', async 
 test('Worker proxy + Fellow API enforces proxy secret, OAuth PKCE, CSRF and comment CRUD', async () => {
   const usePostgres = Boolean(process.env.DATABASE_URL)
   const store = usePostgres ? createPostgresCommentStore() : createMemoryCommentStore()
-  const slug = usePostgres ? `test-${crypto.randomUUID().slice(0, 8)}` : 'fellow-key-concept'
+  const slug = usePostgres ? `test-${crypto.randomUUID().slice(0, 8)}` : 'why-nitro-3-not-vite'
 
   const api = createBlogApiApp({
     authSecret: SECRET,

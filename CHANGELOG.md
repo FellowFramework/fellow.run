@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.55 (2026-12-22)
+
+Built with Fellow Framework 1.0.0-alpha.58.
+
+### Changes
+
+- The blog is open: `/blog` and its posts are now indexable (own canonical, listed in `sitemap.xml`, no `X-Robots-Tag: noindex`) and linked from `llms.txt`.
+- First post: [Why Fellow Chose Nitro 3 and Not Vite](https://fellow.run/blog/why-nitro-3-not-vite).
+- The earlier concept post is no longer published. Unpublished posts now live in `content/drafts/`, and the build check fails if one is published.
+
 ## 1.0.0-alpha.54 (2026-12-22)
 
 Built with Fellow Framework 1.0.0-alpha.58.

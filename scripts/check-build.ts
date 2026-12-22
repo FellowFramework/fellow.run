@@ -3,7 +3,7 @@
 // at its own path (docs/vue.html, never docs/vue/index.html) and a Markdown file, with no broken internal link,
 // no unexpanded manifest placeholder, no external Google Fonts request, and every CLI/diagnostic/import reference
 // verified by `fellow docs:check`.
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseSections } from '@fellowframework/ask'
 import { docsTopics, frameworkManifest, frameworkVersion } from '@fellowframework/astro/docs'
@@ -32,7 +32,6 @@ for (const page of pages) {
 }
 for (const topic of topics) if (!existsSync(join(out, `docs/${topic.slug}.md`))) problems.push(`docs/${topic.slug}.md: missing`)
 const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8')
-if (sitemap.match(/<loc>/g)?.length !== pages.length) problems.push('sitemap.xml: it must list every HTML page and nothing else')
 for (const file of ['llms.txt', 'llms-full.txt', 'index.md', 'sitemap.xml', 'docs.json', 'mcp.json', '_headers', '404.html', 'assets/landing.js', 'assets/fonts/fonts.css']) {
   if (!existsSync(join(out, file))) problems.push(`${file}: missing`)
 }
@@ -59,25 +58,33 @@ if (listed.length !== topics.length) problems.push(`404.html: it suggests ${list
 if (!lost.includes('name="robots" content="noindex')) problems.push('404.html: it must not be indexed')
 if (!readFileSync(join(out, 'docs.html'), 'utf8').includes(frameworkVersion(root))) problems.push('docs.html: the framework version is not shown')
 
-// Pre-1.0 blog must stay strictly noindex and excluded from sitemap.xml, while / and /docs remain indexed.
-for (const blogPage of ['blog.html', 'blog/fellow-key-concept.html']) {
-  const file = join(out, blogPage)
+// The blog is public and indexed: every post in content/blog is a page with its own canonical and a sitemap entry.
+// Nothing from content/drafts may reach the build.
+const slugsIn = (dir: string) => (existsSync(join(root, dir)) ? readdirSync(join(root, dir)) : []).map((name) => name.replace(/\.md$/, ''))
+const posts = slugsIn('content/blog')
+for (const page of ['blog', ...posts.map((slug) => `blog/${slug}`)]) {
+  const file = join(out, `${page}.html`)
   if (!existsSync(file)) {
-    problems.push(`${blogPage}: missing`)
+    problems.push(`${page}.html: missing`)
     continue
   }
   const html = readFileSync(file, 'utf8')
-  if (!html.includes('<h1')) problems.push(`${blogPage}: no <h1> in the HTML`)
-  if (!html.includes('name="robots" content="noindex, nofollow"')) problems.push(`${blogPage}: must carry noindex, nofollow before 1.0`)
-  if (html.includes('rel="canonical"')) problems.push(`${blogPage}: noindex page must not declare rel="canonical"`)
-  if (blogPage.startsWith('blog/') && !html.includes('<fellow-comments')) problems.push(`${blogPage}: missing <fellow-comments> element`)
+  if (!html.includes('<h1')) problems.push(`${page}.html: no <h1> in the HTML`)
+  if (html.includes('name="robots" content="noindex')) problems.push(`${page}.html: must be indexable (found noindex)`)
+  if (!html.includes(`<link rel="canonical" href="https://fellow.run/${page}">`)) problems.push(`${page}.html: missing its own rel="canonical"`)
+  if (!sitemap.includes(`<loc>https://fellow.run/${page}</loc>`)) problems.push(`sitemap.xml: /${page} is not listed`)
+  if (page !== 'blog' && !html.includes('<fellow-comments')) problems.push(`${page}.html: missing <fellow-comments> element`)
   for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
     const path = href!.replace(/\/$/, '')
     const candidates = path === '' ? ['index.html'] : [path, `${path}.html`]
-    if (!candidates.some((candidate) => existsSync(join(out, candidate)))) problems.push(`${blogPage}: broken link ${href}`)
+    if (!candidates.some((candidate) => existsSync(join(out, candidate)))) problems.push(`${page}.html: broken link ${href}`)
   }
 }
-if (sitemap.includes('/blog')) problems.push('sitemap.xml: pre-1.0 blog URLs must not be listed in sitemap.xml')
+const blogIndex = readFileSync(join(out, 'blog.html'), 'utf8')
+for (const slug of slugsIn('content/drafts')) {
+  if (existsSync(join(out, `blog/${slug}.html`)) || blogIndex.includes(slug) || sitemap.includes(slug)) problems.push(`blog/${slug}: it is a draft and must not be published`)
+}
+if (sitemap.match(/<loc>/g)?.length !== pages.length + 1 + posts.length) problems.push('sitemap.xml: it must list every HTML page and nothing else')
 for (const indexed of ['index.html', 'docs.html']) {
   if (readFileSync(join(out, indexed), 'utf8').includes('name="robots" content="noindex')) {
     problems.push(`${indexed}: must remain indexable (found noindex)`)

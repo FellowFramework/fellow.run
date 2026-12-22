@@ -23,6 +23,7 @@ Any missing path answers HTTP 404 with a page that describes itself as JSON in `
 
 ## Optional
 
+- [Blog](https://fellow.run/blog): engineering notes, starting with [why Fellow chose Nitro 3 and not Vite](https://fellow.run/blog/why-nitro-3-not-vite)
 - [Changelog](https://github.com/FellowFramework/fellow/blob/main/CHANGELOG.md)
 - [Agent benchmark](https://github.com/FellowFramework/fellow/tree/main/benchmarks/agent)
 - [The case for Fellow (PDF, 19 slides)](https://fellow.run/presentations/fellow-framework-case-for-fellow.pdf): why agent-written code needs contracts, evidence and tenant isolation, with the Bun 1.5, Bun AoT and Nitro 3 issue trackers read in detail, and the honest limits. Also on [SlideShare](https://www.slideshare.net/slideshow/fellow-framework-safe-ai-written-code-on-bun-nitro-3-and-postgresql-rls/289606756)

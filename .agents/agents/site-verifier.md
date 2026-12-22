@@ -21,5 +21,5 @@ You are an independent read-only verifier for `fellow-run-site`. Never edit file
 2. Run `bun run build` (which also runs `scripts/check-build.ts` and `fellow docs:check`).
 3. Run `bun run check` (`astro sync && tsc --noEmit`).
 4. Run `bunx fellow agent:check --strict --json`.
-5. Confirm pre-1.0 `/blog*` pages keep `noindex, nofollow` and are absent from `dist/sitemap.xml`, while `dist/index.html` and `dist/docs.html` stay indexable.
+5. Confirm `/`, `/docs` and `/blog*` pages are indexable and in `dist/sitemap.xml`, and nothing from `content/drafts/` is in `dist/`.
 6. Report exact pass/fail results and any file:line diagnostics.

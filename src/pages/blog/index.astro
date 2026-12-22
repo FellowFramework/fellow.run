@@ -2,18 +2,16 @@
 import '../../styles/docs.css'
 import '../../styles/blog.css'
 import Base from '../../layouts/Base.astro'
-import { BLOG_INDEXABLE, blogPosts, formatPostDate, readingMinutes } from '../../lib/blog'
+import { blogPosts, formatPostDate, readingMinutes } from '../../lib/blog'
 import { REPOSITORY, version } from '../../lib/site'
 
 const posts = await blogPosts()
-const noindex = !BLOG_INDEXABLE
 ---
 <Base
   title="Blog · Fellow Framework"
-  description="Engineering notes, R&D concepts and architecture deep dives from Fellow Framework."
+  description="Engineering notes and architecture decisions from Fellow Framework, the AI-agent-first TypeScript framework on Bun, Nitro 3 and PostgreSQL."
   path="/blog"
   type="website"
-  noindex={noindex}
 >
   <div class="blog-shell">
     <a class="skip" href="#main">Skip to content</a>
@@ -34,10 +32,9 @@ const noindex = !BLOG_INDEXABLE
       <header class="blog-header">
         <p class="blog-kicker">
           Fellow Engineering Blog
-          {noindex && <span class="blog-badge">Pre-1.0 · noindex</span>}
         </p>
-        <h1>Notes, concepts &amp; R&amp;D.</h1>
-        <p class="docs-lede">Architecture ideas, hardware explorations and engineering experiments validated directly on fellow.run using Fellow itself.</p>
+        <h1>Engineering notes.</h1>
+        <p class="docs-lede">Why Fellow is built the way it is: the decisions, the measurements behind them and what they cost.</p>
       </header>
 
       <ol class="blog-list">

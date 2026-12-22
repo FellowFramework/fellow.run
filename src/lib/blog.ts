@@ -1,11 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
 
-/**
- * Keep `/blog` and `/blog/*` out of search indexes until Fellow 1.0 launches.
- * Flip to `true` (and add `/blog` routes to sitemap + remove `_headers`/`noindexPrefixes`) at 1.0 GA.
- */
-export const BLOG_INDEXABLE = false
-
 export type BlogEntry = CollectionEntry<'blog'>
 
 export async function blogPosts(): Promise<BlogEntry[]> {

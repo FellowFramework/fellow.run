@@ -44,7 +44,7 @@ export default {
       const asset = await env.ASSETS.fetch(request)
       response = new Response(asset.body, asset)
       if (url.hostname === HOST) response.headers.set('strict-transport-security', 'max-age=31536000')
-      response = applyAgentHeaders(response, url.pathname, { site: SITE, indexMarkdown: true, noindexPrefixes: ['/blog'] })
+      response = applyAgentHeaders(response, url.pathname, { site: SITE, indexMarkdown: true })
     }
     console.log({
       method: request.method,

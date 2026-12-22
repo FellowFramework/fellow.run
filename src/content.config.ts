@@ -4,7 +4,7 @@ import { defineCollection } from 'astro:content'
 import { z } from 'astro/zod'
 
 // The documentation is not in this repository: the loader reads it from the installed @fellowframework/core.
-// Blog articles live under content/blog/*.md (English, SEO/AEO/GEO structured, noindex until 1.0).
+// Blog articles live under content/blog/*.md (English, SEO/AEO/GEO structured, indexed). Unpublished ones wait in content/drafts/.
 export const collections = {
   docs: defineCollection({
     loader: fellowDocs(),
@@ -14,6 +14,8 @@ export const collections = {
     loader: glob({ pattern: '**/*.md', base: './content/blog' }),
     schema: z.object({
       title: z.string(),
+      /** Shorter `<title>` and social title, when the headline is long. */
+      seoTitle: z.string().optional(),
       description: z.string(),
       shortAnswer: z.string(),
       publishedAt: z.string(),
