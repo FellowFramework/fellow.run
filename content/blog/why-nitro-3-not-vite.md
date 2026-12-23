@@ -106,7 +106,7 @@ A stack decision with no costs is marketing. Here are ours:
 - **Node-only native addons may not run on Bun.** Most standard npm packages work. Some do not. If your application depends on one, Fellow is not for you yet.
 - **Nitro 3 is a release candidate.** We pin it, isolate it and test against it, but upstream can still move.
 - **AoT is experimental in Bun 1.5.** The production and JIT compiled profiles remain first-class options for cross-compilation, dynamic imports such as OpenTelemetry, or plain caution.
-- **Fellow itself is alpha.** Version `1.0.0-alpha.59` today, 1.0 targeted for March 13, 2027. APIs may still change.
+- **Fellow itself is alpha.** Version `1.0.0-alpha.60` today, 1.0 targeted for March 13, 2027. APIs may still change.
 
 We accept those costs because the alternative cost is worse for our reader: a stack so wide that neither the person nor their agent can see all of it at once.
 

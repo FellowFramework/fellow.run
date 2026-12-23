@@ -3,6 +3,14 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.61 (2026-12-23)
+
+Built with Fellow Framework 1.0.0-alpha.60.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-alpha.60: `fellow build` works in projects that declare `contentMappers` in `tsconfig.json`.
+
 ## 1.0.0-alpha.60 (2026-12-23)
 
 Built with Fellow Framework 1.0.0-alpha.59.
