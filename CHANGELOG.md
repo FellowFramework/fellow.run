@@ -3,6 +3,14 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.60 (2026-12-23)
+
+Built with Fellow Framework 1.0.0-alpha.59.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-alpha.59: single sign-on bound to the browser that started it, limits for forms, streaming from routes, HSTS and a Content-Security-Policy, tests in parallel, and ADRs 0047 and 0048.
+
 ## 1.0.0-alpha.59 (2026-12-22)
 
 Built with Fellow Framework 1.0.0-alpha.58.
