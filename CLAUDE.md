@@ -40,6 +40,11 @@ Bun only: `bunx --bun astro ...`, `bun run`, `bunx wrangler`. The Fellow package
 Raise `@fellowframework/core`, `@fellowframework/astro` and `@fellowframework/ask` in `package.json`, `bun install`, `bun run build`
 (`scripts/check-build.ts` fails on a missing page or a broken link), then look at `/docs` with `bun run preview`. Raise the site's own version too (below).
 
+`api/` (blog sign-in and comments) has its own `package.json` and is deployed apart from the Worker, so it does not follow
+the site: raise `@fellowframework/core` there too, keep the Bun image in `api/Dockerfile` on the version Fellow requires,
+and deploy it. `bun test` runs `api/server.ts` against the root's Fellow, not the one in `api/package.json`; build the image
+(`docker build -f api/Dockerfile .`) to test the pair that goes to production.
+
 ## Versions and releases
 The site has its own semantic version in `package.json`, in alpha while the framework is (`1.0.0-alpha.N`). A
 change that goes to production raises it and adds a section to `CHANGELOG.md`, in the same commit. On push to

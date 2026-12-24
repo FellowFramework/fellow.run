@@ -1,9 +1,9 @@
-FROM oven/bun:1.4.5-alpine AS deps
+FROM oven/bun:1.5.0-alpine AS deps
 WORKDIR /app
 COPY api/package.json ./package.json
 RUN bun install --production
 
-FROM oven/bun:1.4.5-alpine AS runtime
+FROM oven/bun:1.5.0-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000

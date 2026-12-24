@@ -3,6 +3,14 @@
 Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
 does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-alpha.62 (2026-12-24)
+
+Built with Fellow Framework 1.0.0-alpha.60.
+
+### Changes
+
+- The API behind the blog's sign-in and comments runs on Fellow 1.0.0-alpha.60 and Bun 1.5. It was still on 1.0.0-alpha.18 and Bun 1.4. Existing comments and sessions keep working.
+
 ## 1.0.0-alpha.61 (2026-12-23)
 
 Built with Fellow Framework 1.0.0-alpha.60.
