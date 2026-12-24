@@ -43,7 +43,8 @@ Raise `@fellowframework/core`, `@fellowframework/astro` and `@fellowframework/as
 `api/` (blog sign-in and comments) has its own `package.json` and is deployed apart from the Worker, so it does not follow
 the site: raise `@fellowframework/core` there too, keep the Bun image in `api/Dockerfile` on the version Fellow requires,
 and deploy it. `bun test` runs `api/server.ts` against the root's Fellow, not the one in `api/package.json`; build the image
-(`docker build -f api/Dockerfile .`) to test the pair that goes to production.
+(`docker build -f api/Dockerfile .`) to test the pair that goes to production. The image compiles it ahead of time
+(`bun build --compile --aot`) and has no Bun at run time, so nothing in it may depend on `bun` or on files next to the server.
 
 ## Versions and releases
 The site has its own semantic version in `package.json`, in alpha while the framework is (`1.0.0-alpha.N`). A
