@@ -1,7 +1,7 @@
 # Tags and GitHub releases of the site are made here, never by hand. On every push to main the site is built and
 # checked on Bun; when the version in package.json has no tag yet, it is released with its CHANGELOG.md section.
-# Semantic versioning: a version with a pre-release label (1.0.0-alpha.2) becomes a GitHub pre-release, and the
-# site stays in alpha for as long as Fellow Framework does.
+# Semantic versioning: a version with a pre-release label (1.0.0-beta.2) becomes a GitHub pre-release, and the
+# site is in the same stage as Fellow Framework.
 name: release
 
 on:
