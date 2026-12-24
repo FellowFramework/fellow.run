@@ -35,7 +35,7 @@ Source: https://fellow.run/docs/agents#the-cycle
 | Understand | `fellow context <terms> --pack` | Minimal context across 11 languages with 1-hop AST import expansion and traceable origin (file, line range, hash) within a token budget |
 | Plan | `fellow task:new "<request>"` then `fellow task:check <id>` | A baseline is recorded; the plan is complete, traceable and consistent with the project |
 | Change | `fellow make:*` (with `--dry-run` first), `fellow fix` | Deterministic, idempotent generators; mechanical fixes only |
-| Verify | `fellow check --tests`, `fellow test --affected` | Architecture, types and tests; failures classified as code, environment or infrastructure |
+| Verify | `fellow check --tests`, `fellow test --affected` | Architecture, types, every query against the database (when one is reachable), and tests; failures classified as code, environment or infrastructure |
 | Report | `fellow task:evidence <id>` | Evidence Report built from verifiable facts |
 | Approve | `fellow approve <action> <target>` (a person) | High-risk actions are bound to a human decision |
 

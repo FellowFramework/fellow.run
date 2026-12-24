@@ -12,7 +12,7 @@ Version {{version}} · **1.0.0 Stable launches March 13, 2027** (https://github.
 
 1. **Copy the setup prompt** and paste it into Claude Code, Cursor, Codex, Gemini CLI, or ChatGPT. No signup, no API key required on our site.
 2. **Answer 2–4 plain questions** as your agent runs `fellow_plan_stack` (or `bunx @fellowframework/cli stack`), explains trade-offs and limits, and waits for your OK before creating files.
-3. **Review proof, approve risk:** Fellow verifies architecture, types, and tests and writes an Evidence Report. High-risk actions stop for a human.
+3. **Review proof, approve risk:** Fellow verifies architecture, types, database queries, and tests and writes an Evidence Report. High-risk actions stop for a human.
 
 ## Before vs. After
 
@@ -35,7 +35,7 @@ Version {{version}} · **1.0.0 Stable launches March 13, 2027** (https://github.
 1. **Understand** — `fellow context <terms> --pack`: minimal context with file, line range and hash.
 2. **Plan** — `fellow task:new` then `fellow task:check`: a plan that is complete and traceable, or a `FW-TASK-*` diagnostic.
 3. **Change** — `fellow make:* --dry-run`, then apply: deterministic, idempotent generators.
-4. **Verify** — `fellow check --tests`: architecture, types and tests, failures classified.
+4. **Verify** — `fellow check --tests`: architecture, types, queries against the database, and tests, failures classified.
 5. **Report** — `fellow task:evidence`: an Evidence Report from verifiable facts, never from what the agent says.
 6. **Approve** — `fellow approve`: a person, in a terminal. Never over MCP or `--json`.
 

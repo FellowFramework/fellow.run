@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.2 (2026-12-24)
+
+Built with Fellow Framework 1.0.0-beta.2.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.2: `fellow check` compares the queries, row types, routes and queue of an application with its database (ADR 0050).
+- The pages say that the check reads the database too.
+
 ## 1.0.0-beta.1 (2026-12-24)
 
 Built with Fellow Framework 1.0.0-beta.1.
