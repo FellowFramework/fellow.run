@@ -47,7 +47,7 @@ and deploy it. `bun test` runs `api/server.ts` against the root's Fellow, not th
 (`bun build --compile --aot`) and has no Bun at run time, so nothing in it may depend on `bun` or on files next to the server.
 
 ## Versions and releases
-The site has its own semantic version in `package.json`, in alpha while the framework is (`1.0.0-alpha.N`). A
+The site has its own semantic version in `package.json`, in the same stage as the framework (`1.0.0-beta.N` now). A
 change that goes to production raises it and adds a section to `CHANGELOG.md`, in the same commit. On push to
 `main`, `.github/workflows/release.yml` tests and builds on Bun, then creates the tag `v<version>` and the GitHub
 (pre-)release from that section. Never tag by hand. A push without a new version is verified and not released.

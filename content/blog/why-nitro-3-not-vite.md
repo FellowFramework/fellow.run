@@ -4,6 +4,7 @@ seoTitle: "Why Fellow Chose Nitro 3 and Not Vite"
 description: "Fellow runs on Bun 1.5, Nitro 3, TypeScript 7.1 and PostgreSQL 19, with no Node.js and no Vite. Here is why: one process, one binary, and a stack an AI agent can actually hold in its head."
 shortAnswer: "Fellow is a full-stack TypeScript framework on Bun 1.5, Nitro 3, TypeScript 7.1 and PostgreSQL 19. There is no Node.js process and no Vite, in development or in production. That is not an accident and it is not a grudge against Vite. Vite is excellent at what it does. It just solves a problem Fellow decided not to have: a Node-based front-end factory that produces files for some other server to host. Fellow wanted the opposite. One Bun process that builds, serves, renders and ships as a single ahead-of-time compiled binary. Nitro 3 is the server that fits inside that binary. Vite is the toolchain that would break it."
 publishedAt: "2026-12-22"
+updatedAt: "2026-12-24"
 author: "Hermes Alves"
 status: "engineering"
 image: "/assets/img/blog/nitro-vs-vite-one-process.webp"
@@ -46,7 +47,7 @@ Nitro is the server engine from the Nuxt ecosystem. In Fellow it is not a depend
 - **Deployment presets.** The production output is a Nitro server you can run with Bun, or compile further, which is where Bun 1.5 changes the game.
 - **In-process, always.** Fellow drives Nitro through `nitro/builder` inside the `fellow` Bun process. There is no Nitro CLI invocation, which means no `#!/usr/bin/env node` shebang is ever executed. That detail sounds small. It is the whole point.
 
-Nitro 3 is still a release candidate, and we say so plainly in the [dependencies page](/docs/dependencies). Fellow pins a tested build (`nitro@3.0.261211-rc`) and isolates it behind `@fellowframework/core/nitro`, so a breaking change upstream touches one file, not your application. Every dependency in Fellow has a documented reason and a documented exit path. Nitro's exit path is honest too: the pipeline speaks `Request`/`Response`, so any server that speaks that standard could take its place.
+Nitro 3 has been stable since December 23, 2026, the day after this article first came out. It is versioned by date, so Fellow pins the exact version it was tested with (`nitro@3.0.26122300`), as the [dependencies page](/docs/dependencies) explains, and isolates it behind `@fellowframework/core/nitro`, so a breaking change upstream touches one file, not your application. Every dependency in Fellow has a documented reason and a documented exit path. Nitro's exit path is honest too: the pipeline speaks `Request`/`Response`, so any server that speaks that standard could take its place.
 
 ## So how do Vue and React build without Vite?
 
@@ -104,9 +105,9 @@ Earlier PostgreSQL versions with `FORCE ROW LEVEL SECURITY` also work, and we do
 A stack decision with no costs is marketing. Here are ours:
 
 - **Node-only native addons may not run on Bun.** Most standard npm packages work. Some do not. If your application depends on one, Fellow is not for you yet.
-- **Nitro 3 is a release candidate.** We pin it, isolate it and test against it, but upstream can still move.
+- **Nitro's Bun builder is still experimental.** Nitro 3 itself is stable, but the part that bundles with Bun carries that label. We pin one exact version, isolate it and test against it.
 - **AoT is experimental in Bun 1.5.** The production and JIT compiled profiles remain first-class options for cross-compilation, dynamic imports such as OpenTelemetry, or plain caution.
-- **Fellow itself is alpha.** Version `1.0.0-alpha.60` today, 1.0 targeted for March 13, 2027. APIs may still change.
+- **Fellow itself is beta.** The [public contract](/docs/versioning) is frozen since `1.0.0-beta.1` and 1.0 is targeted for March 13, 2027. A measurement with real agents, a module by an external author and a security review are still to do.
 
 We accept those costs because the alternative cost is worse for our reader: a stack so wide that neither the person nor their agent can see all of it at once.
 

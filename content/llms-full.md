@@ -18,13 +18,13 @@ Source: https://fellow.run/docs/versioning
 
 - Current version: {{version}}, a pre-release of Fellow 1.0.
 - Stage: {{stageSummary}}.
-- Published on npm as {{packages}} (dist-tag `alpha`). Packages ship as TypeScript and run on Bun only.
-- **Save the date — Fellow Framework 1.0.0 Stable launches on March 13, 2027 (2027-03-13)!** Every pre-release on the countdown sharpens the contracts, diagnostics, and agent workflow for launch day. Follow the full roadmap: https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md
+- Published on npm as {{packages}} (dist-tag `{{stage}}`). Packages ship as TypeScript and run on Bun only.
+- **Save the date — Fellow Framework 1.0.0 Stable launches on March 13, 2027 (2027-03-13)!** What is in the public contract keeps working from here to launch day, and what is new is marked *Preview*. Follow the full roadmap: https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md
 - Requirements & supported versions: **Bun {{bunVersion}}** (no Node.js, no Vite), **PostgreSQL {{postgresVersion}}** (`postgres:19-alpine` or `pgvector/pgvector:pg19` with **`pgvector` 0.8+** for AI-native vector embeddings and HNSW search under forced RLS), `nitro@{{nitroVersion}}` (pinned), Vue 3 / React 19.3 (Inertia v3, opt-in SSR), Astro 7+ (`@fellowframework/astro`), Zod 4, and a PostgreSQL role that is not a superuser (`NOSUPERUSER NOBYPASSRLS`). Earlier PostgreSQL versions with `FORCE ROW LEVEL SECURITY` also work.
 
 Works today: optional hybrid semantic context search (`fellow context --semantic`, opt-in embeddings with lexical fallback) and pgvector `vectorSearch()` under forced RLS.
 
-Not built yet: {{notYetLower}}.
+Not there yet: {{notYetLower}}.
 
 ## The engineering cycle
 
@@ -188,7 +188,7 @@ fellow migrate && fellow check --tests
 Source: https://fellow.run/docs/agents#human-approval
 
 - **Can an AI agent delete my data, run destructive migrations, or deploy without me?** Not through Fellow's agent protocol. Destructive migrations, auth changes, entitlement changes, module publishing/uninstall, production deploys, cross-tenant operations, secrets, and backup restores require `fellow approve`, which is never exposed over MCP or `--json` and binds each decision to a content digest. Honest limit: in software alone, `fellow approve` is a process control and audit trail, not a cryptographic barrier against an agent with unrestricted shell access.
-- **Fellow is in alpha ({{version}}). Can I use it today?** Yes for greenfield pilots, internal tools, and early products willing to follow upgrade notes. 1.0.0 Stable targets March 13, 2027; `fellow upgrade` ships codemods, and not-yet items are listed openly.
+- **Fellow is in {{stage}} ({{version}}). Can I use it today?** Yes. Applications run in production on it, and nothing in the public contract breaks on the way to 1.0.0 Stable, targeted for March 13, 2027; new features arrive marked *Preview* and may still change. Not done yet: a measurement with real agents, a module by an external author and a security review. They come before the release candidate.
 - **Bun only—no Node.js and no Vite. What's the catch and lock-in?** Requires Bun {{bunVersion}} and PostgreSQL {{postgresVersion}} with a non-superuser role. Most standard JS/TS npm packages work on Bun; Node-only native addons may not. MIT license, plain PostgreSQL, Nitro 3, Zod 4 / Standard Schema, and Vue 3, React 19, or Astro.
 - **Am I forced to use AI, or does Fellow send my code to your servers?** No AI provider is required or assumed, and your code stays on your machine.
 - **Why not just use Next.js, Nuxt, or NestJS with a good CLAUDE.md?** Those ecosystems are much larger today—if yours works well, keep it. Fellow is for teams tired of repeating rules in prose that agents still skip.

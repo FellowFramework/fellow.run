@@ -71,7 +71,7 @@ Agents read Markdown better than HTML. Every docs page has a `.md` twin (for exa
 It is `<fellow-ask>` from `@fellowframework/ask`: a search over the sections of `/llms-full.txt` runs in the browser, and the browser's built-in model (Chrome's Prompt API) writes the answer on the user's device. Without a built-in model, the matching sections are shown word for word. The same search is offered to browser agents through WebMCP.
 
 ### How is it versioned?
-Semantic versioning, in alpha for as long as the framework is (`1.0.0-alpha.N`). Each new version in `package.json` with its `CHANGELOG.md` section is tagged and released by GitHub Actions.
+Semantic versioning, in the same stage as the framework: beta now (`1.0.0-beta.N`). Each new version in `package.json` with its `CHANGELOG.md` section is tagged and released by GitHub Actions.
 
 ## License
 

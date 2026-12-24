@@ -253,7 +253,7 @@
             </tr>
             <tr>
               <th scope="row">Ecosystem maturity</th>
-              <td class="cmp-fellow">Pre-1.0 alpha (<code>{{version}}</code>); small community</td>
+              <td class="cmp-fellow">Pre-1.0 {{stage}} (<code>{{version}}</code>); small community</td>
               <td>Huge npm ecosystem</td>
               <td>Mature plugins, courses &amp; hiring pool</td>
             </tr>
@@ -555,7 +555,7 @@
   <div class="wrap">
     <p class="eyebrow mono">08 — Status &amp; Roadmap</p>
     <h2 id="status-title">Countdown to 1.0.0 — March 13, 2027.</h2>
-    <p class="section-lede">Save the date: <strong>Fellow Framework 1.0.0 Stable launches on March 13, 2027</strong>. Every pre-release from <code>{{version}}</code> onward sharpens the contracts, diagnostics, and agent workflow for launch day — follow the full countdown on the <a href="https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md">Roadmap</a>. Until 1.0.0, APIs, diagnostics and CLI output may still evolve.</p>
+    <p class="section-lede">Save the date: <strong>Fellow Framework 1.0.0 Stable launches on March 13, 2027</strong>. Fellow is in {{stage}} (<code>{{version}}</code>): what is in the <a href="/docs/versioning">public contract</a> keeps working from here to launch day, and what is new is marked <em>Preview</em> — follow the full countdown on the <a href="https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md">Roadmap</a>.</p>
     <div class="status-grid">
       <div class="status-col">
         <h3><span class="sdot sdot-on" aria-hidden="true"></span>Works today</h3>
@@ -598,9 +598,10 @@
       </details>
 
       <details class="faq-item">
-        <summary>Fellow is in alpha ({{version}}). Can I use it today, and what is missing?</summary>
+        <summary>Fellow is in {{stage}} ({{version}}). Can I use it today, and what is missing?</summary>
         <div class="faq-a">
-          <p>Yes for greenfield pilots, internal tools, and early products willing to follow upgrade notes. Fellow <strong>1.0.0 Stable targets March 13, 2027</strong>. Until then, APIs, diagnostics, and CLI output may evolve—we ship <code>fellow upgrade</code> codemods and list every item that is <a href="#status">not built yet</a> right on this page.</p>
+          <p>Yes. Applications run in production on it, and nothing in the <a href="/docs/versioning">public contract</a> breaks on the way to <strong>1.0.0 Stable, targeted for March 13, 2027</strong>; new features arrive marked <em>Preview</em> and may still change.</p>
+          <p><strong>Not done yet:</strong> a measurement with real agents, a module by an external author and a security review. They come before the release candidate, and everything that is <a href="#status">not there yet</a> is listed on this page.</p>
         </div>
       </details>
 

@@ -1,7 +1,18 @@
 # Changelog
 
-Versions of the fellow.run site, in semantic versioning. The site stays in alpha for as long as Fellow Framework
-does. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
+Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
+`1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
+
+## 1.0.0-beta.1 (2026-12-24)
+
+Built with Fellow Framework 1.0.0-beta.1.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.1: Nitro 3 stable, what the beta promises, opening `fellow dev` on another device, and ADR 0049.
+- The pages say what the beta means and what has not been validated yet, and take the stage from the framework manifest instead of repeating it.
+- The article on Nitro 3 and Vite is updated: Nitro 3 is stable.
+- The API behind the blog's sign-in and comments runs on Fellow 1.0.0-beta.1.
 
 ## 1.0.0-alpha.63 (2026-12-24)
 
