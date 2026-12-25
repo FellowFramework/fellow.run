@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.7 (2026-12-25)
+
+Built with Fellow Framework 1.0.0-beta.7.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.7: the context of a request is read from the content of the project (ADR 0055).
+- The reference for agents says what a context pack has and how it was measured.
+
 ## 1.0.0-beta.6 (2026-12-25)
 
 Built with Fellow Framework 1.0.0-beta.6.

@@ -32,7 +32,7 @@ Source: https://fellow.run/docs/agents#the-cycle
 
 | Step | Command | What it guarantees |
 |---|---|---|
-| Understand | `fellow context <terms> --pack` | Minimal context across 11 languages with 1-hop AST import expansion and traceable origin (file, line range, hash) within a token budget |
+| Understand | `fellow context <terms> --pack` | The files a request is about, in 11 languages, and the places in them that matter (file, lines, hash), within a token budget. On 115 real changes kept apart for the test, 6,000 tokens showed 74% of the files the change touched; a plain search for the words showed 37%, and the pack until 1.0.0-beta.6 12%. It finds the files and does not replace reading them (ADR 0055) |
 | Plan | `fellow task:new "<request>"` then `fellow task:check <id>` | A baseline is recorded; the plan is complete, traceable and consistent with the project |
 | Change | `fellow make:*` (with `--dry-run` first), `fellow fix` | Deterministic, idempotent generators; mechanical fixes only |
 | Verify | `fellow check --tests`, `fellow test --affected` | Architecture, types, every query against the database (when one is reachable), and tests; failures classified as code, environment or infrastructure |
