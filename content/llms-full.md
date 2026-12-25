@@ -139,11 +139,17 @@ Source: https://fellow.run/docs/diagnostics
 
 {{validatorRuleCount}} rules with stable ids, file, line and a suggested fix, including agent-first code shape rules (`fellow docs principles`). Static SQL rules read text, so dynamically built SQL can slip through; row-level security is the final guarantee.
 
+## Declared intent
+
+Source: https://fellow.run/docs/database
+
+*Preview.* A module says what it wants and Fellow writes the how. `search: ['title', 'summary']` in `defineEntity`, with `fellow make:search`, gives a search without accents or capital letters, by words or by the beginning, that uses an index under forced row-level security and needs no extension. `work: 'delivery' | 'collection' | 'once'` in `defineJob` decides the attempts, the waits and the timeout. ADR 0052 has the reasons and the limits.
+
 ## Generators
 
 Source: https://fellow.run/docs/cli#generators
 
-`fellow make:resource <module>.<entity> --fields ...` creates a vertical slice: the entity, a migration with RLS, a service, routes, permissions and tests, including negative authorization and cross-tenant tests. Other generators: `make:module`, `make:migration`, `make:route`, `make:page`, `make:job`, `make:auth`, `make:isolation`, `make:contracts`. Run with `--dry-run` first to see the plan.
+`fellow make:resource <module>.<entity> --fields ...` creates a vertical slice: the entity, a migration with RLS, a service, routes, permissions and tests, including negative authorization and cross-tenant tests. Other generators: `make:module`, `make:migration`, `make:route`, `make:page`, `make:job`, `make:auth`, `make:isolation`, `make:contracts`, `make:search`. Run with `--dry-run` first to see the plan.
 
 Field syntax example: `--fields title:string,summary:text?,status:string` (a trailing `?` marks an optional field).
 
@@ -190,7 +196,7 @@ fellow migrate && fellow check --tests
 Source: https://fellow.run/docs/agents#human-approval
 
 - **Can an AI agent delete my data, run destructive migrations, or deploy without me?** Not through Fellow's agent protocol. Destructive migrations, auth changes, entitlement changes, module publishing/uninstall, production deploys, cross-tenant operations, secrets, and backup restores require `fellow approve`, which is never exposed over MCP or `--json` and binds each decision to a content digest. Honest limit: in software alone, `fellow approve` is a process control and audit trail, not a cryptographic barrier against an agent with unrestricted shell access.
-- **Fellow is in {{stage}} ({{version}}). Can I use it today?** Yes. Applications run in production on it, and nothing in the public contract breaks on the way to 1.0.0 Stable, targeted for March 13, 2027; new features arrive marked *Preview* and may still change. Not done yet: a measurement with real agents, a module by an external author and a security review. They come before the release candidate.
+- **Fellow is in {{stage}} ({{version}}). Can I use it today?** Yes. Applications run in production on it, and nothing in the public contract breaks on the way to 1.0.0 Stable, targeted for March 13, 2027; new features arrive marked *Preview* and may still change. Not done yet: a module by an external author and a security review. The measurement with real agents has a first round, with tasks too small to decide. All three come before the release candidate.
 - **Bun only—no Node.js and no Vite. What's the catch and lock-in?** Requires Bun {{bunVersion}} and PostgreSQL {{postgresVersion}} with a non-superuser role. Most standard JS/TS npm packages work on Bun; Node-only native addons may not. MIT license, plain PostgreSQL, Nitro 3, Zod 4 / Standard Schema, and Vue 3, React 19, or Astro.
 - **Am I forced to use AI, or does Fellow send my code to your servers?** No AI provider is required or assumed, and your code stays on your machine.
 - **Why not just use Next.js, Nuxt, or NestJS with a good CLAUDE.md?** Those ecosystems are much larger today—if yours works well, keep it. Fellow is for teams tired of repeating rules in prose that agents still skip.

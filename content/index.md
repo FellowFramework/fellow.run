@@ -60,7 +60,7 @@ The MCP server of an application (`fellow mcp`) offers {{mcpToolCount}} tools. I
 
 **Save the date: Fellow Framework 1.0.0 Stable launches on March 13, 2027!** Fellow is in {{stage}} ({{version}}): what is in the [public contract](/docs/versioning) keeps working from here to launch day, and what is new is marked *Preview* — follow the full countdown in the [Roadmap](https://github.com/FellowFramework/fellow/blob/main/ROADMAP.md).
 
-Works today: contracts, multi-tenancy, modules, operations, the agent toolchain, Vue 3, React 19 and Astro (`@fellowframework/astro`), templates ({{templates}}) with `--frontend vue|react`, and optional hybrid semantic context search (`fellow context --semantic`, opt-in embeddings with lexical fallback) and pgvector `vectorSearch()` under forced RLS. Not yet: {{notYetLower}}.
+Works today: contracts, multi-tenancy, modules (which declare search and what kind of work a job does, as a *Preview*), operations, the agent toolchain, Vue 3, React 19 and Astro (`@fellowframework/astro`), templates ({{templates}}) with `--frontend vue|react`, and optional hybrid semantic context search (`fellow context --semantic`, opt-in embeddings with lexical fallback) and pgvector `vectorSearch()` under forced RLS. Not yet: {{notYetLower}}.
 
 ## Frequently asked questions
 
@@ -68,7 +68,7 @@ Works today: contracts, multi-tenancy, modules, operations, the agent toolchain,
 Not through Fellow's agent protocol. High-risk actions wait for `fellow approve` (never exposed over MCP or `--json`), bound to a content digest. Honest limit: in software alone, `fellow approve` is a process control and audit trail, not a cryptographic barrier against an agent with unrestricted shell access.
 
 **Fellow is in {{stage}} ({{version}}). Can I use it today, and what is missing?**
-Yes. Applications run in production on it, and nothing in the public contract breaks on the way to 1.0.0 Stable, targeted for March 13, 2027; new features arrive marked *Preview* and may still change. Not done yet: a measurement with real agents, a module by an external author and a security review. They come before the release candidate, and everything that is not there yet is listed above.
+Yes. Applications run in production on it, and nothing in the public contract breaks on the way to 1.0.0 Stable, targeted for March 13, 2027; new features arrive marked *Preview* and may still change. Not done yet: a module by an external author and a security review. The measurement with real agents has a first round, with tasks too small to decide. All three come before the release candidate, and everything that is not there yet is listed above.
 
 **Bun only—no Node.js and no Vite. What's the catch and lock-in?**
 Requires Bun {{bunMinVersion}}+ and PostgreSQL {{postgresVersion}} with a non-superuser role. Most standard npm JS/TS packages work; Node-only native addons may not. MIT license, plain PostgreSQL, Nitro 3, Zod 4 / Standard Schema, and Vue 3, React 19, or Astro.

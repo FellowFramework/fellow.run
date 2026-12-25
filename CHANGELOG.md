@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.4 (2026-12-25)
+
+Built with Fellow Framework 1.0.0-beta.4.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.4: declared search and what kind of work a job does (ADR 0052).
+- The pages list what an application may declare instead of writing, and say that the measurement with real agents has a first round.
+
 ## 1.0.0-beta.3 (2026-12-25)
 
 Built with Fellow Framework 1.0.0-beta.3.
