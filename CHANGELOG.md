@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.6 (2026-12-25)
+
+Built with Fellow Framework 1.0.0-beta.6.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.6: who gets in, what goes to production and what a tenant has wait for a person (ADR 0054).
+- The reference for agents says which commands wait, and how a commit is approved for production.
+
 ## 1.0.0-beta.5 (2026-12-25)
 
 Built with Fellow Framework 1.0.0-beta.5.

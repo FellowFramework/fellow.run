@@ -72,6 +72,8 @@ Source: https://fellow.run/docs/agents#human-approval
 
 Actions that need a person: {{approvals}}. Approvals are recorded in `.fellow/approvals.json` with the approver, the time, the reason and a digest of what was approved; editing an approved migration invalidates the approval.
 
+With `approvals: ['auth.change']` in `app.ts`, which new applications have, `fellow build` refuses code that gives more access than a person approved: a role that gains a permission, a route that opens, a check that leaves its module, a login that changes. Less access never waits. What was approved is in `.fellow/access.json`. `fellow deploy` puts a commit in production with the command `operations.deploy.run` declares, after a person reads what came after the last one, and `fellow deploy --check` says whether a commit is approved, for a script or a job of CI. *Preview* (ADR 0054).
+
 `fellow approve` records approvals interactively in a terminal and never through MCP or `--json` (zero arguments walks through all pending approvals with `[y/N]`; `fellow approve <task>` resolves a task prefix and infers its pending approvals; `fellow approve <action> <target>` approves explicitly). List pending or recorded approvals with `fellow approvals --pending`, `fellow approvals --all` or `fellow approve list [--pending]`. It is a process control and an audit trail, not a security boundary against someone with shell access.
 
 ## MCP server
