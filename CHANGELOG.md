@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.5 (2026-12-25)
+
+Built with Fellow Framework 1.0.0-beta.5.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.5: backup, alerts and the cost of AI declared in `app.ts`, and the operations sheet (ADR 0053).
+- The pages say how an application declares its own operation.
+
 ## 1.0.0-beta.4 (2026-12-25)
 
 Built with Fellow Framework 1.0.0-beta.4.

@@ -171,6 +171,8 @@ Source: https://fellow.run/docs/operations
 
 PostgreSQL queue (SKIP LOCKED, retries, dead letter, idempotency) transactional with the data, durable events through an outbox, durable workflows (replayed steps, sleep, signals, timeouts, compensations, versions), per-tenant cron without duplicates, `fellow work`, Idempotency-Key on routes, Server-Sent Events sent after commit, health and readiness, OpenTelemetry, slow queries, error groups, `fellow diagnose`, opt-in auth-protected Web Operations Dashboard (`/__fellow/ops` and `/__fellow/ops.json`), and backup, verify and restore with approval.
 
+`operations` in `app.ts` (*Preview*) declares how often the database is copied and for how long the copies are kept, who is told when something stops, and how much AI may cost each tenant in a month. `fellow backup --due` makes and verifies the copies, `fellow work` sends one e-mail per episode, `fellow doctor` fails when a copy is late, and `fellow ops:sheet` writes the operations sheet, in English or Brazilian Portuguese, with what is declared beside what the database shows (ADR 0053).
+
 ## Quickstart
 
 Source: https://fellow.run/docs/getting-started
