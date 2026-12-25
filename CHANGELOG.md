@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.3 (2026-12-25)
+
+Built with Fellow Framework 1.0.0-beta.3.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.3: contracts checked with drawn values, and ids with a type of their own (ADR 0051).
+- The pages say that a test written by `fellow make:contracts` calls the routes with values nobody chose.
+
 ## 1.0.0-beta.2 (2026-12-24)
 
 Built with Fellow Framework 1.0.0-beta.2.

@@ -407,7 +407,7 @@
   <div class="wrap">
     <p class="eyebrow mono">05 — Contracts</p>
     <h2 id="contracts-title">One contract. No second source of truth.</h2>
-    <p class="section-lede">A route declares who may call it, for which tenant, with what input and output. The pipeline enforces it, Nitro routes it, and OpenAPI 3.2.1, JSON Schema and the typed client come from the same file.</p>
+    <p class="section-lede">A route declares who may call it, for which tenant, with what input and output. The pipeline enforces it, Nitro routes it, and OpenAPI 3.2.1, JSON Schema and the typed client come from the same file. <code>fellow make:contracts</code> writes the test that calls every route with values nobody chose, to see that it keeps its contract.</p>
 
     <div class="contract-grid">
       <figure class="code">

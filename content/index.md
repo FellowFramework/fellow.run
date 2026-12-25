@@ -45,7 +45,7 @@ Exit codes are public API: {{exitCodesInline}}.
 
 The MCP server of an application (`fellow mcp`) offers {{mcpToolCount}} tools. It does not expose {{mcpNeverExposed}}, and logs every call.
 
-`defineRoute` declares authentication, permission, tenant, input and output; the pipeline enforces them and Nitro routes. OpenAPI 3.2.1, JSON Schema and the typed client come from the same contract. Tenants are isolated twice: scoped queries and forced row-level security. The Architecture Validator checks {{validatorRuleCount}} rules with stable ids and suggested fixes.
+`defineRoute` declares authentication, permission, tenant, input and output; the pipeline enforces them and Nitro routes. OpenAPI 3.2.1, JSON Schema and the typed client come from the same contract, and a test written by `fellow make:contracts` calls every route with values nobody chose to see that it keeps it. Tenants are isolated twice: scoped queries and forced row-level security. The Architecture Validator checks {{validatorRuleCount}} rules with stable ids and suggested fixes.
 
 ### Two readers on this site
 
