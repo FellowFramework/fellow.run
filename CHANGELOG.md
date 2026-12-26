@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.9 (2026-12-25)
+
+Built with Fellow Framework 1.0.0-beta.9.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.9: the check goes on to the screen (ADR 0057).
+- The reference for agents says that `.vue` files are type checked, and that each page is compared with the component it shows.
+
 ## 1.0.0-beta.8 (2026-12-25)
 
 Built with Fellow Framework 1.0.0-beta.8.
