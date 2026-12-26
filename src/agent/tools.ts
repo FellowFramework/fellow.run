@@ -191,7 +191,7 @@ export function siteTools(source: DocsSource): AgentTool<any>[] {
       run({ answers, useDefaults }) {
         const parsed = parseStackAnswers(answers)
         if (!parsed.ok) throw new Error(`Invalid stack answers: ${parsed.issues.join(' ')}`)
-        return planStack({ answers: parsed.value, useDefaults: Boolean(useDefaults) })
+        return planStack({ answers: parsed.value, unknown: parsed.unknown, useDefaults: Boolean(useDefaults) })
       },
     }),
     defineTool<{ module: string; entity: string; fields: string }>({

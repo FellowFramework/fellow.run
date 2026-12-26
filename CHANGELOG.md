@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.13 (2026-12-26)
+
+Built with Fellow Framework 1.0.0-beta.13.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.13: the first steps work as they are written (ADR 0059).
+- The quickstart on this site and in `fellow_get_quickstart` has the steps of each template, and starts the database where there is one.
+- `fellow_plan_stack` says when an answer has a name it does not know, where it was left out in silence.
+
 ## 1.0.0-beta.12 (2026-12-26)
 
 Built with Fellow Framework 1.0.0-beta.12.
