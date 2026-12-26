@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.15 (2026-12-26)
+
+Built with Fellow Framework 1.0.0-beta.15.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.15: the check compiles the screens, a component may take its props from a type of another file, and what applications did by hand has a function or a command (ADR 0062).
+- The reference for agents says how to run a job or a schedule from the terminal, and how to let one transaction of a tenant at a time go on.
+
 ## 1.0.0-beta.14 (2026-12-26)
 
 Built with Fellow Framework 1.0.0-beta.14.
