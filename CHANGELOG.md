@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.17 (2026-12-26)
+
+Built with Fellow Framework 1.0.0-beta.17.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.17: a query of a tenant crosses the network once, and nothing answers beside the framework (ADR 0064).
+- The reference for agents says what goes out with `Cache-Control: private`, and that the build compresses scripts and styles.
+
 ## 1.0.0-beta.16 (2026-12-26)
 
 Built with Fellow Framework 1.0.0-beta.16.
