@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.16 (2026-12-26)
+
+Built with Fellow Framework 1.0.0-beta.16.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.16: PostgreSQL 19 is the minimum, and a reference between two tables stays in the tenant (ADR 0063).
+- The reference for agents says that a foreign key goes around row-level security, and which command writes the migrations.
+
 ## 1.0.0-beta.15 (2026-12-26)
 
 Built with Fellow Framework 1.0.0-beta.15.
