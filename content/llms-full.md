@@ -135,6 +135,8 @@ Source: https://fellow.run/docs/tenancy
 
 Two-layer isolation: explicit scoping in queries and row-level security forced in PostgreSQL. The tenant comes only from the verified identity. Also included: tenant registry (status, domain), RLS verified against the catalog by `fellow doctor`, a cross-tenant isolation suite (`fellow make:isolation`), an append-only hash-chained audit log, contextual authorization, atomic quotas, feature flags with rollout, retention, per-tenant export with approval, `safeFetch` against SSRF, secret rotation and structured logs with redaction.
 
+In new projects the locks hold while the application runs (*Preview*, ADR 0058). `session.current` asks what a person may do on every request, so a role that is taken away is gone at the next one. `atomic: true` in a route saves what the handler writes and the audit row that says who did it together, or neither. The tables belong to a database role that only `fellow migrate` knows (`FELLOW_MIGRATE_DATABASE_URL`): the application reads and writes rows, and cannot switch off row-level security. `recentSignIn(seconds)` asks for a new sign-in before a sensitive action, and `apiKeyBearer({ permissionsOnly: true })` keeps a key to the routes whose permission it has.
+
 ## Architecture Validator
 
 Source: https://fellow.run/docs/diagnostics

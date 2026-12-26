@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.10 (2026-12-26)
+
+Built with Fellow Framework 1.0.0-beta.10.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.10: locks that hold while the application runs (ADR 0058).
+- The reference for agents says how a role is taken away at once, how a change and its record are saved together, and why the tables belong to another role.
+
 ## 1.0.0-beta.9 (2026-12-25)
 
 Built with Fellow Framework 1.0.0-beta.9.
