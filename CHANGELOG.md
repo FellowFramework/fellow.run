@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.19 (2026-12-26)
+
+Built with Fellow Framework 1.0.0-beta.19.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.19: a reference that may point to a row of another tenant is found in the text of the migration, before it runs and without a database (ADR 0063).
+- The reference for agents says that `fellow fix` mends it in the same file while the migration did not run.
+
 ## 1.0.0-beta.18 (2026-12-26)
 
 Built with Fellow Framework 1.0.0-beta.18.
