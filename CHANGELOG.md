@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.12 (2026-12-26)
+
+Built with Fellow Framework 1.0.0-beta.12.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.12: a run of the tests says what it did not see, and an upgrade says what the project has off.
+- The reference for agents says that a contract test counts the routes it verified, and names what the others need.
+
 ## 1.0.0-beta.10 (2026-12-26)
 
 Built with Fellow Framework 1.0.0-beta.10.
