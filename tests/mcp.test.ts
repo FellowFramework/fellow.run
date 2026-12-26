@@ -74,11 +74,11 @@ test('search and pages come from the published assets, with typo tolerance', asy
 })
 
 test('quickstart, slice plan and exit codes, with arguments checked against each schema', async () => {
-  expect((await call('fellow_get_quickstart', { template: 'web', name: 'shop' })).structuredContent.commands[0]).toBe('bunx @fellowframework/cli new shop --template web')
+  expect((await call('fellow_get_quickstart', { template: 'web', name: 'shop' })).structuredContent.commands[0]).toBe('bunx @fellowframework/cli@latest new shop --template web')
   const saasReact = await call('fellow_get_quickstart', { template: 'saas', frontend: 'react', name: 'studio' })
   expect(saasReact.structuredContent.template).toBe('saas')
   expect(saasReact.structuredContent.frontend).toBe('react')
-  expect(saasReact.structuredContent.commands[0]).toBe('bunx @fellowframework/cli new studio --template saas --frontend react')
+  expect(saasReact.structuredContent.commands[0]).toBe('bunx @fellowframework/cli@latest new studio --template saas --frontend react')
   expect((await call('fellow_get_quickstart', { frontend: 'svelte' })).isError).toBe(true)
   expect((await call('fellow_get_quickstart', { name: 'rm -rf /' })).isError).toBe(true)
   expect((await call('fellow_get_quickstart', { template: 'mobile' })).isError).toBe(true)

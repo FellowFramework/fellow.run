@@ -3,6 +3,16 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.14 (2026-12-26)
+
+Built with Fellow Framework 1.0.0-beta.14.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.14: what an agent leaves is checked before its turn ends (ADR 0060), and an API begins with keys and limits (ADR 0061).
+- The commands that make an application say `@latest`, so the steps on this site run the version that they describe.
+- The setup prompt no longer asks for `fellow skills:install`: `fellow new` already writes the skills.
+
 ## 1.0.0-beta.13 (2026-12-26)
 
 Built with Fellow Framework 1.0.0-beta.13.

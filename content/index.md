@@ -11,7 +11,7 @@ Version {{version}} · **1.0.0 Stable launches March 13, 2027** (https://github.
 ## Up and running in 3 steps
 
 1. **Copy the setup prompt** and paste it into Claude Code, Cursor, Codex, Gemini CLI, or ChatGPT. No signup, no API key required on our site.
-2. **Answer 2–4 plain questions** as your agent runs `fellow_plan_stack` (or `bunx @fellowframework/cli stack`), explains trade-offs and limits, and waits for your OK before creating files.
+2. **Answer 2–4 plain questions** as your agent runs `fellow_plan_stack` (or `bunx @fellowframework/cli@latest stack`), explains trade-offs and limits, and waits for your OK before creating files.
 3. **Review proof, approve risk:** Fellow verifies architecture, types, database queries, and tests and writes an Evidence Report. High-risk actions stop for a human.
 
 ## Before vs. After

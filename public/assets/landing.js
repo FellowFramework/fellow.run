@@ -118,8 +118,8 @@
   /* Copy helpers & setup prompt menu                                    */
   /* ------------------------------------------------------------------ */
   const BASE_PROMPT_TAIL = [
-    'Before creating any project, help me choose the right Fellow stack: call `fellow_plan_stack` (via MCP) or `bunx @fellowframework/cli stack --json`, interview me in plain language (2–4 questions at a time) about what I am building, explain trade-offs and honest limits, and wait for my confirmation.',
-    'Once I confirm the blueprint, save it (`bunx @fellowframework/cli stack --answers \'...\' --defaults --write stack.json`) and scaffold with `bunx @fellowframework/cli new <name> --stack stack.json`, then run `bun install`, `bun fellow skills:install` and `bun fellow doctor`.',
+    'Before creating any project, help me choose the right Fellow stack: call `fellow_plan_stack` (via MCP) or `bunx @fellowframework/cli@latest stack --json`, interview me in plain language (2–4 questions at a time) about what I am building, explain trade-offs and honest limits, and wait for my confirmation.',
+    'Once I confirm the blueprint, save it (`bunx @fellowframework/cli@latest stack --answers \'...\' --defaults --write stack.json`) and scaffold with `bunx @fellowframework/cli@latest new <name> --stack stack.json`, then run the commands that `fellow new` lists, up to the running application.',
     'Work through the Fellow cycle: `fellow intel` and `fellow context` to understand, `fellow task:new` and `fellow task:check` to plan, generators with `--dry-run` before writing, `fellow check --tests` to verify and `fellow task:evidence` to report.',
     'Use `--json` and read exit codes (0 ok, 1 problems, 2 usage, 3 environment, 70 bug). Never run `fellow approve` for me: stop and ask me whenever an approval is needed.',
   ];
@@ -158,7 +158,7 @@
       text: [
         `Read ${SITE}/llms.txt and ${SITE}/llms-full.txt. They describe Fellow Framework (${VERSION}), an AI-first engineering platform on Bun, Nitro 3 and PostgreSQL, with Vue 3, Astro or React on the front end.`,
         'Before recommending code or commands, interview me in plain language (2–4 questions at a time) about what I am building, whether I need multi-tenancy or a front end (Vue 3, React 19, Astro, or API only), explain trade-offs and honest pre-1.0 limits, and wait for my confirmation.',
-        `Then give me the exact \`bunx @fellowframework/cli\` commands from ${SITE}/docs/getting-started, keeping me in charge of \`fellow approve\` for any destructive migration, auth change, secret, or deploy.`,
+        `Then give me the exact \`bunx @fellowframework/cli@latest\` commands from ${SITE}/docs/getting-started, keeping me in charge of \`fellow approve\` for any destructive migration, auth change, secret, or deploy.`,
       ].join('\n\n'),
     },
   };
