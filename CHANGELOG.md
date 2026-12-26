@@ -3,6 +3,12 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.19.1 (2026-12-26)
+
+### Changes
+
+- The version at the top of the home page opens the changelog of Fellow Framework.
+
 ## 1.0.0-beta.19 (2026-12-26)
 
 Built with Fellow Framework 1.0.0-beta.19.
