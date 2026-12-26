@@ -3,6 +3,15 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.8 (2026-12-25)
+
+Built with Fellow Framework 1.0.0-beta.8.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.8: mistakes that compile are said before they are merged (ADR 0056).
+- The reference for agents says what the check reads now, and how a warning about code that is right is answered.
+
 ## 1.0.0-beta.7 (2026-12-25)
 
 Built with Fellow Framework 1.0.0-beta.7.
