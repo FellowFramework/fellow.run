@@ -3,6 +3,14 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.20 (2026-12-27)
+
+Built with Fellow Framework 1.0.0-beta.20.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.20: `FW-SECRET-001` scans application files before git is initialized, `FW-ROUTE-020` warns when a `tenant: 'required'` route accepts `tenant_id` or `tenantId` in `input.body`, and `FW-ROUTE-021` warns when a JSON route `output` exposes credential fields.
+
 ## 1.0.0-beta.19.1 (2026-12-26)
 
 ### Changes
