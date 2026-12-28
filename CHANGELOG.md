@@ -3,6 +3,14 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.21 (2026-12-28)
+
+Built with Fellow Framework 1.0.0-beta.21.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.21: `FW-SQL-011` flags unindexed foreign keys before parent deletes trigger sequential scans, AI tools support optional `witness` state binding with `approvedDigests` to prevent TOCTOU races (`409 ai.approval_state_changed`), and `assertReadOnlyQuery()` reuses the shared PostgreSQL lexical scanner.
+
 ## 1.0.0-beta.20 (2026-12-27)
 
 Built with Fellow Framework 1.0.0-beta.20.
