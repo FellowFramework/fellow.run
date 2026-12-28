@@ -5,14 +5,14 @@
     "": {
       "name": "fellow-run",
       "dependencies": {
-        "@fellowframework/ask": "1.0.0-beta.21",
-        "@fellowframework/astro": "1.0.0-beta.21",
-        "@fellowframework/core": "1.0.0-beta.21",
+        "@fellowframework/ask": "1.0.0-beta.22",
+        "@fellowframework/astro": "1.0.0-beta.22",
+        "@fellowframework/core": "1.0.0-beta.22",
         "astro": "latest",
       },
       "devDependencies": {
         "@astrojs/ts-content-mapper": "^0.2.1",
-        "@fellowframework/cli": "1.0.0-beta.21",
+        "@fellowframework/cli": "1.0.0-beta.22",
         "@types/bun": "latest",
         "typescript": "^7.1.2",
         "wrangler": "latest",
@@ -172,15 +172,15 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@fellowframework/ask": ["@fellowframework/ask@1.0.0-beta.21", "", { "dependencies": { "@modelcontextprotocol/server": "^2.4.0" } }, "sha512-vJte98E4L5hSXjXK3INN7RTGGDOu04Vkx+d62+v2vDUHaEzreIlMmZrCsv0icPUWwZxYWA63hfVX/BVw0KpB4Q=="],
+    "@fellowframework/ask": ["@fellowframework/ask@1.0.0-beta.22", "", { "dependencies": { "@modelcontextprotocol/server": "^2.4.0" } }, "sha512-Muvfb3HFY/MAO+jKxt0mRq1Uati0wYzh7YRAIZ9fkHAiviSVivATQI0lF/hM3qMpSxBReazC6quse2+7qSvLPg=="],
 
-    "@fellowframework/astro": ["@fellowframework/astro@1.0.0-beta.21", "", { "dependencies": { "@fellowframework/core": "1.0.0-beta.21" }, "peerDependencies": { "astro": ">=5.0.0" }, "optionalPeers": ["astro"] }, "sha512-YJinK0rsy+m1PIdlINVIS7waNZrw5Vq9eY83DS9zseAvARxCsAYhBWaS9YD4riFUsb7DuOHKPRJZBa8xKnwLrA=="],
+    "@fellowframework/astro": ["@fellowframework/astro@1.0.0-beta.22", "", { "dependencies": { "@fellowframework/core": "1.0.0-beta.22" }, "peerDependencies": { "astro": ">=5.0.0" }, "optionalPeers": ["astro"] }, "sha512-wOPN++7kNrXs3rFNMNvlTxAe1zoJwF/jso/s+zy0eDNyrnQxPKing2HjOCR7A2RDmsoWM5bLWvvvWl0mfESH7A=="],
 
-    "@fellowframework/build": ["@fellowframework/build@1.0.0-beta.21", "", { "dependencies": { "@fellowframework/core": "1.0.0-beta.21" }, "peerDependencies": { "nitro": "3.0.26122300", "sass": "^1.80.0", "vue": "^3.5.0" }, "optionalPeers": ["sass"] }, "sha512-hUei2mK8hk+5tySMRslCPbBQPyGp6y2sS2KgkQtS5AoCnhZBj+c75sUR4YnfnL1AOzVZwHU6CJYC4V0YJnMwGg=="],
+    "@fellowframework/build": ["@fellowframework/build@1.0.0-beta.22", "", { "dependencies": { "@fellowframework/core": "1.0.0-beta.22" }, "peerDependencies": { "nitro": "3.0.26122300", "sass": "^1.80.0", "vue": "^3.5.0" }, "optionalPeers": ["sass"] }, "sha512-oVrsqqW8ajGEKCVmWUD2/0yh4jYW/rKWV8iVvqvMJM/SFcZKjrihXoLZ1CnCNClXkEjDIirWMb4fuygzD/XvDA=="],
 
-    "@fellowframework/cli": ["@fellowframework/cli@1.0.0-beta.21", "", { "dependencies": { "@fellowframework/build": "1.0.0-beta.21", "@fellowframework/core": "1.0.0-beta.21", "@modelcontextprotocol/server": "^2.4.0" }, "bin": { "fellow": "src/bin.ts" } }, "sha512-CyAFNuH8rQPiSzr8AJDIJz892+AoZlQybyRU6Olk6k0w1npJ74GXR7OJYMEGg3T0ysq+vu1Mo117KyprLuq1iA=="],
+    "@fellowframework/cli": ["@fellowframework/cli@1.0.0-beta.22", "", { "dependencies": { "@fellowframework/build": "1.0.0-beta.22", "@fellowframework/core": "1.0.0-beta.22", "@modelcontextprotocol/server": "^2.4.0" }, "bin": { "fellow": "src/bin.ts" } }, "sha512-Sk6yGuKnIo2+qS1jvwTmtcbtG2kQqS+s64vlWrfob82F0y77hj6C62+z7Gj19J1M0GGCVXrTYDSjJgucQUfGpA=="],
 
-    "@fellowframework/core": ["@fellowframework/core@1.0.0-beta.21", "", { "dependencies": { "@opentelemetry/api": "^1.9.0", "jose": "^6.0.0", "nodemailer": "^10.6.3", "openid-client": "^6.9.1", "zod": "^4.0.0" }, "peerDependencies": { "fast-check": ">=5.0.0", "nitro": ">=3.0.26122300" }, "optionalPeers": ["fast-check", "nitro"] }, "sha512-4JG+Em0hwIEo7Xe2fkV1nNAoiq+d0fKdnC09bBEHF2XrLLLU+j2SIYbD0F9mWLcOdaHsD1H0JC55kb6uCg/eMg=="],
+    "@fellowframework/core": ["@fellowframework/core@1.0.0-beta.22", "", { "dependencies": { "@opentelemetry/api": "^1.9.0", "jose": "^6.0.0", "nodemailer": "^10.6.3", "openid-client": "^6.9.1", "zod": "^4.0.0" }, "peerDependencies": { "fast-check": ">=5.0.0", "nitro": ">=3.0.26122300" }, "optionalPeers": ["fast-check", "nitro"] }, "sha512-iIZqiLZV0XsCK+5ca+Aa1hpErqbBAeXxUsddny25O0USk+W/CHvvuXj+kXZ7uyFDeC9lcL9ZsB1cVXj8eSKCyQ=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

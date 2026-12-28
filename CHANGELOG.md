@@ -3,6 +3,14 @@
 Versions of the fellow.run site, in semantic versioning. The site is in the same stage as Fellow Framework: beta since
 `1.0.0-beta.1`. Every push to `main` with a new version in `package.json` is tagged and released by `.github/workflows/release.yml`.
 
+## 1.0.0-beta.22 (2026-12-28)
+
+Built with Fellow Framework 1.0.0-beta.22.
+
+### Changes
+
+- The documentation covers Fellow 1.0.0-beta.22: `fellow fix --id FW-SQL-011` generates one `NNNN_foreign_key_indexes.sql` migration per owning module for unindexed foreign keys.
+
 ## 1.0.0-beta.21 (2026-12-28)
 
 Built with Fellow Framework 1.0.0-beta.21.
